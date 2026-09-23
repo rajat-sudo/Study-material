@@ -1,0 +1,2623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>実務ビジネス日本語</title>
+<meta name="description" content="A complete working handbook of Business Japanese: keigo, grammar, email, chat, meetings, presentations, customer handling and interviews — grounded in 1,777 real Japanese support tickets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F4F6F3; --card:#FFFFFF; --sink:#EAEEE9;
+  --ink:#131817; --ink2:#43514D; --ink3:#77857F;
+  --rule:#DBE2DC; --rule2:#EDF1EC;
+  --green:#1B5E52;  /* 深緑 */
+  --green-soft:#E2EDE9;
+  --bengara:#A6432F; /* 弁柄 */
+  --bengara-soft:#F7E8E3;
+  --gold:#8A6B2F;
+  --focus:#1B5E52;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1413; --card:#161C1A; --sink:#1C2422;
+  --ink:#E6EBE8; --ink2:#A8B5B0; --ink3:#7C8A84;
+  --rule:#27302D; --rule2:#1E2624;
+  --green:#6FBFA9; --green-soft:#16302A;
+  --bengara:#E0907A; --bengara-soft:#301D18;
+  --gold:#C8A25C;
+  --focus:#6FBFA9;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0F1413; --card:#161C1A; --sink:#1C2422;
+  --ink:#E6EBE8; --ink2:#A8B5B0; --ink3:#7C8A84;
+  --rule:#27302D; --rule2:#1E2624;
+  --green:#6FBFA9; --green-soft:#16302A;
+  --bengara:#E0907A; --bengara-soft:#301D18;
+  --gold:#C8A25C;
+  --focus:#6FBFA9;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 16px/1.68 "Source Serif 4","Iowan Old Style",Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+}
+.jp{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.min{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif}
+.ui{font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+
+/* ============ SHELL ============ */
+.shell{display:flex;align-items:flex-start;min-height:100vh}
+
+aside{
+  position:sticky; top:0; flex:0 0 268px; height:100vh; overflow-y:auto;
+  background:var(--card); border-right:1px solid var(--rule);
+  padding:22px 0 40px;
+}
+.brand{padding:0 20px 14px;border-bottom:1px solid var(--rule2);margin-bottom:12px}
+.brand .bt{font-family:"Shippori Mincho",serif;font-weight:700;font-size:20px;line-height:1.3;margin:0 0 3px}
+.brand .bs{font:500 10.5px/1.5 "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3)}
+
+.navtools{padding:0 16px 12px;display:flex;flex-direction:column;gap:8px}
+.navtools input{
+  width:100%;padding:7px 10px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--paper);color:var(--ink);font:400 13px/1.4 "Zen Kaku Gothic New",sans-serif;
+}
+.navtools input:focus{outline:2px solid var(--focus);outline-offset:1px}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.toggles button{
+  flex:1 1 auto;border:1px solid var(--rule);background:transparent;color:var(--ink2);
+  font:500 11px/1 "Zen Kaku Gothic New",sans-serif;padding:7px 6px;border-radius:3px;cursor:pointer;
+}
+.toggles button[aria-pressed="true"]{background:var(--green);color:var(--card);border-color:var(--green)}
+.toggles button:hover{border-color:var(--green)}
+
+nav .part{
+  font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bengara);padding:18px 20px 7px;
+}
+nav a{
+  display:flex;gap:9px;align-items:baseline;padding:6px 20px;
+  color:var(--ink2);text-decoration:none;font:400 13.5px/1.42 "Zen Kaku Gothic New",sans-serif;
+  border-left:2px solid transparent;
+}
+nav a:hover{color:var(--green);background:var(--sink)}
+nav a.on{color:var(--green);border-left-color:var(--green);background:var(--green-soft)}
+nav a i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink3);flex:0 0 17px;font-variant-numeric:tabular-nums}
+nav a.hide{display:none}
+
+main{flex:1 1 auto;min-width:0;padding:0 40px 120px}
+.col{max-width:760px;margin-inline:auto}
+
+.menubtn{display:none}
+
+/* ============ TYPE ============ */
+h1,h2,h3,h4{font-family:"Shippori Mincho","Yu Mincho",serif;text-wrap:balance}
+.chap{padding-block:60px 0;border-top:1px solid var(--rule);margin-top:20px}
+.chap:first-of-type{border-top:0}
+.chap>.num{
+  font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--bengara);display:block;margin-bottom:10px;
+}
+.chap>h2{font-size:31px;font-weight:700;line-height:1.24;margin:0 0 6px;letter-spacing:.01em}
+.chap>h2 .en{display:block;font:400 14px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--ink3);margin-top:8px;text-transform:none}
+.chap>.intro{color:var(--ink2);margin:14px 0 30px;font-size:16.5px}
+h3{font-size:19px;font-weight:600;margin:38px 0 10px;line-height:1.35}
+h4{font-size:15.5px;font-weight:600;margin:24px 0 8px;font-family:"Zen Kaku Gothic New",sans-serif}
+p{margin:0 0 14px}
+a.lnk{color:var(--green);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+ul.body,ol.body{margin:0 0 16px;padding-left:20px}
+ul.body li,ol.body li{margin-bottom:6px}
+strong{font-weight:600}
+em.t{font-style:italic;color:var(--ink2)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--sink);padding:1px 5px;border-radius:3px}
+
+/* ============ EXAMPLE BLOCKS ============ */
+.ex{border-left:2px solid var(--green);padding:2px 0 2px 16px;margin:0 0 16px}
+.ex .j{font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.72;color:var(--ink);display:block;margin-bottom:3px}
+.ex .r{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12.5px;color:var(--ink3);display:block;margin-bottom:4px}
+.ex .e{font-size:14.5px;color:var(--ink2);display:block}
+.ex .tagr{display:inline-block;font:500 9.5px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--green);background:var(--green-soft);padding:3px 5px;border-radius:2px;margin-bottom:6px}
+
+/* ============ TABLES ============ */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:5px;background:var(--card);margin:0 0 20px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;padding:9px 13px;vertical-align:top;border-bottom:1px solid var(--rule2)}
+th{font:500 10.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);background:var(--sink)}
+tbody tr:last-child td{border-bottom:0}
+td.j,th.j,.tj{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px}
+td .rd{display:block;font-size:11.5px;color:var(--ink3);font-family:"Zen Kaku Gothic New",sans-serif}
+.num-c{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink3)}
+
+/* ============ CALLOUTS ============ */
+.key,.data,.warn,.tmpl,.drill{margin:0 0 20px;border-radius:5px}
+.key{background:var(--green-soft);border-left:3px solid var(--green);padding:14px 16px}
+.key .h{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:7px}
+.key p:last-child{margin-bottom:0}
+
+.data{background:var(--card);border:1px solid var(--rule);padding:14px 16px}
+.data .h{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--bengara);display:block;margin-bottom:7px}
+.data p:last-child{margin-bottom:0}
+.data .fig{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+
+.warn{background:var(--bengara-soft);border-left:3px solid var(--bengara);padding:14px 16px}
+.warn .h{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--bengara);display:block;margin-bottom:9px}
+.xo{display:grid;grid-template-columns:18px 1fr;gap:4px 9px;align-items:baseline;margin-bottom:8px}
+.xo:last-child{margin-bottom:0}
+.xo .m{font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.xo .bad{color:var(--bengara)}
+.xo .good{color:var(--green)}
+.xo .tx{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14.5px}
+.xo .tx small{display:block;font-family:"Source Serif 4",serif;font-size:12.5px;color:var(--ink2);margin-top:2px}
+
+.tmpl{background:var(--card);border:1px solid var(--rule)}
+.tmpl .th{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--sink)}
+.tmpl .th b{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.tmpl .th button{margin-left:auto;border:1px solid var(--rule);background:var(--card);color:var(--ink2);
+  font:500 10.5px/1 "Zen Kaku Gothic New",sans-serif;padding:5px 8px;border-radius:3px;cursor:pointer}
+.tmpl .th button:hover{border-color:var(--green);color:var(--green)}
+.tmpl pre{margin:0;padding:15px 16px;white-space:pre-wrap;word-break:break-word;
+  font-family:"Zen Kaku Gothic New",sans-serif;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.tmpl pre .v{color:var(--bengara);font-weight:500}
+
+.drill{background:var(--card);border:1px dashed var(--rule);padding:14px 16px}
+.drill .h{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:9px}
+.drill ol{margin:0;padding-left:20px}
+.drill li{margin-bottom:7px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:14.5px}
+.drill details{margin-top:10px;border-top:1px solid var(--rule2);padding-top:9px}
+.drill summary{cursor:pointer;font:500 12px/1 "Zen Kaku Gothic New",sans-serif;color:var(--green)}
+.drill details ol{margin-top:9px}
+
+/* ============ DIALOGUE ============ */
+.dlg{margin:0 0 20px;border:1px solid var(--rule);border-radius:5px;background:var(--card);overflow:hidden}
+.dlg .dh{padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--sink);
+  font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.turn{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 14px;border-bottom:1px solid var(--rule2)}
+.turn:last-child{border-bottom:0}
+.turn .who{font:500 10.5px/1.6 "IBM Plex Mono",monospace;color:var(--ink3);text-transform:uppercase}
+.turn.me .who{color:var(--green)}
+.turn .say{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;line-height:1.7}
+.turn .say small{display:block;font-family:"Source Serif 4",serif;font-size:12.5px;color:var(--ink2);margin-top:3px}
+
+/* ruby */
+ruby rt{font-size:.5em;color:var(--ink3);font-family:"Zen Kaku Gothic New",sans-serif}
+body.nofuri rt{visibility:hidden;font-size:.05em}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:9px;padding:0 20px 14px;font-size:11px;color:var(--ink3)}
+.prog .tr{flex:1;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.prog .fi{display:block;height:100%;width:0;background:var(--green);transition:width .18s}
+.prog .ct{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.chap .done{display:flex;align-items:center;gap:8px;margin-top:34px;padding-top:14px;border-top:1px solid var(--rule2);
+  font:500 12px/1 "Zen Kaku Gothic New",sans-serif;color:var(--ink3)}
+.chap .done input{width:15px;height:15px;accent-color:var(--green);cursor:pointer}
+.chap .done label{cursor:pointer}
+
+/* hero */
+.hero{padding-block:64px 8px}
+.hero .kicker{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--bengara);margin:0 0 14px}
+.hero h1{font-size:clamp(38px,6.4vw,60px);font-weight:700;line-height:1.12;margin:0 0 6px;letter-spacing:.005em}
+.hero .sub{font:400 17px/1.5 "IBM Plex Mono",monospace;color:var(--ink3);margin:0 0 26px;letter-spacing:.01em}
+.hero .lede{font-size:18px;color:var(--ink2);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:32px 0 8px;border-radius:5px;overflow:hidden}
+.facts div{background:var(--card);padding:14px 15px}
+.facts b{display:block;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500;
+  font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1;margin-bottom:5px}
+.facts span{font-size:12.5px;color:var(--ink3);line-height:1.4;display:block}
+
+@media (min-width:720px){.facts{grid-template-columns:repeat(4,1fr)}}
+footer{border-top:1px solid var(--rule);margin-top:70px;padding-top:18px;color:var(--ink3);font-size:13px}
+
+@media (max-width:1040px){
+  aside{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.16)}
+  body.navopen aside{transform:none}
+  main{padding-inline:20px;width:100%}
+  .menubtn{
+    display:flex;align-items:center;gap:7px;position:fixed;z-index:60;
+    left:14px;top:calc(14px + env(safe-area-inset-top,0px));
+    border:1px solid var(--rule);background:var(--card);color:var(--ink);
+    font:500 12px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 12px;border-radius:4px;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+  .hero{padding-top:78px}
+}
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .chap>h2{font-size:26px}
+  .ex .j{font-size:17.5px}
+  .turn{grid-template-columns:1fr;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.printtoc{display:none}
+
+@media print{
+  @page{ size:A4; margin:18mm 15mm 16mm; }
+
+  /* print always uses the light palette, whatever the reader's OS theme */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"]{
+    --paper:#FFFFFF; --card:#FFFFFF; --sink:#F1F4F0;
+    --ink:#131817; --ink2:#43514D; --ink3:#6B7973;
+    --rule:#C9D2CB; --rule2:#E2E8E2;
+    --green:#175349; --green-soft:#EAF2EE;
+    --bengara:#963A27; --bengara-soft:#FAEEEA;
+    --gold:#7A5D26;
+    color-scheme:light;
+  }
+
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  aside,.menubtn,.prog,.done,.toggles,.navtools{display:none!important}
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.55;color:#131817}
+  .shell{display:block}
+  main{padding:0;width:100%}
+  .col{max-width:none}
+
+  /* furigana is always on in print */
+  body.nofuri rt{visibility:visible!important;font-size:.5em!important}
+
+  /* cover */
+  .hero{padding:0 0 10mm;break-after:page}
+  .hero h1{font-size:34pt;line-height:1.08}
+  .hero .sub{font-size:12pt}
+  .hero .lede{font-size:11pt}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts b{font-size:16pt}
+
+  /* contents */
+  .printtoc{display:block;break-after:page}
+  .printtoc h2{font-size:20pt;margin:0 0 8mm;font-weight:700}
+  .printtoc h2 span{font-family:"IBM Plex Mono",monospace;font-size:10pt;color:#77857F;letter-spacing:.05em}
+  .printtoc ul{list-style:none;margin:0;padding:0;columns:2;column-gap:12mm}
+  .printtoc li{display:flex;gap:4mm;font-size:9.5pt;line-height:1.5;padding:1.2mm 0;
+    break-inside:avoid;font-family:"Zen Kaku Gothic New",sans-serif}
+  .printtoc .pt-part{display:block;font-family:"IBM Plex Mono",monospace;font-size:7.5pt;
+    letter-spacing:.12em;text-transform:uppercase;color:#A6432F;margin:5mm 0 1.5mm;break-after:avoid}
+  .printtoc .pt-n{font-family:"IBM Plex Mono",monospace;font-size:8pt;color:#77857F;flex:0 0 7mm}
+
+  /* chapters */
+  .chap{break-before:page;padding-top:0;margin-top:0;border-top:0}
+  .chap>.num{font-size:8pt}
+  .chap>h2{font-size:20pt;line-height:1.2}
+  .chap>h2 .en{font-size:9.5pt;margin-top:3mm}
+  .chap>.intro{font-size:10.5pt;margin-bottom:6mm}
+  h3{font-size:13pt;margin:7mm 0 2.5mm;break-after:avoid}
+  h4{font-size:11pt;margin:5mm 0 2mm;break-after:avoid}
+  p{margin-bottom:2.5mm}
+
+  /* tables must fit the page */
+  .tw{overflow:visible;break-inside:auto;margin-bottom:5mm}
+  table{min-width:0;width:100%;font-size:8.5pt;table-layout:fixed}
+  th,td{padding:2mm 2.5mm;word-break:break-word;overflow-wrap:anywhere}
+  th{font-size:7pt}
+  thead{display:table-header-group}
+  tr{break-inside:avoid}
+  td.j,th.j,.tj{font-size:9pt}
+  td .rd{font-size:7.5pt}
+  .num-c{font-size:8pt}
+
+  /* blocks */
+  .ex,.key,.data,.warn,.drill,.tmpl,.dlg{break-inside:avoid;margin-bottom:4mm}
+  .ex .j{font-size:11.5pt;line-height:1.6}
+  .ex .e{font-size:9pt}
+  .ex .r{font-size:8pt}
+  .tmpl pre{font-size:9pt;line-height:1.7;padding:3mm 4mm}
+  .tmpl .th{padding:2mm 4mm}
+  .tmpl .th button{display:none}
+  .turn{padding:2.5mm 4mm}
+  .turn .say{font-size:9.5pt}
+  .turn .say small{font-size:8pt}
+  .drill details{display:block}
+  .drill details>summary{display:none}
+  .drill li{font-size:9.5pt}
+  .xo .tx{font-size:9.5pt}
+  .xo .tx small{font-size:8.5pt}
+
+  a.lnk{color:#131817;border:0;text-decoration:none}
+  footer{margin-top:8mm;padding-top:4mm;font-size:8.5pt;break-before:auto}
+}
+</style>
+</head>
+<body class="nofuri">
+
+<button class="menubtn" id="menubtn" aria-expanded="false">目次 Contents</button>
+
+<div class="shell">
+
+<aside id="side">
+  <div class="brand">
+    <p class="bt">実務ビジネス日本語</p>
+    <p class="bs">Business Japanese · Working Handbook</p>
+  </div>
+  <div class="prog"><span class="ct" id="pct">0 / 24</span><span class="tr"><i class="fi" id="pfi"></i></span></div>
+  <div class="navtools">
+    <input id="navq" type="search" placeholder="Find a chapter…" autocomplete="off">
+    <div class="toggles">
+      <button id="tfuri" aria-pressed="false">ふりがな</button>
+      <button id="treset" aria-pressed="false">Reset</button>
+    </div>
+  </div>
+  <nav id="nav">
+    <div class="part">序 · Opening</div>
+    <a href="#how"><i>00</i>この本の使い方</a>
+    <div class="part">I · 土台 Foundation</div>
+    <a href="#ch1"><i>01</i>敬語の全体像</a>
+    <a href="#ch2"><i>02</i>尊敬語・謙譲語・丁寧語</a>
+    <a href="#ch3"><i>03</i>敬語の失敗</a>
+    <a href="#ch4"><i>04</i>ビジネス文法 45</a>
+    <div class="part">II · 書く Writing</div>
+    <a href="#ch5"><i>05</i>メールの構造</a>
+    <a href="#ch6"><i>06</i>用件別メール文例</a>
+    <a href="#ch7"><i>07</i>チャット・社内連絡</a>
+    <a href="#ch8"><i>08</i>ビジネス文書</a>
+    <div class="part">III · 話す Speaking</div>
+    <a href="#ch9"><i>09</i>電話応対</a>
+    <a href="#ch10"><i>10</i>会議</a>
+    <a href="#ch11"><i>11</i>プレゼンテーション</a>
+    <a href="#ch12"><i>12</i>相槌と間</a>
+    <div class="part">IV · 人 People</div>
+    <a href="#ch13"><i>13</i>顧客対応</a>
+    <a href="#ch14"><i>14</i>謝罪とクレーム対応</a>
+    <a href="#ch15"><i>15</i>社内の人間関係</a>
+    <a href="#ch16"><i>16</i>悪い知らせを伝える</a>
+    <div class="part">V · キャリア Career</div>
+    <a href="#ch17"><i>17</i>面接</a>
+    <a href="#ch18"><i>18</i>マナーと言葉</a>
+    <div class="part">付録 Appendices</div>
+    <a href="#apa"><i>A</i>敬語早見表</a>
+    <a href="#apb"><i>B</i>頻出語彙 300</a>
+    <a href="#apc"><i>C</i>よくある間違い</a>
+    <a href="#apd"><i>D</i>数・単位・日付</a>
+    <a href="#ape"><i>E</i>90日学習計画</a>
+    <a href="#apf"><i>F</i>試験とレベル</a>
+  </nav>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <p class="kicker">Working handbook · Written &amp; spoken</p>
+  <h1>実務ビジネス日本語</h1>
+  <p class="sub">Business Japanese for people who have to use it on Monday</p>
+  <p class="lede">Most business-Japanese material teaches set phrases. This book teaches the <em class="t">decision procedure</em> behind them: who you are talking about, who is listening, and how far the relationship lets you drop the ornament. Every chapter ends where the language actually gets used — a mail you have to send, a call you have to take, a defect you have to explain to an angry customer.</p>
+  <div class="facts">
+    <div><b>1,777</b><span>real Japanese support tickets analysed</span></div>
+    <div><b>2.64M</b><span>Japanese characters of live business language</span></div>
+    <div><b>1,052</b><span>live chat transcripts — the spoken register</span></div>
+    <div><b>24</b><span>chapters and appendices</span></div>
+  </div>
+</header>
+
+<section class="printtoc" aria-hidden="true">
+  <h2>目次<span> Contents</span></h2>
+  <ul>
+    <li class="pt-part">序 · Opening</li>
+    <li><span class="pt-n">00</span><span class="pt-t">この本の使い方</span></li>
+    <li class="pt-part">I · 土台 Foundation</li>
+    <li><span class="pt-n">01</span><span class="pt-t">敬語の全体像</span></li>
+    <li><span class="pt-n">02</span><span class="pt-t">尊敬語・謙譲語・丁寧語</span></li>
+    <li><span class="pt-n">03</span><span class="pt-t">敬語の失敗</span></li>
+    <li><span class="pt-n">04</span><span class="pt-t">ビジネス文法 45</span></li>
+    <li class="pt-part">II · 書く Writing</li>
+    <li><span class="pt-n">05</span><span class="pt-t">メールの構造</span></li>
+    <li><span class="pt-n">06</span><span class="pt-t">用件別メール文例</span></li>
+    <li><span class="pt-n">07</span><span class="pt-t">チャット・社内連絡</span></li>
+    <li><span class="pt-n">08</span><span class="pt-t">ビジネス文書</span></li>
+    <li class="pt-part">III · 話す Speaking</li>
+    <li><span class="pt-n">09</span><span class="pt-t">電話応対</span></li>
+    <li><span class="pt-n">10</span><span class="pt-t">会議</span></li>
+    <li><span class="pt-n">11</span><span class="pt-t">プレゼンテーション</span></li>
+    <li><span class="pt-n">12</span><span class="pt-t">相槌と間</span></li>
+    <li class="pt-part">IV · 人 People</li>
+    <li><span class="pt-n">13</span><span class="pt-t">顧客対応</span></li>
+    <li><span class="pt-n">14</span><span class="pt-t">謝罪とクレーム対応</span></li>
+    <li><span class="pt-n">15</span><span class="pt-t">社内の人間関係</span></li>
+    <li><span class="pt-n">16</span><span class="pt-t">悪い知らせを伝える</span></li>
+    <li class="pt-part">V · キャリア Career</li>
+    <li><span class="pt-n">17</span><span class="pt-t">面接</span></li>
+    <li><span class="pt-n">18</span><span class="pt-t">マナーと言葉</span></li>
+    <li class="pt-part">付録 Appendices</li>
+    <li><span class="pt-n">A</span><span class="pt-t">敬語早見表</span></li>
+    <li><span class="pt-n">B</span><span class="pt-t">頻出語彙 300</span></li>
+    <li><span class="pt-n">C</span><span class="pt-t">よくある間違い</span></li>
+    <li><span class="pt-n">D</span><span class="pt-t">数・単位・日付</span></li>
+    <li><span class="pt-n">E</span><span class="pt-t">90日学習計画</span></li>
+    <li><span class="pt-n">F</span><span class="pt-t">試験とレベル</span></li>
+  </ul>
+</section>
+
+<!-- ================= HOW TO USE ================= -->
+<section class="chap" id="how">
+  <span class="num">序 · Opening</span>
+  <h2>この本の使い方<span class="en">How to use this book</span></h2>
+  <p class="intro">Read Part I once, slowly, and return to it often. Everything after it is reference you consult in the moment you need it.</p>
+
+  <h3>The three questions behind every sentence</h3>
+  <p>Japanese does not have one "polite form". It has a system that resolves three questions at once, and every sentence you produce answers all three whether you intend it or not.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Question</th><th>What it controls</th><th>Gets it wrong and…</th></tr></thead>
+    <tbody>
+      <tr><td><b>Who am I talking <em class="t">about</em>?</b></td><td>尊敬語 vs 謙譲語. Raise them, lower yourself.</td><td>You sound arrogant, or you insult them by lowering them.</td></tr>
+      <tr><td><b>Who is <em class="t">listening</em>?</b></td><td>丁寧語 level — です／ます vs ございます vs plain.</td><td>You sound cold, or absurdly stiff with a teammate.</td></tr>
+      <tr><td><b>Are they 内 or 外?</b></td><td>Whether your own boss gets honorifics. Outside the company, he does not.</td><td>The single most recognisable non-native mistake.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">The rule that fixes most mistakes</span>
+    <p><b>内 (uchi)</b> is everyone inside your circle — your company, when you're speaking to a customer. <b>外 (soto)</b> is everyone outside it. You <em class="t">lower</em> 内 and <em class="t">raise</em> 外, and the circle expands or contracts depending on who is in the room. Your manager 田中部長 is 外 relative to you inside the office, but 内 the moment you speak to a client: 「田中は席を外しております」— no 部長, no 尊敬語.</p>
+  </div>
+
+  <h3>How the chapters are built</h3>
+  <ul class="body">
+    <li><b>Part I</b> — the system. Keigo, the failure modes, and the ~45 grammatical structures that carry almost all business Japanese.</li>
+    <li><b>Part II</b> — writing. Email architecture, twelve complete model mails, chat register, and internal documents.</li>
+    <li><b>Part III</b> — speaking. Telephone, meetings, presentations, and the aizuchi machinery that makes you sound like a colleague rather than a textbook.</li>
+    <li><b>Part IV</b> — people. Customers, apology, complaint handling, colleagues, and delivering bad news.</li>
+    <li><b>Part V</b> — career. Interviews with full model answers, and the manners that generate the language.</li>
+  </ul>
+
+  <h3>Notation</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Mark</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">尊 / 謙 / 丁</td><td>Honorific / humble / polite</td></tr>
+      <tr><td class="mono">✍</td><td>Written only — do not say this out loud</td></tr>
+      <tr><td class="mono">話</td><td>Spoken / chat register</td></tr>
+      <tr><td class="mono">✗ ✓</td><td>Wrong then right</td></tr>
+      <tr><td class="mono">FROM THE CORPUS</td><td>A measured fact from the 1,777-ticket dataset, not an opinion</td></tr>
+    </tbody>
+  </table></div>
+  <p>Turn on <b>ふりがな</b> in the sidebar to reveal readings on difficult kanji. Tick a chapter when you have worked through it; progress is stored in this browser.</p>
+
+  <div class="done"><input type="checkbox" id="d-how"><label for="d-how">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH1 ================= -->
+<section class="chap" id="ch1">
+  <span class="num">I · 土台 Foundation — 01</span>
+  <h2>敬語の全体像<span class="en">The register map — what keigo actually is</span></h2>
+  <p class="intro">Keigo is not politeness. It is a grammatical system for encoding social position, and it runs on two independent dials plus one switch.</p>
+
+  <h3>Two dials, one switch</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Mechanism</th><th>Japanese</th><th>Direction</th><th>Applies to</th></tr></thead>
+    <tbody>
+      <tr><td><b>Honorific</b></td><td class="j">尊敬語<span class="rd">そんけいご</span></td><td>Raises <em class="t">the subject</em></td><td>Their actions, their things, their state</td></tr>
+      <tr><td><b>Humble</b></td><td class="j">謙譲語<span class="rd">けんじょうご</span></td><td>Lowers <em class="t">me</em></td><td>My actions, especially those that touch them</td></tr>
+      <tr><td><b>Polite</b></td><td class="j">丁寧語<span class="rd">ていねいご</span></td><td>Raises <em class="t">the listener</em></td><td>The whole sentence, regardless of subject</td></tr>
+      <tr><td><b>Beautifying</b></td><td class="j">美化語<span class="rd">びかご</span></td><td>Raises nothing</td><td>お／ご on nouns: お茶, ご飯 — refinement only</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>The dials are independent. A sentence can be humble <em class="t">and</em> polite: 「明日<ruby>伺<rt>うかが</rt></ruby>います」— humble verb (伺う lowers my going) plus polite ending (ます raises the listener). It can also be honorific and polite at once: 「部長がいらっしゃいます」.</p>
+
+  <div class="key"><span class="h">The test that never fails</span>
+    <p>Ask: <b>whose action is this?</b> If it is theirs → 尊敬語. If it is mine → 謙譲語. If nobody's in particular (weather, facts, the system) → plain 丁寧語. This single question resolves the overwhelming majority of keigo choices, and it is why 「お客様が<em class="t">申されました</em>」is wrong — 申す is humble, and the customer's speech is not yours to lower.</p>
+  </div>
+
+  <h3>The five levels in practice</h3>
+  <p>Take one meaning — "Please check this" — and watch it climb.</p>
+  <div class="ex"><span class="tagr">Level 1 · plain</span><span class="j">これ、<ruby>見<rt>み</rt></ruby>て。</span><span class="e">Family, close friends. Never at work.</span></div>
+  <div class="ex"><span class="tagr">Level 2 · casual polite</span><span class="j">これ、<ruby>見<rt>み</rt></ruby>てもらえますか。</span><span class="e">A teammate you know well, in chat.</span></div>
+  <div class="ex"><span class="tagr">Level 3 · standard business</span><span class="j">こちらをご<ruby>確認<rt>かくにん</rt></ruby>いただけますか。</span><span class="e">The everyday default with colleagues and familiar clients.</span></div>
+  <div class="ex"><span class="tagr">Level 4 · customer standard</span><span class="j">こちらをご<ruby>確認<rt>かくにん</rt></ruby>いただけますでしょうか。</span><span class="e">Customers, seniors, anyone outside. The workhorse of support Japanese.</span></div>
+  <div class="ex"><span class="tagr">Level 5 · maximal</span><span class="j">お<ruby>手数<rt>てすう</rt></ruby>をおかけしますが、ご<ruby>確認<rt>かくにん</rt></ruby>のほどよろしくお<ruby>願<rt>ねが</rt></ruby>い<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。</span><span class="e">Formal written correspondence, apology contexts, senior external stakeholders.</span></div>
+
+  <div class="data"><span class="h">From the corpus</span>
+    <p>Across 1,777 real tickets, <span class="fig">ますでしょうか</span> appears <span class="fig">3,165</span> times and <span class="fig">いただけますと幸いです</span> <span class="fig">628</span> times. Level 4 is not an exotic formality — it is the <em class="t">baseline</em> of professional Japanese written to someone outside your company. Aim there by default and adjust down, not up.</p>
+  </div>
+
+  <h3>内 and 外 — the switch that redraws the map</h3>
+  <p>The circle moves. Same manager, three different sentences:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>You say</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>To 田中部長 directly</td><td class="j">部長、ご確認いただけますか。</td><td>He is your superior → 尊敬語</td></tr>
+      <tr><td>About him, to a colleague</td><td class="j">田中部長は会議中です。</td><td>Internal, he outranks you → title kept</td></tr>
+      <tr><td>About him, to a customer</td><td class="j">田中はただいま席を外しております。</td><td>He is now 内 → no title, humble verb</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><span class="h">The mistake that marks you instantly</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">田中部長は、ただいま外出されております。<small>Said to a customer. You have just raised your own colleague above the customer.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">田中はただいま外出しております。<small>Drop the title, drop 尊敬語, keep the humble ～ております.</small></span></div>
+  </div>
+
+  <h3>Choosing a level in three seconds</h3>
+  <ol class="body">
+    <li><b>Outside the company?</b> → Level 4 minimum. Always.</li>
+    <li><b>Inside, but senior to you?</b> → Level 3, with 尊敬語 for their actions.</li>
+    <li><b>Inside, same level or junior?</b> → Level 3 in writing, Level 2 in chat.</li>
+    <li><b>Apologising, asking a favour, or delivering bad news?</b> → climb one level from wherever you were.</li>
+  </ol>
+
+  <div class="drill"><span class="h">Drill 1.1</span>
+    <ol>
+      <li>A client asks whether your colleague 佐藤 has sent the file. Reply that he has.</li>
+      <li>Your own 課長 asks the same thing. Reply that 佐藤 has sent it.</li>
+      <li>Ask a client to confirm the attached document, at Level 5.</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">佐藤よりすでにお送りしております。<br><small>佐藤 is 内 — no さん, humble 送る → お送りする, and ～ております.</small></li>
+      <li class="j">佐藤さんはもう送ったそうです。／送付済みとのことです。<br><small>Internal: さん is fine, no need to humble him to your own 課長.</small></li>
+      <li class="j">お手数をおかけいたしますが、添付の資料をご確認のほどよろしくお願い申し上げます。</li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch1"><label for="d-ch1">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH2 ================= -->
+<section class="chap" id="ch2">
+  <span class="num">I · 土台 Foundation — 02</span>
+  <h2>尊敬語・謙譲語・丁寧語<span class="en">The complete keigo system</span></h2>
+  <p class="intro">Thirty verbs carry ninety per cent of business keigo. Learn these tables and you can build the rest by rule.</p>
+
+  <h3>The irregular core — memorise these</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Plain</th><th>尊敬語 (them)</th><th>謙譲語 (me)</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="j">する</td><td class="j">なさる<span class="rd">なさいます</span></td><td class="j">いたす<span class="rd">いたします</span></td><td>do</td></tr>
+      <tr><td class="j">行く／来る</td><td class="j">いらっしゃる<span class="rd">お越しになる</span></td><td class="j">伺う／参る<span class="rd">うかがう／まいる</span></td><td>go / come</td></tr>
+      <tr><td class="j">いる</td><td class="j">いらっしゃる</td><td class="j">おる<span class="rd">おります</span></td><td>be (animate)</td></tr>
+      <tr><td class="j">言う</td><td class="j">おっしゃる</td><td class="j">申す／申し上げる<span class="rd">もうす／もうしあげる</span></td><td>say</td></tr>
+      <tr><td class="j">見る</td><td class="j">ご覧になる<span class="rd">ごらんになる</span></td><td class="j">拝見する<span class="rd">はいけんする</span></td><td>see / look at</td></tr>
+      <tr><td class="j">聞く</td><td class="j">お聞きになる</td><td class="j">伺う／拝聴する</td><td>hear / ask</td></tr>
+      <tr><td class="j">食べる／飲む</td><td class="j">召し上がる<span class="rd">めしあがる</span></td><td class="j">いただく</td><td>eat / drink</td></tr>
+      <tr><td class="j">もらう</td><td class="j">—</td><td class="j">いただく／頂戴する<span class="rd">ちょうだいする</span></td><td>receive</td></tr>
+      <tr><td class="j">あげる</td><td class="j">—</td><td class="j">差し上げる<span class="rd">さしあげる</span></td><td>give (to them)</td></tr>
+      <tr><td class="j">くれる</td><td class="j">くださる</td><td class="j">—</td><td>give (to me)</td></tr>
+      <tr><td class="j">知る／思う</td><td class="j">ご存知だ<span class="rd">ごぞんじだ</span></td><td class="j">存じる／存じ上げる<span class="rd">ぞんじる</span></td><td>know / think</td></tr>
+      <tr><td class="j">会う</td><td class="j">お会いになる</td><td class="j">お目にかかる<span class="rd">おめにかかる</span></td><td>meet</td></tr>
+      <tr><td class="j">借りる</td><td class="j">お借りになる</td><td class="j">拝借する<span class="rd">はいしゃくする</span></td><td>borrow</td></tr>
+      <tr><td class="j">受ける</td><td class="j">お受けになる</td><td class="j">承る<span class="rd">うけたまわる</span></td><td>receive / accept</td></tr>
+      <tr><td class="j">わかる</td><td class="j">—</td><td class="j">承知する／かしこまる</td><td>understand</td></tr>
+      <tr><td class="j">あります</td><td class="j">—</td><td class="j">ございます</td><td>there is (丁)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">存じる vs 存じ上げる</span>
+    <p>存じる is for <em class="t">things</em>: 「その件は存じております」. 存じ上げる is for <em class="t">people</em>: 「山田様のことは存じ上げております」. Using 存じる about a person is a small but audible error.</p>
+  </div>
+
+  <h3>The regular patterns — build any verb</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Pattern</th><th>Formula</th><th>Example</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>尊敬 · standard</td><td class="j">お + ます-stem + になる</td><td class="j">お読みになる</td><td>Most natural honorific</td></tr>
+      <tr><td>尊敬 · light</td><td class="j">〜れる／られる</td><td class="j">読まれる</td><td>Weakest; ambiguous with passive</td></tr>
+      <tr><td>尊敬 · request</td><td class="j">お + stem + ください</td><td class="j">お待ちください</td><td>Firm but polite</td></tr>
+      <tr><td>謙譲 · standard</td><td class="j">お + stem + する／いたす</td><td class="j">お送りいたします</td><td>The default humble</td></tr>
+      <tr><td>謙譲 · 漢語 verbs</td><td class="j">ご + noun + する／いたす</td><td class="j">ご連絡いたします</td><td>Sino-Japanese verbs take ご</td></tr>
+      <tr><td>謙譲 · receiving</td><td class="j">〜ていただく</td><td class="j">ご確認いただく</td><td>"I receive the favour of your checking"</td></tr>
+      <tr><td>謙譲 · permission</td><td class="j">〜させていただく</td><td class="j">対応させていただきます</td><td>See the warning below</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>お or ご?</h3>
+  <p>Native Japanese words (和語, kun-reading) take <b>お</b>; Sino-Japanese words (漢語, on-reading) take <b>ご</b>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>お + 和語</th><th>ご + 漢語</th><th>Irregular — take お despite being 漢語</th></tr></thead>
+    <tbody>
+      <tr><td class="j">お names, お知らせ, お願い, お手数, お客様, お時間, お考え</td><td class="j">ご連絡, ご確認, ご質問, ご対応, ご案内, ご検討, ご都合</td><td class="j">お電話, お約束, お食事, お返事, お礼, お加減, お会計</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><span class="h">Do not attach お／ご to your own neutral actions</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">私がお報告します。<small>報告 is your action and takes ご, not お — and the humble form is ご報告いたします.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">私からご報告いたします。<small>Here ご marks the action as directed at the listener, which is legitimate 謙譲語.</small></span></div>
+  </div>
+
+  <h3>〜させていただく — the most abused form in modern business Japanese</h3>
+  <p>It literally means "I humbly receive permission to ~". It is correct only when two conditions hold: <b>(a)</b> the other party's permission is genuinely involved, and <b>(b)</b> you benefit from the action.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Sentence</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">✓</td><td class="j">本日は休業させていただきます。</td><td>Their tolerance is involved. Correct.</td></tr>
+      <tr><td class="mono">✓</td><td class="j">チケットをクローズさせていただきます。</td><td>You are acting on their case. Correct.</td></tr>
+      <tr><td class="mono">✗</td><td class="j">資料を拝見させていただきました。</td><td>Double humble. 拝見しました is enough.</td></tr>
+      <tr><td class="mono">✗</td><td class="j">歌を歌わせていただきます。</td><td>Nobody's permission is at stake. Just 歌います.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="data"><span class="h">From the corpus</span>
+    <p><span class="fig">させていただき</span> appears <span class="fig">3,621</span> times — and <span class="fig">885</span> of those are the single sentence 「クローズさせていただきます」. The form is common because support work genuinely acts on the customer's property. That is exactly the licensed use. Do not generalise it to every verb.</p>
+  </div>
+
+  <div class="drill"><span class="h">Drill 2.1 — convert to the right keigo</span>
+    <ol>
+      <li>（客が）資料を見た → 　　　　</li>
+      <li>（私が）資料を見た → 　　　　</li>
+      <li>（私が）明日そちらへ行く → 　　　　</li>
+      <li>（部長が）そう言った → 　　　　</li>
+      <li>（私が）名前を知らない（その人を）→ 　　　　</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">お客様が資料をご覧になりました。</li>
+      <li class="j">資料を拝見いたしました。</li>
+      <li class="j">明日そちらへ伺います。</li>
+      <li class="j">部長がそうおっしゃいました。</li>
+      <li class="j">その方は存じ上げません。</li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch2"><label for="d-ch2">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH3 ================= -->
+<section class="chap" id="ch3">
+  <span class="num">I · 土台 Foundation — 03</span>
+  <h2>敬語の失敗<span class="en">How keigo goes wrong</span></h2>
+  <p class="intro">Native speakers make these mistakes too, which is exactly why getting them right marks you as careful rather than merely fluent.</p>
+
+  <h3>二重敬語 — double keigo</h3>
+  <p>Applying two honorific mechanisms to one verb. It sounds obsequious, not respectful.</p>
+  <div class="warn"><span class="h">Doubled forms and their repairs</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">お客様がお帰りになられました。<small>お〜になる + られる. Two honorifics on 帰る.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">お客様がお帰りになりました。</span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">資料を拝見させていただきました。<small>拝見 is already humble; させていただく adds a second layer.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">資料を拝見しました。／拝見いたしました。</span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">おっしゃられる通りです。<small>おっしゃる + られる.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">おっしゃる通りです。</span></div>
+  </div>
+  <p><b>The exception worth knowing:</b> a few doubled forms have fossilised into standard usage and are no longer felt as errors — 「お伺いいたします」 and 「お召し上がりください」 among them. Do not extend the pattern beyond the fixed set.</p>
+
+  <h3>バイト敬語 — convenience-store keigo</h3>
+  <p>A cluster of forms that spread through part-time retail work. They are widely understood but read as uneducated in a corporate setting.</p>
+  <div class="tw"><table>
+    <thead><tr><th>✗ Heard everywhere</th><th>✓ Say instead</th><th>What is wrong</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜の方（ほう）になります</td><td class="j">〜でございます</td><td>方 implies a comparison that does not exist</td></tr>
+      <tr><td class="j">こちらでよろしかったでしょうか</td><td class="j">こちらでよろしいでしょうか</td><td>Past tense on a present decision</td></tr>
+      <tr><td class="j">1,000円からお預かりします</td><td class="j">1,000円お預かりいたします</td><td>Stray から</td></tr>
+      <tr><td class="j">ご注文は以上でよろしかったですか</td><td class="j">ご注文は以上でよろしいでしょうか</td><td>Same past-tense error</td></tr>
+      <tr><td class="j">了解しました（to a customer）</td><td class="j">承知いたしました</td><td>了解 is peer-to-peer or downward</td></tr>
+      <tr><td class="j">ご苦労様です（to a senior）</td><td class="j">お疲れ様です</td><td>ご苦労様 flows downward only</td></tr>
+      <tr><td class="j">なるほどですね</td><td class="j">さようでございますか／おっしゃる通りです</td><td>Not a real form; grates on older listeners</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="data"><span class="h">From the corpus</span>
+    <p>In 1,777 tickets, <span class="fig">承知いたしました</span> and its variants appear <span class="fig">1,381</span> times against just <span class="fig">69</span> for <span class="fig">了解</span> — and nearly all the 了解 instances are internal notes, not customer-facing replies. The professional convention is real and measurable.</p>
+  </div>
+
+  <h3>さ入れ・ら抜き・れ足す</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Error</th><th>✗</th><th>✓</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>さ入れ言葉</td><td class="j">読まさせていただきます</td><td class="j">読ませていただきます</td><td>Godan verbs take 〜せる, not 〜させる</td></tr>
+      <tr><td>ら抜き言葉</td><td class="j">見れます／食べれます</td><td class="j">見られます／食べられます</td><td>Fine in speech, wrong in writing</td></tr>
+      <tr><td>れ足す言葉</td><td class="j">行けれます</td><td class="j">行けます</td><td>Potential already present</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Quick test for さ入れ:</b> if the plain negative ends in 〜あない (読<u>ま</u>ない, 行<u>か</u>ない), use 〜せて. If it ends in 〜ない after え/い (食べ<u>ない</u>, 見<u>ない</u>), use 〜させて.</p>
+
+  <h3>Over-politeness as a failure mode</h3>
+  <p>Excess keigo creates distance. With a colleague you speak to daily, Level 5 is not respectful — it signals that something is wrong, or that you want something.</p>
+  <div class="ex"><span class="tagr">✗ To a teammate</span><span class="j">お忙しいところ大変恐縮ではございますが、ご確認のほど何卒よろしくお願い申し上げます。</span><span class="e">Reads as passive-aggressive, or as a prelude to bad news.</span></div>
+  <div class="ex"><span class="tagr">✓ To a teammate</span><span class="j">お手すきの際にご確認いただけますか。</span><span class="e">Warm, efficient, correctly polite.</span></div>
+
+  <h3>The honorific-verb trap with your own company</h3>
+  <div class="warn"><span class="h">Never honour 内 to 外</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">弊社の山田部長がおっしゃっていました。</span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">弊社の山田が申しておりました。</span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">（客に）こちらの資料をいただけますか。<small>You are asking the customer to receive. Wrong direction.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">こちらの資料をお受け取りください。／ご査収ください。</span></div>
+  </div>
+
+  <div class="drill"><span class="h">Drill 3.1 — find and fix the error</span>
+    <ol>
+      <li class="j">部長が資料をお読みになられました。</li>
+      <li class="j">（客に）弊社の田中課長が伺うとおっしゃっています。</li>
+      <li class="j">ご注文の品はこちらの方になります。</li>
+      <li class="j">先ほどの件、了解しました。（顧客あて）</li>
+      <li class="j">議事録を書かさせていただきます。</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">部長が資料をお読みになりました。<small>二重敬語を解消</small></li>
+      <li class="j">弊社の田中が伺うと申しております。<small>内には尊敬語を使わない</small></li>
+      <li class="j">ご注文の品はこちらでございます。<small>バイト敬語</small></li>
+      <li class="j">承知いたしました。<small>顧客には了解を使わない</small></li>
+      <li class="j">書かせていただきます。<small>さ入れ言葉</small></li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch3"><label for="d-ch3">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH4 ================= -->
+<section class="chap" id="ch4">
+  <span class="num">I · 土台 Foundation — 04</span>
+  <h2>ビジネス文法 45<span class="en">The 45 structures that carry business Japanese</span></h2>
+  <p class="intro">Business Japanese is not a larger grammar than conversational Japanese. It is a narrower one, used with precision. These are the structures that do the work.</p>
+
+  <h3>A · Requesting and receiving</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Force</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜ていただけますか</td><td>Standard request</td><td class="j">ご確認いただけますか。</td></tr>
+      <tr><td class="j">〜ていただけますでしょうか</td><td>Softer, external default</td><td class="j">再度お試しいただけますでしょうか。</td></tr>
+      <tr><td class="j">〜ていただけますと幸いです</td><td>Softest; no obligation implied</td><td class="j">ご教示いただけますと幸いです。</td></tr>
+      <tr><td class="j">〜ていただきたく存じます</td><td>Formal written ✍</td><td class="j">ご対応いただきたく存じます。</td></tr>
+      <tr><td class="j">お／ご〜ください</td><td>Firm instruction</td><td class="j">今しばらくお待ちください。</td></tr>
+      <tr><td class="j">〜願います</td><td>Curt, directive ✍</td><td class="j">ご返信願います。</td></tr>
+      <tr><td class="j">〜のほど</td><td>Blurs the edge of a request</td><td class="j">ご確認のほどよろしくお願いいたします。</td></tr>
+      <tr><td class="j">〜くださいますようお願い申し上げます</td><td>Maximal ✍</td><td class="j">ご了承くださいますようお願い申し上げます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>B · Offering and declaring</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Use</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">お／ご〜いたします</td><td>I will do it (humble)</td><td class="j">ご連絡いたします。</td></tr>
+      <tr><td class="j">〜させていただきます</td><td>I will do it, with your leave</td><td class="j">確認させていただきます。</td></tr>
+      <tr><td class="j">〜いたしかねます</td><td>Polite refusal</td><td class="j">ご対応いたしかねます。</td></tr>
+      <tr><td class="j">〜かねません</td><td>Warning: it might</td><td class="j">遅延が発生しかねません。</td></tr>
+      <tr><td class="j">〜次第、〜</td><td>As soon as ~</td><td class="j">判明次第ご連絡いたします。</td></tr>
+      <tr><td class="j">〜たく、〜</td><td>Wishing to ~ ✍</td><td class="j">ご相談いたしたく、ご連絡いたしました。</td></tr>
+      <tr><td class="j">〜の運びとなりました</td><td>It has come to pass ✍</td><td class="j">リリースの運びとなりました。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>C · Hedging and softening</h3>
+  <p>Japanese business communication assigns responsibility carefully. Hedges are not vagueness — they are precision about your degree of certainty.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Degree</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜かと存じます</td><td>I believe (humble, soft) ✍</td><td class="j">仕様によるものかと存じます。</td></tr>
+      <tr><td class="j">〜と思われます</td><td>It appears (impersonal)</td><td class="j">設定が原因と思われます。</td></tr>
+      <tr><td class="j">〜可能性がございます</td><td>There is a possibility</td><td class="j">再発する可能性がございます。</td></tr>
+      <tr><td class="j">〜ようです／〜模様です</td><td>It seems / reportedly</td><td class="j">復旧した模様です。</td></tr>
+      <tr><td class="j">〜とのことです</td><td>I'm told that ~ (hearsay)</td><td class="j">対応済みとのことです。</td></tr>
+      <tr><td class="j">恐らく／おそらく</td><td>Probably</td><td class="j">おそらくキャッシュが原因です。</td></tr>
+      <tr><td class="j">念のため</td><td>Just to be safe</td><td class="j">念のためご確認ください。</td></tr>
+      <tr><td class="j">一旦</td><td>For now, provisionally</td><td class="j">一旦この方法で進めます。</td></tr>
+      <tr><td class="j">〜かねます</td><td>Cannot (softened)</td><td class="j">お答えいたしかねます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">Why hedges matter more in Japanese</span>
+    <p>An unhedged declarative — 「原因はキャッシュです」— claims full responsibility for the statement. If you are later wrong, you have not merely made an error; you have made an assertion you could not back. 「キャッシュが原因かと存じます」 states the same content while keeping the claim proportionate to your evidence. Japanese colleagues read the difference immediately.</p>
+  </div>
+
+  <h3>D · Connecting and structuring</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Meaning</th><th>Register</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜につきまして／〜に関しまして</td><td>Regarding ~</td><td>Formal ✍ (=〜について)</td></tr>
+      <tr><td class="j">〜にあたり／〜に際し</td><td>On the occasion of ~</td><td>Formal ✍</td></tr>
+      <tr><td class="j">〜に伴い</td><td>Accompanying ~</td><td>Formal ✍</td></tr>
+      <tr><td class="j">〜を踏まえ</td><td>Based on / taking ~ into account</td><td>Formal</td></tr>
+      <tr><td class="j">〜の上で</td><td>After doing ~</td><td>Neutral</td></tr>
+      <tr><td class="j">〜次第です</td><td>That is the situation / hence ✍</td><td>Formal closing of an explanation</td></tr>
+      <tr><td class="j">つきましては</td><td>Therefore / to that end ✍</td><td>Pivot into the request</td></tr>
+      <tr><td class="j">なお</td><td>Additionally, note that</td><td>Adds a secondary point</td></tr>
+      <tr><td class="j">また</td><td>Also</td><td>Neutral addition</td></tr>
+      <tr><td class="j">ただし</td><td>However / provided that</td><td>Introduces a condition</td></tr>
+      <tr><td class="j">恐れ入りますが</td><td>I'm afraid, but ~</td><td>Pivot into an imposition</td></tr>
+      <tr><td class="j">差し支えなければ</td><td>If it's not inconvenient</td><td>Pivot into a personal question</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>E · Reporting state and change</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜ております</td><td>Humble progressive/state</td><td class="j">現在調査を進めております。</td></tr>
+      <tr><td class="j">〜となっております</td><td>It is (by design / by rule)</td><td class="j">仕様上、上限は10件となっております。</td></tr>
+      <tr><td class="j">〜済みです</td><td>Already done</td><td class="j">対応済みです。</td></tr>
+      <tr><td class="j">〜中です</td><td>In progress</td><td class="j">調査中です。</td></tr>
+      <tr><td class="j">〜予定です</td><td>Scheduled to</td><td class="j">来週リリース予定です。</td></tr>
+      <tr><td class="j">〜見込みです</td><td>Expected to</td><td class="j">今週中に完了する見込みです。</td></tr>
+      <tr><td class="j">〜に至っております</td><td>Has reached the state of ✍</td><td class="j">現在も未解決に至っております。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>F · Cause, condition, consequence</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Structure</th><th>Nuance</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜ため</td><td>Because (neutral, written)</td><td class="j">障害発生のため遅延しております。</td></tr>
+      <tr><td class="j">〜により／〜によって</td><td>Due to (agentive)</td><td class="j">設定変更により解消しました。</td></tr>
+      <tr><td class="j">〜に起因する</td><td>Originating in (technical)</td><td class="j">通信断に起因する事象です。</td></tr>
+      <tr><td class="j">〜場合は</td><td>In the case that</td><td class="j">再発した場合はご連絡ください。</td></tr>
+      <tr><td class="j">〜際は</td><td>On the occasion that ✍</td><td class="j">ご不明な際はお知らせください。</td></tr>
+      <tr><td class="j">〜とのことでしたら</td><td>If it is the case that ~</td><td class="j">お急ぎとのことでしたら、先に…</td></tr>
+      <tr><td class="j">〜ますと</td><td>If/when you do ~ (polite conditional)</td><td class="j">再起動いただきますと解消します。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="drill"><span class="h">Drill 4.1 — raise the register</span>
+    <p class="mono" style="font-size:12px;color:var(--ink3)">Rewrite each in formal written business Japanese.</p>
+    <ol>
+      <li class="j">この件について、明日返事します。</li>
+      <li class="j">たぶんキャッシュが原因だと思います。</li>
+      <li class="j">できません。</li>
+      <li class="j">分かったらすぐ連絡します。</li>
+      <li class="j">調べているところです。</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">本件につきましては、明日ご回答いたします。</li>
+      <li class="j">キャッシュに起因するものかと存じます。</li>
+      <li class="j">ご対応いたしかねます。／恐れ入りますが、対応が難しい状況でございます。</li>
+      <li class="j">判明次第、速やかにご連絡いたします。</li>
+      <li class="j">現在、調査を進めております。</li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch4"><label for="d-ch4">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH5 ================= -->
+<section class="chap" id="ch5">
+  <span class="num">II · 書く Writing — 05</span>
+  <h2>メールの構造<span class="en">Email architecture</span></h2>
+  <p class="intro">A Japanese business email is a seven-block structure. The blocks are not stylistic — omitting one is read as a deliberate signal.</p>
+
+  <h3>The seven blocks</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Block</th><th>Japanese</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Subject</td><td class="j">件名</td><td>Noun phrase, topic first, 15–25 chars. Never blank, never "ご質問".</td></tr>
+      <tr><td class="mono">2</td><td>Recipient</td><td class="j">宛名</td><td>会社名 → 部署 → 役職 → 氏名+様. Own line each for formal mail.</td></tr>
+      <tr><td class="mono">3</td><td>Greeting</td><td class="j">挨拶</td><td>お世話になっております。Externally, always.</td></tr>
+      <tr><td class="mono">4</td><td>Self-ID</td><td class="j">名乗り</td><td>会社名 + 名前 + です／と申します. First contact: 申します.</td></tr>
+      <tr><td class="mono">5</td><td>Body</td><td class="j">用件</td><td>Purpose in sentence one. Detail after. Bullets are fine.</td></tr>
+      <tr><td class="mono">6</td><td>Close</td><td class="j">結び</td><td>よろしくお願いいたします and variants.</td></tr>
+      <tr><td class="mono">7</td><td>Signature</td><td class="j">署名</td><td>Fixed block: company, dept, name, address, phone, email.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Subject lines that get opened</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Purpose</th><th>件名</th></tr></thead>
+    <tbody>
+      <tr><td>Request</td><td class="j">【ご依頼】○○資料のご確認について</td></tr>
+      <tr><td>Question</td><td class="j">○○の設定方法についてのご質問</td></tr>
+      <tr><td>Report</td><td class="j">【ご報告】○○障害の調査結果について</td></tr>
+      <tr><td>Urgent</td><td class="j">【至急】○○システム停止のご連絡</td></tr>
+      <tr><td>Meeting</td><td class="j">○○の打ち合わせ日程のご相談</td></tr>
+      <tr><td>Apology</td><td class="j">【お詫び】○○の不具合について</td></tr>
+      <tr><td>Reminder</td><td class="j">【再送】○○のご確認のお願い</td></tr>
+      <tr><td>Thanks</td><td class="j">○○のご対応の御礼</td></tr>
+    </tbody>
+  </table></div>
+  <p>The bracket prefixes 【】 are standard and genuinely useful. 【至急】 obliges you to actually be urgent — overuse destroys its value quickly.</p>
+
+  <h3>宛名 — addressing correctly</h3>
+  <div class="tmpl"><div class="th"><b>Formal external</b><button class="cp">Copy</button></div><pre>株式会社○○
+営業部 部長
+山田 太郎 様</pre></div>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>Form</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Named individual</td><td class="j">山田太郎 様</td><td>Default external</td></tr>
+      <tr><td>Name unknown</td><td class="j">ご担当者様</td><td>Never 御中 + 様 together</td></tr>
+      <tr><td>Company / department</td><td class="j">株式会社○○ 御中</td><td>Organisations take 御中</td></tr>
+      <tr><td>Multiple recipients</td><td class="j">各位</td><td class="j">関係者各位、お客様各位 — never 各位様</td></tr>
+      <tr><td>With a title</td><td class="j">山田部長</td><td>役職 already honours; 山田部長様 is wrong</td></tr>
+      <tr><td>Doctor / teacher</td><td class="j">○○先生</td><td>先生 replaces 様</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>A complete model email</h3>
+  <div class="tmpl"><div class="th"><b>Standard external request</b><button class="cp">Copy</button></div><pre>件名：<span class="v">○○機能の設定方法についてのご質問</span>
+
+<span class="v">株式会社○○</span>
+<span class="v">システム部</span>
+<span class="v">山田 太郎</span> 様
+
+いつもお世話になっております。
+<span class="v">株式会社△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">先日ご案内いただいた○○機能</span>につきまして、
+一点ご確認させていただきたくご連絡いたしました。
+
+<span class="v">現在、設定画面から該当の項目が表示されない状況です。</span>
+<span class="v">お手元の環境では表示されておりますでしょうか。</span>
+
+お忙しいところ恐れ入りますが、
+ご確認のほどよろしくお願いいたします。
+
+―――――――――――――――――
+株式会社△△ カスタマーサポート部
+田中 一郎（たなか いちろう）
+〒100-0001 東京都千代田区○○1-1-1
+TEL: 03-0000-0000
+Email: tanaka@example.co.jp
+―――――――――――――――――</pre></div>
+
+  <h3>Line breaks and visual rhythm</h3>
+  <p>Japanese business email breaks lines at roughly 25–35 full-width characters, at semantic boundaries, with a blank line between thought units. This is not decoration — an unbroken wall of text reads as careless.</p>
+  <div class="warn"><span class="h">Formatting errors that read as rude</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">No 宛名 at all<small>Reads as a memo to a subordinate.</small></span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">Re: Re: Re: Re: 件名<small>Rewrite the subject once the thread changes topic.</small></span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">Emoji or ！ in external mail<small>Internal chat only.</small></span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">Asking three unrelated things in one mail<small>Split them, or number them explicitly ①②③.</small></span></div>
+  </div>
+
+  <h3>CC, BCC, and 返信</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>Meaning</th><th>Convention</th></tr></thead>
+    <tbody>
+      <tr><td class="j">CC に入れる</td><td>Copy in</td><td class="j">「○○様をCCに追加いたしました」 — announce it in the body</td></tr>
+      <tr><td class="j">BCC</td><td>Blind copy</td><td>For mass sends only; never to hide a stakeholder</td></tr>
+      <tr><td class="j">全員に返信</td><td>Reply all</td><td>Default when CC'd parties need the thread</td></tr>
+      <tr><td class="j">転送いたします</td><td>Forwarding</td><td class="j">「以下、ご参考まで転送いたします」</td></tr>
+      <tr><td class="j">横から失礼いたします</td><td>Jumping into a thread</td><td>Standard opener when you were not the addressee</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="done"><input type="checkbox" id="d-ch5"><label for="d-ch5">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH6 ================= -->
+<section class="chap" id="ch6">
+  <span class="num">II · 書く Writing — 06</span>
+  <h2>用件別メール文例<span class="en">The email playbook — twelve intents</span></h2>
+  <p class="intro">Twelve complete models. Replace the marked spans and the mail is ready to send. Each is followed by the one line that does the real work.</p>
+
+  <h3>1 · 依頼 — Requesting something</h3>
+  <div class="tmpl"><div class="th"><b>依頼メール</b><button class="cp">Copy</button></div><pre>件名：【ご依頼】<span class="v">○○資料</span>のご確認のお願い
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">先日ご相談いたしました○○の件</span>につきまして、
+資料がまとまりましたので送付いたします。
+
+つきましては、<span class="v">○月○日（○）</span>までに
+ご確認いただけますと幸いです。
+
+お忙しいところ恐れ入りますが、
+何卒よろしくお願いいたします。</pre></div>
+  <p><b>The working line:</b> <span class="tj">つきましては、○日までにご確認いただけますと幸いです。</span> — つきましては pivots from context to ask, and the deadline is stated as a date, never as 「なるべく早く」.</p>
+
+  <h3>2 · 督促 — Chasing a response</h3>
+  <div class="tmpl"><div class="th"><b>督促メール（1回目）</b><button class="cp">Copy</button></div><pre>件名：【再送】<span class="v">○○の件</span>のご確認のお願い
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">○月○日</span>にご連絡いたしました<span class="v">○○の件</span>につきまして、
+念のため再度ご連絡差し上げました。
+
+行き違いでご対応いただいておりましたら、
+何卒ご容赦くださいませ。
+
+ご多忙のところ恐縮ですが、
+ご確認いただけますと幸いです。</pre></div>
+  <div class="key"><span class="h">The chase without accusation</span>
+    <p><span class="tj">行き違いでしたら何卒ご容赦ください</span> — "if our messages crossed, please forgive me". This sentence is the entire art of Japanese chasing: it assigns the possible fault to circumstance rather than to them. A second chase adds <span class="tj">大変恐縮ですが、本日中にご返信いただけますでしょうか</span>. A third goes to the phone.</p>
+  </div>
+
+  <h3>3 · 謝罪 — Apologising</h3>
+  <div class="tmpl"><div class="th"><b>不具合のお詫び</b><button class="cp">Copy</button></div><pre>件名：【お詫び】<span class="v">○○機能の不具合</span>について
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+このたびは<span class="v">○○機能</span>の不具合により
+多大なご迷惑をおかけし、誠に申し訳ございません。
+
+【発生事象】
+<span class="v">○月○日○時頃より、○○が表示されない事象が発生</span>
+
+【原因】
+<span class="v">○○の設定変更に起因するものと判明いたしました</span>
+
+【対応状況】
+<span class="v">○月○日○時に修正を適用し、現在は復旧しております</span>
+
+【再発防止策】
+<span class="v">リリース前の確認手順に○○を追加いたします</span>
+
+ご不便をおかけしましたことを重ねてお詫び申し上げます。
+今後とも何卒よろしくお願い申し上げます。</pre></div>
+  <p><b>The working structure:</b> apology → what happened → why → what you did → what stops it recurring → apology. Japanese incident mail always closes the loop with 再発防止策. Omitting it makes the apology sound hollow.</p>
+
+  <h3>4 · 断り — Declining</h3>
+  <div class="tmpl"><div class="th"><b>お断りメール</b><button class="cp">Copy</button></div><pre>件名：<span class="v">○○のご依頼</span>について
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+このたびは<span class="v">○○</span>についてご提案いただき、
+誠にありがとうございました。
+
+社内で慎重に検討いたしましたが、
+<span class="v">現在のリソース状況を踏まえ</span>、
+今回は見送らせていただく結論となりました。
+
+ご期待に沿えず誠に申し訳ございません。
+またの機会がございましたら、
+ぜひご相談させていただければ幸いです。</pre></div>
+  <div class="tw"><table>
+    <thead><tr><th>Softness</th><th>Phrase</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Softest</td><td class="j">今回は見送らせていただきます</td><td>Leaves the door open</td></tr>
+      <tr><td>Soft</td><td class="j">ご期待に沿いかねます</td><td>Formal, final but gentle</td></tr>
+      <tr><td>Firm</td><td class="j">ご対応いたしかねます</td><td>Policy-level refusal</td></tr>
+      <tr><td>Firmest</td><td class="j">お受けいたしかねます</td><td>No ambiguity left</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5 · 感謝 — Thanking</h3>
+  <div class="tmpl"><div class="th"><b>御礼メール</b><button class="cp">Copy</button></div><pre>件名：<span class="v">○○のご対応</span>の御礼
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">先日は、急なお願いにもかかわらず迅速にご対応いただき</span>、
+誠にありがとうございました。
+
+おかげさまで<span class="v">予定通りリリースを完了する</span>ことができました。
+<span class="v">山田様</span>のご尽力に、改めて御礼申し上げます。
+
+今後ともどうぞよろしくお願いいたします。</pre></div>
+
+  <h3>6 · 報告 — Reporting</h3>
+  <div class="tmpl"><div class="th"><b>調査結果のご報告</b><button class="cp">Copy</button></div><pre>件名：【ご報告】<span class="v">○○の調査結果</span>について
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">○○の事象</span>につきまして、調査結果をご報告いたします。
+
+■ 結論
+<span class="v">○○が原因であることを確認いたしました。</span>
+
+■ 詳細
+<span class="v">・ログを確認したところ、○時○分に○○が発生</span>
+<span class="v">・同時刻に○○の設定が変更されていることを確認</span>
+
+■ 今後の対応
+<span class="v">・○月○日に恒久対応をリリース予定</span>
+<span class="v">・それまでの回避策は○○でございます</span>
+
+ご不明な点がございましたら、お気軽にお申し付けください。</pre></div>
+  <p><b>結論から書く</b> — conclusion first. This is the single most valued trait in Japanese business writing and the one most often missed by learners who front-load context.</p>
+
+  <h3>7 · 日程調整 — Scheduling</h3>
+  <div class="tmpl"><div class="th"><b>日程調整メール</b><button class="cp">Copy</button></div><pre>件名：<span class="v">○○</span>の打ち合わせ日程のご相談
+
+お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+<span class="v">○○の件</span>につきまして、
+一度お打ち合わせのお時間をいただけますでしょうか。
+
+下記の候補日時でご都合はいかがでしょうか。
+
+　①<span class="v">○月○日（○）10:00〜11:00</span>
+　②<span class="v">○月○日（○）14:00〜15:00</span>
+　③<span class="v">○月○日（○）16:00〜17:00</span>
+
+いずれもご都合が合わない場合は、
+ご希望の日程をお知らせいただけますと幸いです。</pre></div>
+  <p>Always offer three options, always give a range not a start time, always add the escape clause. 「ご都合のよろしい日時をお知らせください」 with no candidates pushes the work onto them and reads as lazy.</p>
+
+  <h3>8 · 紹介・着任 — Introducing yourself</h3>
+  <div class="tmpl"><div class="th"><b>着任のご挨拶</b><button class="cp">Copy</button></div><pre>件名：<span class="v">担当変更</span>のご挨拶
+
+<span class="v">株式会社○○</span>
+<span class="v">山田 太郎</span> 様
+
+お世話になっております。
+このたび<span class="v">○月○日</span>付けで<span class="v">貴社を担当</span>することになりました、
+<span class="v">△△株式会社</span>の<span class="v">田中 一郎</span>と申します。
+
+前任の<span class="v">鈴木</span>より業務を引き継ぎ、
+<span class="v">貴社のご支援</span>を担当させていただきます。
+
+至らぬ点もあるかと存じますが、
+一日も早くお役に立てるよう努めてまいります。
+
+まずは書面にてご挨拶申し上げます。
+今後ともご指導のほど、何卒よろしくお願い申し上げます。</pre></div>
+
+  <h3>9 · 引き継ぎ — Handover</h3>
+  <div class="ex"><span class="tagr">Key sentence</span><span class="j">後任は<span class="v">同部署の鈴木</span>が務めさせていただきます。</span><span class="e">My successor will be Suzuki of the same department.</span></div>
+  <div class="ex"><span class="tagr">Key sentence</span><span class="j">引き継ぎにあたり、ご不明な点がございましたらお申し付けください。</span><span class="e">Please tell us if anything is unclear during the handover.</span></div>
+
+  <h3>10 · 催促への返信 — Replying when you are late</h3>
+  <div class="tmpl"><div class="th"><b>返信が遅れた場合</b><button class="cp">Copy</button></div><pre>お世話になっております。<span class="v">△△</span>の<span class="v">田中</span>でございます。
+
+ご連絡が遅くなり、誠に申し訳ございません。
+
+<span class="v">社内で確認に時間を要しており</span>、
+ご返信が遅れましたことをお詫び申し上げます。
+
+<span class="v">ご質問の件につきましては、以下のとおりです。</span>
+<span class="v">……</span></pre></div>
+  <div class="warn"><span class="h">Never explain the delay at length</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">先週から出張が続いており、また別案件の対応も重なっておりまして…<small>Excuses read as deflection. One clause maximum.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">確認に時間を要し、ご返信が遅れました。申し訳ございません。</span></div>
+  </div>
+
+  <h3>11 · 社内連絡 — Internal announcement</h3>
+  <div class="tmpl"><div class="th"><b>社内メール</b><button class="cp">Copy</button></div><pre>件名：【連絡】<span class="v">○○システム</span>のメンテナンスについて
+
+関係者各位
+
+お疲れ様です。<span class="v">カスタマーサポート部の田中</span>です。
+
+下記のとおり<span class="v">○○システム</span>のメンテナンスを実施します。
+
+　日時：<span class="v">○月○日（○）22:00〜翌2:00</span>
+　影響：<span class="v">当該時間帯はログインできません</span>
+　対象：<span class="v">全ユーザー</span>
+
+ご不便をおかけしますが、ご協力をお願いします。</pre></div>
+  <p>Internal mail drops ございます for です, drops お世話になっております for お疲れ様です, and uses 各位 rather than named addressing. Keigo does not disappear — it flattens.</p>
+
+  <h3>12 · 年末年始・季節の挨拶 — Seasonal</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Occasion</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Year end</td><td class="j">本年も大変お世話になり、誠にありがとうございました。来年もどうぞよろしくお願い申し上げます。</td></tr>
+      <tr><td>New year</td><td class="j">旧年中は格別のご高配を賜り、厚く御礼申し上げます。本年も何卒よろしくお願い申し上げます。</td></tr>
+      <tr><td>Before a holiday</td><td class="j">誠に勝手ながら、○月○日〜○月○日まで休業とさせていただきます。</td></tr>
+      <tr><td>Hot / cold season</td><td class="j">時下ますますご清栄のこととお慶び申し上げます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="drill"><span class="h">Drill 6.1</span>
+    <ol>
+      <li>Write a 督促 for a quote you requested nine days ago.</li>
+      <li>Decline a vendor's proposal without closing the relationship.</li>
+      <li>Report that a bug is fixed, conclusion first, in four lines.</li>
+    </ol>
+    <details><summary>Checklist rather than answers</summary>
+      <ol>
+        <li>Did you date the original mail? Did you include 行き違い? Did you avoid the word 「まだ」?</li>
+        <li>Did you thank them first? Did you give a reason that is not their fault? Did you add またの機会?</li>
+        <li>Is your first sentence the conclusion? Did you state the fix time? Did you offer follow-up?</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch6"><label for="d-ch6">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH7 ================= -->
+<section class="chap" id="ch7">
+  <span class="num">II · 書く Writing — 07</span>
+  <h2>チャット・社内連絡<span class="en">Chat and the spoken-written register</span></h2>
+  <p class="intro">This chapter is built on measurement. 1,052 of the tickets in the corpus are live chat transcripts and 725 are email threads — the same professionals, the same company, two registers. The differences are not what textbooks predict.</p>
+
+  <div class="data"><span class="h">From the corpus — markers per 100,000 characters</span>
+    <p>Chat and email were compared directly on 70 register markers. The headline: <b>the politeness floor does not drop in chat.</b> What drops is the ornamental layer above it.</p>
+  </div>
+
+  <h3>What stays identical</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Marker</th><th>Chat</th><th>Email</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td class="j">ます。</td><td class="num-c">453.1</td><td class="num-c">512.0</td><td>The polite spine never goes away</td></tr>
+      <tr><td class="j">ございます</td><td class="num-c">127.9</td><td class="num-c">139.0</td><td>Formal copula survives chat intact</td></tr>
+      <tr><td class="j">お世話になっております</td><td class="num-c">66.6</td><td class="num-c">72.7</td><td>Opened chats too, essentially as often</td></tr>
+      <tr><td class="j">申し訳ございません</td><td class="num-c">23.3</td><td class="num-c">21.4</td><td>Apology does not get casual</td></tr>
+      <tr><td class="j">ありがとうございます</td><td class="num-c">69.8</td><td class="num-c">72.6</td><td>Thanks is register-neutral</td></tr>
+      <tr><td class="j">何卒</td><td class="num-c">34.4</td><td class="num-c">40.1</td><td>Even this formal intensifier survives</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">The lesson most textbooks get wrong</span>
+    <p>Learners are often told chat is "casual Japanese". In real professional chat it is not. 「お世話になっております」 opens chats at 92% of its email rate. If you drop into plain form because the medium feels informal, you will be the only person in the room doing it.</p>
+  </div>
+
+  <h3>What is distinctly written (email-skewed)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Marker</th><th>Chat</th><th>Email</th><th>Skew</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="j">存じます</td><td class="num-c">0.7</td><td class="num-c">3.6</td><td class="num-c">3.5×</td><td>Classical humble verbs live in writing</td></tr>
+      <tr><td class="j">頂戴</td><td class="num-c">0.0</td><td class="num-c">1.1</td><td class="num-c">3.3×</td><td>Effectively absent from chat</td></tr>
+      <tr><td class="j">いつもお世話になっております</td><td class="num-c">3.2</td><td class="num-c">11.5</td><td class="num-c">3.3×</td><td>The long form is a letter convention</td></tr>
+      <tr><td class="j">伺い</td><td class="num-c">0.9</td><td class="num-c">3.8</td><td class="num-c">3.0×</td><td>Written humble register</td></tr>
+      <tr><td class="j">念のため</td><td class="num-c">0.7</td><td class="num-c">2.4</td><td class="num-c">2.5×</td><td>Considered hedging needs space</td></tr>
+      <tr><td class="j">いただけますでしょうか</td><td class="num-c">6.9</td><td class="num-c">17.7</td><td class="num-c">2.4×</td><td>The long request form is a written device</td></tr>
+      <tr><td class="j">かと存じます</td><td class="num-c">0.2</td><td class="num-c">1.2</td><td class="num-c">2.3×</td><td>Formal hedge</td></tr>
+      <tr><td class="j">平素</td><td class="num-c">0.0</td><td class="num-c">0.6</td><td class="num-c">2.2×</td><td>Letter-only</td></tr>
+      <tr><td class="j">お手数</td><td class="num-c">11.1</td><td class="num-c">19.5</td><td class="num-c">1.7×</td><td>Cushion words thin out in real time</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What is distinctly spoken (chat-skewed)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Marker</th><th>Chat</th><th>Email</th><th>Skew</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="j">ますか?（半角）</td><td class="num-c">10.7</td><td class="num-c">0.6</td><td class="num-c">10.3×</td><td>Typed fast; half-width punctuation is a chat tell</td></tr>
+      <tr><td class="j">なるほど</td><td class="num-c">3.4</td><td class="num-c">0.7</td><td class="num-c">3.4×</td><td>Aizuchi needs a live interlocutor</td></tr>
+      <tr><td class="j">わかりました</td><td class="num-c">4.9</td><td class="num-c">1.1</td><td class="num-c">3.3×</td><td>Email prefers 承知いたしました</td></tr>
+      <tr><td class="j">ますね</td><td class="num-c">1.1</td><td class="num-c">0.1</td><td class="num-c">2.6×</td><td>ね seeks live agreement</td></tr>
+      <tr><td class="j">大丈夫</td><td class="num-c">3.1</td><td class="num-c">1.4</td><td class="num-c">1.9×</td><td>Quick reassurance</td></tr>
+      <tr><td class="j">かしこまりました</td><td class="num-c">0.4</td><td class="num-c">0.1</td><td class="num-c">1.5×</td><td>Service-desk spoken convention</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Practical rules for chat</h3>
+  <ol class="body">
+    <li><b>Keep です／ます and ございます.</b> They cost nothing and their absence is loud.</li>
+    <li><b>Shorten the request, not the politeness.</b> 「ご確認いただけますか」 rather than 「ご確認いただけますでしょうか」.</li>
+    <li><b>Use 承知しました over 承知いたしました</b> in fast internal chat; keep the long form for customers.</li>
+    <li><b>Aizuchi is allowed and expected</b> — 「なるほど」「かしこまりました」「ありがとうございます」 as standalone turns.</li>
+    <li><b>Never drop to plain form</b> with anyone senior or external, no matter how fast the exchange.</li>
+    <li><b>One idea per message.</b> Japanese chat culture favours several short messages over one long one.</li>
+  </ol>
+
+  <h3>Internal chat — Slack and Teams</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Intent</th><th>Chat form</th><th>Email equivalent</th></tr></thead>
+    <tbody>
+      <tr><td>Open</td><td class="j">お疲れ様です。</td><td class="j">お世話になっております。</td></tr>
+      <tr><td>Ask</td><td class="j">ご確認いただけますか。</td><td class="j">ご確認いただけますでしょうか。</td></tr>
+      <tr><td>Accept</td><td class="j">承知しました。</td><td class="j">承知いたしました。</td></tr>
+      <tr><td>Nudge</td><td class="j">お手すきの際にご確認ください。</td><td class="j">ご多忙のところ恐縮ですが、ご確認のほどお願いいたします。</td></tr>
+      <tr><td>Thank</td><td class="j">助かります、ありがとうございます。</td><td class="j">ご対応いただき誠にありがとうございます。</td></tr>
+      <tr><td>Flag urgency</td><td class="j">お急ぎで恐縮ですが、本日中にご確認いただけますと助かります。</td><td class="j">【至急】…</td></tr>
+      <tr><td>Hand off</td><td class="j">こちら、○○さんにご相談してもよろしいでしょうか。</td><td class="j">○○をCCに追加いたしました。</td></tr>
+      <tr><td>Sign off</td><td class="j">よろしくお願いします。</td><td class="j">何卒よろしくお願い申し上げます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="dlg"><div class="dh">Internal chat · asking a senior colleague for help</div>
+    <div class="turn me"><span class="who">You</span><span class="say">お疲れ様です。<br>今、<span class="v">○○の件</span>で少し詰まっておりまして、5分ほどお時間いただけますでしょうか。<small>Opens, states the problem exists, asks for a bounded amount of time.</small></span></div>
+    <div class="turn"><span class="who">先輩</span><span class="say">お疲れ様です。大丈夫ですよ、どうされました？</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">ありがとうございます。<br><span class="v">○○の設定を変更したのですが、反映されない状況です。</span><br>確認すべき箇所について、ご助言いただけますと幸いです。<small>Facts, then a specific ask. Never just 「わかりません」.</small></span></div>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch7"><label for="d-ch7">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH8 ================= -->
+<section class="chap" id="ch8">
+  <span class="num">II · 書く Writing — 08</span>
+  <h2>ビジネス文書<span class="en">Internal documents</span></h2>
+  <p class="intro">Documents use 常体 (だ・である) or 敬体 (です・ます) consistently — never both. Reports and minutes normally take 常体; anything a customer sees takes 敬体.</p>
+
+  <h3>議事録 — Meeting minutes</h3>
+  <div class="tmpl"><div class="th"><b>議事録</b><button class="cp">Copy</button></div><pre>【<span class="v">○○プロジェクト</span> 定例会 議事録】
+
+日時：<span class="v">2026年9月18日（木）14:00〜15:00</span>
+場所：<span class="v">オンライン（Zoom）</span>
+出席：<span class="v">山田、田中、鈴木（以上△△）／佐藤様（○○社）</span>
+記録：<span class="v">田中</span>
+
+■ 決定事項
+1. <span class="v">○○の仕様は案Aで確定。</span>
+2. <span class="v">リリース日は10月15日とする。</span>
+
+■ 検討事項
+1. <span class="v">○○の負荷試験の要否。次回までに鈴木が調査。</span>
+
+■ ToDo
+| 内容 | 担当 | 期日 |
+| <span class="v">仕様書の更新</span> | <span class="v">田中</span> | <span class="v">9/20</span> |
+| <span class="v">負荷試験の調査</span> | <span class="v">鈴木</span> | <span class="v">9/25</span> |
+
+■ 次回
+<span class="v">9月25日（木）14:00〜</span>
+
+以上</pre></div>
+  <div class="key"><span class="h">決定事項 first, always</span>
+    <p>Japanese minutes lead with what was <em class="t">decided</em>, not with what was discussed. A reader who opens the document three months later needs the decision, and the 以上 at the end is not optional — it signals the document is complete and nothing was truncated.</p>
+  </div>
+
+  <h3>報告書 — Report</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Section</th><th>Japanese</th><th>Contains</th></tr></thead>
+    <tbody>
+      <tr><td>Title</td><td class="j">標題／件名</td><td>Noun phrase</td></tr>
+      <tr><td>Conclusion</td><td class="j">結論／概要</td><td>Two or three lines, first</td></tr>
+      <tr><td>Background</td><td class="j">背景／経緯</td><td>Why this exists</td></tr>
+      <tr><td>Findings</td><td class="j">調査結果／詳細</td><td>Evidence, numbered</td></tr>
+      <tr><td>Analysis</td><td class="j">考察</td><td>Your interpretation, hedged</td></tr>
+      <tr><td>Action</td><td class="j">今後の対応</td><td>Who does what by when</td></tr>
+      <tr><td>Attachments</td><td class="j">添付資料</td><td>Listed, numbered</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>日報・週報 — Daily and weekly report</h3>
+  <div class="tmpl"><div class="th"><b>週報</b><button class="cp">Copy</button></div><pre>【週報】<span class="v">9/15〜9/19</span>　<span class="v">田中</span>
+
+■ 今週の実績
+・<span class="v">○○対応：チケット12件クローズ</span>
+・<span class="v">△△の調査を完了、Jira起票済み（MABL-0000）</span>
+
+■ 来週の予定
+・<span class="v">○○のリリース対応</span>
+・<span class="v">△△のドキュメント整備</span>
+
+■ 課題・相談事項
+・<span class="v">○○の再現環境が不足。要相談。</span>
+
+以上</pre></div>
+
+  <h3>提案書 — Proposal</h3>
+  <p>The Japanese proposal follows a fixed logic: <b>現状 → 課題 → 提案 → 効果 → 費用 → スケジュール</b>. Leading with your solution before establishing the shared problem reads as pushy and routinely fails.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Section</th><th>Framing phrase</th></tr></thead>
+    <tbody>
+      <tr><td class="j">現状</td><td class="j">現在、○○という状況にございます。</td></tr>
+      <tr><td class="j">課題</td><td class="j">これにより、○○という課題が生じております。</td></tr>
+      <tr><td class="j">提案</td><td class="j">つきましては、○○をご提案申し上げます。</td></tr>
+      <tr><td class="j">効果</td><td class="j">導入により、○○の改善が見込まれます。</td></tr>
+      <tr><td class="j">費用</td><td class="j">概算費用は○○円を想定しております。</td></tr>
+      <tr><td class="j">スケジュール</td><td class="j">○月より順次展開する予定でございます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>稟議書 — Internal approval request</h3>
+  <p>稟議 is the circulating approval document. It is short, factual, and written to be signed rather than read with interest.</p>
+  <div class="ex"><span class="tagr">Opening</span><span class="j">標記の件につき、下記のとおり承認を賜りたく申請いたします。</span><span class="e">Regarding the above matter, I request approval as follows.</span></div>
+  <div class="ex"><span class="tagr">Closing</span><span class="j">ご査収のうえ、ご承認くださいますようお願い申し上げます。</span><span class="e">Please review and approve.</span></div>
+
+  <div class="done"><input type="checkbox" id="d-ch8"><label for="d-ch8">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH9 ================= -->
+<section class="chap" id="ch9">
+  <span class="num">III · 話す Speaking — 09</span>
+  <h2>電話応対<span class="en">The telephone</span></h2>
+  <p class="intro">The phone is where Business Japanese is hardest: no time to compose, no face to read, and a fixed script that everyone else already knows. Learn the script and the difficulty collapses.</p>
+
+  <h3>The fixed opening</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>You say</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Answering, within 3 rings</td><td class="j">はい、△△株式会社でございます。</td><td>もしもし is never used in business</td></tr>
+      <tr><td>Answering after 3+ rings</td><td class="j">大変お待たせいたしました。△△株式会社でございます。</td><td>Mandatory apology</td></tr>
+      <tr><td>Calling out</td><td class="j">お世話になっております。△△の田中と申します。</td><td>Company then name, always</td></tr>
+      <tr><td>Asking for someone</td><td class="j">恐れ入りますが、営業部の山田様はいらっしゃいますでしょうか。</td><td>Department then name</td></tr>
+      <tr><td>Confirming who called</td><td class="j">恐れ入りますが、お名前をもう一度お伺いしてもよろしいでしょうか。</td><td>Never 「誰ですか」</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="dlg"><div class="dh">Full call · taking a message for an absent colleague</div>
+    <div class="turn me"><span class="who">You</span><span class="say">はい、△△株式会社でございます。</span></div>
+    <div class="turn"><span class="who">相手</span><span class="say">お世話になっております。○○商事の佐藤と申します。営業部の山田様はいらっしゃいますでしょうか。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">○○商事の佐藤様でいらっしゃいますね。いつもお世話になっております。<br>申し訳ございません、山田はただいま席を外しております。<small>Repeat their name back — it confirms you heard and buys a second. Then 内 rules: 山田, no title, humble verb.</small></span></div>
+    <div class="turn"><span class="who">相手</span><span class="say">では、戻られましたらお電話いただけますでしょうか。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">かしこまりました。<br>念のため、お電話番号をお伺いしてもよろしいでしょうか。<small>Always re-confirm the number even if you have it.</small></span></div>
+    <div class="turn"><span class="who">相手</span><span class="say">03-0000-0000です。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">03-0000-0000でございますね。復唱いたします。<br>○○商事の佐藤様より、山田へ折り返しのお電話をとのことで承りました。<br>私、カスタマーサポート部の田中が承りました。<small>復唱 (read-back) then 名乗り. Giving your own name at the end is obligatory and often forgotten.</small></span></div>
+    <div class="turn"><span class="who">相手</span><span class="say">よろしくお願いします。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">お電話ありがとうございました。失礼いたします。<small>Let them hang up first. If they wait, replace the receiver gently.</small></span></div>
+  </div>
+
+  <h3>The five things you will need mid-call</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Need</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>Put on hold</td><td class="j">少々お待ちいただけますでしょうか。</td></tr>
+      <tr><td>Come back from hold</td><td class="j">大変お待たせいたしました。</td></tr>
+      <tr><td>Transfer</td><td class="j">担当の者にお繋ぎいたしますので、少々お待ちください。</td></tr>
+      <tr><td>Couldn't hear</td><td class="j">恐れ入ります、少々お電話が遠いようでございます。</td></tr>
+      <tr><td>Need to call back</td><td class="j">確認のうえ、折り返しご連絡差し上げてもよろしいでしょうか。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">お電話が遠いようです</span>
+    <p>The polite fiction that saves every call. You never say 「聞こえません」 (you can't hear) or 「声が小さいです」 (you're too quiet) — both assign the fault to them or their equipment. 「お電話が遠いようでございます」 blames the line. Nobody believes it; everybody uses it.</p>
+  </div>
+
+  <h3>Absence phrases — 内 forms</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Reality</th><th>What you say to an outsider</th></tr></thead>
+    <tbody>
+      <tr><td>Stepped away from desk</td><td class="j">ただいま席を外しております。</td></tr>
+      <tr><td>In a meeting</td><td class="j">ただいま会議中でございます。</td></tr>
+      <tr><td>Out of the office</td><td class="j">本日は外出しております。</td></tr>
+      <tr><td>Off today</td><td class="j">本日は休みを取っております。</td></tr>
+      <tr><td>Already gone home</td><td class="j">本日は失礼させていただきました。</td></tr>
+      <tr><td>Left the company</td><td class="j">○○は退職いたしました。後任の△△がおります。</td></tr>
+      <tr><td>On another line</td><td class="j">あいにく他の電話に出ております。</td></tr>
+    </tbody>
+  </table></div>
+  <p>Note 「本日は失礼させていただきました」 for "has gone home" — saying 「帰りました」 sounds as though they left early or casually.</p>
+
+  <h3>Numbers on the phone</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Digit</th><th>Say</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">0</td><td class="j">ゼロ</td><td>まる is used but ゼロ is clearer</td></tr>
+      <tr><td class="mono">4</td><td class="j">よん</td><td>し is confusable with 7</td></tr>
+      <tr><td class="mono">7</td><td class="j">なな</td><td>しち is confusable with 1</td></tr>
+      <tr><td class="mono">9</td><td class="j">きゅう</td><td>く is confusable with 2</td></tr>
+      <tr><td class="mono">–</td><td class="j">の</td><td class="j">03-1234-5678 → ゼロさんの　いちにさんよんの　ごうろくななはち</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="drill"><span class="h">Drill 9.1 — say these aloud</span>
+    <ol>
+      <li>Answer the phone after five rings.</li>
+      <li>Tell a caller that 鈴木 is in a meeting until 3pm.</li>
+      <li>Ask the caller to repeat their company name.</li>
+      <li>Read back the number 090-8765-4321.</li>
+      <li>Close the call having taken a message.</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">大変お待たせいたしました。△△株式会社でございます。</li>
+      <li class="j">申し訳ございません、鈴木はただいま会議中でございまして、15時頃まで席を外しております。</li>
+      <li class="j">恐れ入りますが、御社名をもう一度お伺いしてもよろしいでしょうか。</li>
+      <li class="j">ゼロきゅうゼロの　はちななろくごの　よんさんにいち　でございますね。</li>
+      <li class="j">私、田中が承りました。お電話ありがとうございました。失礼いたします。</li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch9"><label for="d-ch9">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH10 ================= -->
+<section class="chap" id="ch10">
+  <span class="num">III · 話す Speaking — 10</span>
+  <h2>会議<span class="en">Meetings</span></h2>
+  <p class="intro">Japanese meetings usually confirm decisions rather than make them. Knowing this changes what you say in the room — and what you must do before entering it.</p>
+
+  <h3>根回し — the work before the meeting</h3>
+  <p>根回し (nemawashi, literally "digging around the roots") is the practice of securing agreement individually before the meeting. It is not backroom politics; it is the expected process. Raising a genuinely new proposal cold in a meeting is likely to fail regardless of merit, because nobody can consent on behalf of an absent stakeholder.</p>
+  <div class="ex"><span class="tagr">The 根回し approach</span><span class="j">お忙しいところ恐れ入ります。次回の会議で<span class="v">○○</span>をご提案しようと考えておりまして、事前に一度ご意見を伺えないでしょうか。</span><span class="e">Sorry to trouble you. I'm thinking of proposing ○○ at the next meeting — could I get your view beforehand?</span></div>
+
+  <h3>Opening and framing</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Function</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Start</td><td class="j">それでは、お時間になりましたので始めさせていただきます。</td></tr>
+      <tr><td>State the agenda</td><td class="j">本日の議題は○点ございます。</td></tr>
+      <tr><td>Set the goal</td><td class="j">本日は○○について結論を出せればと考えております。</td></tr>
+      <tr><td>Time-box</td><td class="j">15時までを予定しております。</td></tr>
+      <tr><td>Assign minutes</td><td class="j">議事録は私、田中が取らせていただきます。</td></tr>
+      <tr><td>Move on</td><td class="j">それでは次の議題に移らせていただきます。</td></tr>
+      <tr><td>Close</td><td class="j">本日はお時間をいただきありがとうございました。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Agreeing, and the many ways of disagreeing</h3>
+  <p>Direct disagreement — 「違います」「反対です」 — is available but costly. The graded ladder below is what colleagues actually use.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Strength</th><th>Phrase</th><th>Literal force</th></tr></thead>
+    <tbody>
+      <tr><td>Full agreement</td><td class="j">おっしゃる通りかと存じます。</td><td>Exactly as you say</td></tr>
+      <tr><td>Agreement + addition</td><td class="j">賛成です。加えて、○○も考慮できればと思います。</td><td>Yes, and</td></tr>
+      <tr><td>Softest doubt</td><td class="j">一点だけ確認させていただけますか。</td><td>"Just one check" — usually a real objection</td></tr>
+      <tr><td>Mild doubt</td><td class="j">○○という理解で合っておりますでしょうか。</td><td>Exposes the flaw by asking</td></tr>
+      <tr><td>Reservation</td><td class="j">少し気になる点がございまして…</td><td>Something bothers me</td></tr>
+      <tr><td>Alternative</td><td class="j">別の案として、○○という考え方もあるかと思います。</td><td>As another option</td></tr>
+      <tr><td>Concern</td><td class="j">懸念点として、○○が挙げられるかと存じます。</td><td>A concern would be</td></tr>
+      <tr><td>Clear objection</td><td class="j">恐れ入りますが、○○の点で難しいかと存じます。</td><td>Difficult — which means no</td></tr>
+      <tr><td>Blocking</td><td class="j">申し訳ございませんが、その進め方には賛成しかねます。</td><td>Rare; deploy once a year</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">難しいです means no</span>
+    <p>「難しいですね」 is not an invitation to help solve a difficulty. It is a refusal that preserves the other party's face. Likewise 「検討させていただきます」 in a sales context frequently means no, and 「前向きに検討します」 means maybe. Read the room, and use the same softening yourself rather than forcing a blunt 「できません」.</p>
+  </div>
+
+  <h3>Interrupting and holding the floor</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Need</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Cut in</td><td class="j">お話の途中で恐れ入りますが、</td></tr>
+      <tr><td>Add a point</td><td class="j">一点、補足させていただいてもよろしいでしょうか。</td></tr>
+      <tr><td>Ask to finish</td><td class="j">最後まで申し上げてもよろしいでしょうか。</td></tr>
+      <tr><td>Buy time</td><td class="j">少しお時間をいただけますでしょうか。確認のうえ、改めてご回答いたします。</td></tr>
+      <tr><td>Park a topic</td><td class="j">こちらは一旦持ち帰らせていただき、別途ご相談させてください。</td></tr>
+      <tr><td>Return to topic</td><td class="j">話を戻させていただきますと、</td></tr>
+      <tr><td>Summarise</td><td class="j">ここまでを整理させていただきますと、</td></tr>
+      <tr><td>Confirm a decision</td><td class="j">それでは、○○ということで決定とさせていただいてよろしいでしょうか。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="dlg"><div class="dh">Disagreeing with a senior without damage</div>
+    <div class="turn"><span class="who">部長</span><span class="say">では、この方針で来週から進めましょう。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">承知いたしました。<br>一点だけ確認させていただいてもよろしいでしょうか。<small>Never open with the objection. Open with acceptance, then request permission to probe.</small></span></div>
+    <div class="turn"><span class="who">部長</span><span class="say">どうぞ。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">来週からですと、<span class="v">○○の検証</span>が間に合わない可能性がございまして、<br>懸念点として共有させていただければと思います。<small>Frame as sharing a concern, not as blocking. 可能性がございます keeps it hedged.</small></span></div>
+    <div class="turn"><span class="who">部長</span><span class="say">なるほど。どれくらい必要ですか。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">＋<span class="v">3日</span>いただければ、と考えております。<br><span class="v">再来週の火曜</span>からであれば確実に進められるかと存じます。<small>Always arrive with the alternative already costed.</small></span></div>
+  </div>
+
+  <h3>Vocabulary of the meeting room</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>Reading</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="j">議題</td><td class="j">ぎだい</td><td>agenda item</td></tr>
+      <tr><td class="j">議事録</td><td class="j">ぎじろく</td><td>minutes</td></tr>
+      <tr><td class="j">決定事項</td><td class="j">けっていじこう</td><td>decisions</td></tr>
+      <tr><td class="j">懸案事項</td><td class="j">けんあんじこう</td><td>outstanding issues</td></tr>
+      <tr><td class="j">持ち帰る</td><td class="j">もちかえる</td><td>take back for internal discussion</td></tr>
+      <tr><td class="j">擦り合わせ</td><td class="j">すりあわせ</td><td>aligning positions</td></tr>
+      <tr><td class="j">たたき台</td><td class="j">たたきだい</td><td>first draft to be attacked</td></tr>
+      <tr><td class="j">落とし所</td><td class="j">おとしどころ</td><td>the landing point / compromise</td></tr>
+      <tr><td class="j">認識合わせ</td><td class="j">にんしきあわせ</td><td>getting on the same page</td></tr>
+      <tr><td class="j">棚上げ</td><td class="j">たなあげ</td><td>shelving an issue</td></tr>
+      <tr><td class="j">巻き取る</td><td class="j">まきとる</td><td>absorb someone's task</td></tr>
+      <tr><td class="j">アサイン</td><td class="j">—</td><td>assign</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="done"><input type="checkbox" id="d-ch10"><label for="d-ch10">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH11 ================= -->
+<section class="chap" id="ch11">
+  <span class="num">III · 話す Speaking — 11</span>
+  <h2>プレゼンテーション<span class="en">Presentations, internal and external</span></h2>
+  <p class="intro">A Japanese presentation is judged on structure and preparedness more than on delivery energy. Signpost relentlessly; the audience is following your logic, not your charisma.</p>
+
+  <h3>The opening</h3>
+  <div class="tmpl"><div class="th"><b>External presentation · opening</b><button class="cp">Copy</button></div><pre>本日はお忙しい中、お時間をいただき誠にありがとうございます。
+<span class="v">△△株式会社</span>の<span class="v">田中</span>と申します。
+
+本日は「<span class="v">○○について</span>」ご説明させていただきます。
+お時間は<span class="v">30分</span>、その後<span class="v">15分</span>ほど
+質疑応答のお時間をいただければと存じます。
+
+本日の内容は大きく<span class="v">3</span>点ございます。
+①<span class="v">現状の課題</span>
+②<span class="v">弊社のご提案</span>
+③<span class="v">導入スケジュールと費用</span>
+
+それでは、順にご説明いたします。</pre></div>
+
+  <h3>Signposting through the body</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Function</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Move to next section</td><td class="j">続きまして、○○についてご説明いたします。</td></tr>
+      <tr><td>Point at the slide</td><td class="j">お手元の資料○ページをご覧ください。</td></tr>
+      <tr><td>Emphasise</td><td class="j">特に申し上げたいのは、○○という点でございます。</td></tr>
+      <tr><td>Give evidence</td><td class="j">こちらのデータをご覧いただきますと、○○であることが分かります。</td></tr>
+      <tr><td>Concede</td><td class="j">確かに○○という課題もございます。ただし、</td></tr>
+      <tr><td>Summarise a section</td><td class="j">ここまでを整理いたしますと、○○ということになります。</td></tr>
+      <tr><td>Skip for time</td><td class="j">お時間の都合上、詳細は資料をご参照いただければと存じます。</td></tr>
+      <tr><td>Conclude</td><td class="j">最後に、改めて要点を申し上げます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Numbers and change</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="j">前年比で20%増加しております</td><td>Up 20% year on year</td></tr>
+      <tr><td class="j">約3割削減いたしました</td><td>Reduced by roughly 30%</td></tr>
+      <tr><td class="j">横ばいで推移しております</td><td>Holding flat</td></tr>
+      <tr><td class="j">大幅に改善しております</td><td>Substantially improved</td></tr>
+      <tr><td class="j">半減いたしました</td><td>Halved</td></tr>
+      <tr><td class="j">2倍に増加しました</td><td>Doubled</td></tr>
+      <tr><td class="j">上回る／下回る</td><td>Exceed / fall below</td></tr>
+      <tr><td class="j">見込みでございます</td><td>Is forecast to be</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>質疑応答 — handling Q&amp;A</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Invite questions</td><td class="j">ご質問がございましたら、お願いいたします。</td></tr>
+      <tr><td>Acknowledge a question</td><td class="j">ご質問ありがとうございます。</td></tr>
+      <tr><td>Buy a moment</td><td class="j">ご質問の趣旨を確認させていただいてもよろしいでしょうか。</td></tr>
+      <tr><td>Answer directly</td><td class="j">結論から申し上げますと、○○でございます。</td></tr>
+      <tr><td>Don't know</td><td class="j">恐れ入ります、その点は確認のうえ、改めてご回答いたします。</td></tr>
+      <tr><td>Out of scope</td><td class="j">本日の範囲を超えますので、別途ご説明の機会をいただければと存じます。</td></tr>
+      <tr><td>Hostile question</td><td class="j">ご指摘ありがとうございます。おっしゃる点は重く受け止めております。</td></tr>
+      <tr><td>Close Q&amp;A</td><td class="j">よろしいでしょうか。本日はありがとうございました。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">Never bluff an answer</span>
+    <p>「確認のうえ、改めてご回答いたします」 costs you nothing in Japanese business culture and is strictly preferred to a confident guess. Being caught improvising damages trust far more than admitting you need to check. Follow up the same day.</p>
+  </div>
+
+  <h3>Internal vs external</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>社内</th><th>社外</th></tr></thead>
+    <tbody>
+      <tr><td>Opening</td><td class="j">お疲れ様です。○○の件、共有します。</td><td class="j">本日はお時間をいただき誠にありがとうございます。</td></tr>
+      <tr><td>Register</td><td class="j">です・ます</td><td class="j">ございます・申し上げます</td></tr>
+      <tr><td>Self-reference</td><td class="j">うち／当部</td><td class="j">弊社</td></tr>
+      <tr><td>Their side</td><td class="j">○○部さん</td><td class="j">御社／貴社</td></tr>
+      <tr><td>Conclusion first?</td><td>Yes, aggressively</td><td>Yes, after the framing</td></tr>
+      <tr><td>Closing</td><td class="j">以上です。ご質問あればお願いします。</td><td class="j">ご清聴ありがとうございました。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="done"><input type="checkbox" id="d-ch11"><label for="d-ch11">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH12 ================= -->
+<section class="chap" id="ch12">
+  <span class="num">III · 話す Speaking — 12</span>
+  <h2>相槌と間<span class="en">Aizuchi, pacing, and sounding like a colleague</span></h2>
+  <p class="intro">Aizuchi are the short responses a Japanese listener produces continuously. They are not interruptions — silence while someone speaks reads as disengagement or disagreement.</p>
+
+  <h3>The aizuchi ladder</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Form</th><th>Register</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="j">はい</td><td>All</td><td>I'm following — not "yes I agree"</td></tr>
+      <tr><td class="j">ええ</td><td>Neutral</td><td>Softer than はい</td></tr>
+      <tr><td class="j">そうですね</td><td>Neutral</td><td>Agreement, or a stall before disagreeing</td></tr>
+      <tr><td class="j">なるほど</td><td>Peer / down</td><td>I see. Avoid to a client; use さようでございますか</td></tr>
+      <tr><td class="j">さようでございますか</td><td>Up / external</td><td>The formal "I see"</td></tr>
+      <tr><td class="j">おっしゃる通りです</td><td>Up / external</td><td>Strong agreement</td></tr>
+      <tr><td class="j">確かに</td><td>Peer</td><td>Conceding a point</td></tr>
+      <tr><td class="j">かしこまりました</td><td>Service</td><td>Understood, will act</td></tr>
+      <tr><td class="j">承知いたしました</td><td>All business</td><td>Understood (the safe default)</td></tr>
+      <tr><td class="j">大変ですね</td><td>Peer</td><td>Sympathy — very common, very useful</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="data"><span class="h">From the corpus</span>
+    <p>In live chat, <span class="fig">なるほど</span> runs at <span class="fig">3.4×</span> its email rate and <span class="fig">わかりました</span> at <span class="fig">3.3×</span>. Aizuchi are a real-time phenomenon. In writing they mostly vanish and are replaced by 承知いたしました — one measured acknowledgement rather than a stream of small ones.</p>
+  </div>
+
+  <h3>Hedging in speech</h3>
+  <p>Spoken Japanese softens far more than written. These fillers are not weakness; omitting them makes you sound abrupt.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>Function</th></tr></thead>
+    <tbody>
+      <tr><td class="j">ちょっと…</td><td>Softens a refusal without stating it</td></tr>
+      <tr><td class="j">少々お待ちください</td><td>Buys time politely</td></tr>
+      <tr><td class="j">〜かなと思います</td><td>I think, tentatively (internal only)</td></tr>
+      <tr><td class="j">〜という形で</td><td>"In the form of ~" — softens a proposal</td></tr>
+      <tr><td class="j">〜させていただければと</td><td>Trails off deliberately; leaves them room</td></tr>
+      <tr><td class="j">〜あたりでいかがでしょうか</td><td>Around ~, how about it</td></tr>
+      <tr><td class="j">念のためですが</td><td>Just to be safe — defuses a correction</td></tr>
+      <tr><td class="j">私の理解では</td><td>As I understand it — owns the possible error</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><span class="h">Trailing off is a skill, not a failure</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">それはできません。<small>Grammatically fine, socially blunt.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">そちらは少々難しいかもしれません…<small>The ellipsis does real work. The listener completes the refusal themselves, and nobody loses face.</small></span></div>
+  </div>
+
+  <h3>Greetings through the working day</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Moment</th><th>Say</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Arriving</td><td class="j">おはようございます</td><td>Used all day in many workplaces</td></tr>
+      <tr><td>Passing a colleague</td><td class="j">お疲れ様です</td><td>The universal workplace lubricant</td></tr>
+      <tr><td>Leaving first</td><td class="j">お先に失礼いたします</td><td>Mandatory</td></tr>
+      <tr><td>Seeing someone off</td><td class="j">お疲れ様でした</td><td>Reply to the above</td></tr>
+      <tr><td>Going out</td><td class="j">行ってまいります</td><td>Humble 行ってきます</td></tr>
+      <tr><td>Returning</td><td class="j">ただいま戻りました</td><td></td></tr>
+      <tr><td>Welcoming them back</td><td class="j">お帰りなさいませ</td><td></td></tr>
+      <tr><td>Thanking for work done</td><td class="j">ご対応ありがとうございました</td><td>Specific beats generic</td></tr>
+      <tr><td>Before a holiday</td><td class="j">よいお年をお迎えください</td><td>Year-end only</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">お疲れ様 vs ご苦労様</span>
+    <p>お疲れ様 flows in every direction and is always safe. ご苦労様 flows <em class="t">downward only</em> — from senior to junior. Saying ご苦労様です to your manager is a small but memorable error.</p>
+  </div>
+
+  <h3>Small talk that works</h3>
+  <p>Japanese business small talk is narrow and safe by design. Weather, travel, the season, and the other party's effort are all reliable. Politics, salary, religion, marital status and appearance are not.</p>
+  <div class="ex"><span class="tagr">Opening a call</span><span class="j">めっきり<ruby>涼<rt>すず</rt></ruby>しくなってまいりましたね。</span><span class="e">It's really cooled down, hasn't it.</span></div>
+  <div class="ex"><span class="tagr">Acknowledging effort</span><span class="j">お忙しい時期かと存じます。ご無理なさらないでください。</span><span class="e">I imagine it's a busy period. Please don't overdo it.</span></div>
+  <div class="ex"><span class="tagr">After a long project</span><span class="j">長らくお付き合いいただき、誠にありがとうございました。</span><span class="e">Thank you for working with us for so long.</span></div>
+
+  <div class="done"><input type="checkbox" id="d-ch12"><label for="d-ch12">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH13 ================= -->
+<section class="chap" id="ch13">
+  <span class="num">IV · 人 People — 13</span>
+  <h2>顧客対応<span class="en">Customers and support</span></h2>
+  <p class="intro">This chapter is drawn directly from the 1,777-ticket corpus. Every phrase below is one that working Japanese support engineers actually send, with its real frequency.</p>
+
+  <h3>The shape of a support reply</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Move</th><th>Phrase</th><th>Corpus</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Greet</td><td class="j">お世話になっております。mablサポートの○○です。</td><td class="num-c">6,325</td></tr>
+      <tr><td class="mono">2</td><td>Thank for contact</td><td class="j">このたびはお問い合わせいただきありがとうございます。</td><td class="num-c">1,648</td></tr>
+      <tr><td class="mono">3</td><td>Restate the issue</td><td class="j">○○が表示されないとのこと、承知いたしました。</td><td class="num-c">1,381</td></tr>
+      <tr><td class="mono">4</td><td>Empathise</td><td class="j">ご不便をおかけし申し訳ございません。</td><td class="num-c">553</td></tr>
+      <tr><td class="mono">5</td><td>Answer / act</td><td class="j">内部で確認したところ、○○でございました。</td><td class="num-c">75</td></tr>
+      <tr><td class="mono">6</td><td>Next step</td><td class="j">お手数ですが、○○をお試しいただけますでしょうか。</td><td class="num-c">405</td></tr>
+      <tr><td class="mono">7</td><td>Open the door</td><td class="j">他にご不明点やご質問がありましたら、お気軽にお知らせください。</td><td class="num-c">236</td></tr>
+      <tr><td class="mono">8</td><td>Close</td><td class="j">以上です、何卒宜しくお願い致します。</td><td class="num-c">1,554</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">Move 3 is the one learners skip</span>
+    <p>Restating the customer's problem in your own words before answering it is not padding. It proves you read the ticket, it surfaces misunderstandings before you waste a cycle on the wrong problem, and it is the single strongest signal of competence in Japanese support writing. 「〜とのこと、承知いたしました」 is the standard frame.</p>
+  </div>
+
+  <h3>Asking for information without sounding accusatory</h3>
+  <div class="tw"><table>
+    <thead><tr><th>You need</th><th>Ask like this</th></tr></thead>
+    <tbody>
+      <tr><td>Reproduction steps</td><td class="j">恐れ入りますが、事象が発生した際の手順をお教えいただけますでしょうか。</td></tr>
+      <tr><td>A screenshot</td><td class="j">可能でしたら、エラー画面のスクリーンショットをご共有いただけますと幸いです。</td></tr>
+      <tr><td>A HAR file</td><td class="j">お手数ですが、ネットワークログ（HARファイル）をご取得のうえご共有いただけますでしょうか。</td></tr>
+      <tr><td>Time of occurrence</td><td class="j">差し支えなければ、発生日時（日本時間）をお知らせいただけますでしょうか。</td></tr>
+      <tr><td>Whether it still happens</td><td class="j">現在も同様の事象が継続しておりますでしょうか。</td></tr>
+      <tr><td>Environment details</td><td class="j">ご利用のブラウザとバージョンをご教示いただけますでしょうか。</td></tr>
+      <tr><td>Permission to access</td><td class="j">調査のため、サポートアクセスを有効にしていただくことは可能でしょうか。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Explaining a defect</h3>
+  <div class="tmpl"><div class="th"><b>不具合の説明</b><button class="cp">Copy</button></div><pre>お世話になっております。<span class="v">△△</span>サポートの<span class="v">田中</span>です。
+
+<span class="v">○○が表示されない</span>件、お待たせしております。
+
+社内で調査いたしましたところ、
+<span class="v">本事象は弊社製品側の不具合であることが判明いたしました。</span>
+
+ご不便をおかけしており、誠に申し訳ございません。
+
+【現在の状況】
+<span class="v">開発チームにて修正を進めております。</span>
+
+【回避策】
+<span class="v">お手数ですが、○○の設定を一時的に無効にしていただくことで</span>
+<span class="v">事象を回避いただけます。</span>
+
+【今後の対応】
+<span class="v">修正のリリース時期が判明次第、改めてご連絡いたします。</span>
+
+引き続きよろしくお願いいたします。</pre></div>
+
+  <h3>Saying it is working as designed</h3>
+  <p>One of the hardest messages to deliver. The customer believes it is broken; you must say it is not, without implying they were foolish to think so.</p>
+  <div class="ex"><span class="tagr">✗ Too blunt</span><span class="j">こちらは仕様です。</span><span class="e">"That's the spec." Reads as a brush-off.</span></div>
+  <div class="ex"><span class="tagr">✓ Standard</span><span class="j">恐れ入りますが、こちらは現在の仕様に基づく動作となっております。<br>分かりにくい挙動となっており申し訳ございません。</span><span class="e">Acknowledges the behaviour is confusing while holding the line.</span></div>
+  <div class="ex"><span class="tagr">✓ With a path forward</span><span class="j">現時点では仕様となりますが、ご要望として開発チームに共有させていただきます。</span><span class="e">Converts a dead end into a feature request.</span></div>
+
+  <h3>Escalating and setting expectations</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Situation</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Escalating internally</td><td class="j">エンジニアリングチームにエスカレーションいたしました。</td></tr>
+      <tr><td>No ETA yet</td><td class="j">現時点で修正時期をお約束することが難しく、恐れ入ります。</td></tr>
+      <tr><td>There is an ETA</td><td class="j">○月○日のリリースに含まれる予定でございます。</td></tr>
+      <tr><td>Still investigating</td><td class="j">引き続き調査を進めており、進捗がありましたら改めてご連絡いたします。</td></tr>
+      <tr><td>Asking for patience</td><td class="j">今しばらくお待ちいただけますと幸いです。</td></tr>
+      <tr><td>Long silence</td><td class="j">ご報告が遅くなり申し訳ございません。現在の状況をお知らせいたします。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><span class="h">Never promise a date you do not control</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">来週には修正されると思います。<small>A guess becomes a commitment the moment you send it.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">リリース時期が確定次第、速やかにご連絡いたします。<small>Commits to the communication, not to the date.</small></span></div>
+  </div>
+
+  <h3>Closing a ticket</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Reason</th><th>Phrase</th><th>Corpus</th></tr></thead>
+    <tbody>
+      <tr><td>Resolved</td><td class="j">問題点解決済みのためチケットをクローズさせていただきます。</td><td class="num-c">349</td></tr>
+      <tr><td>No reply</td><td class="j">お客様の方から応答がありませんでしたので、チケットをクローズさせていただきます。</td><td class="num-c">402</td></tr>
+      <tr><td>Reopen invitation</td><td class="j">再度ご不明な点がございましたら、いつでもご連絡ください。</td><td class="num-c">—</td></tr>
+      <tr><td>New ticket instead</td><td class="j">別件でしたら、お手数ですが新規でチケットを起票いただけますと幸いです。</td><td class="num-c">—</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="drill"><span class="h">Drill 13.1</span>
+    <ol>
+      <li>A customer reports that file upload fails. Ask for the file size, the browser, and a screenshot — in one polite paragraph.</li>
+      <li>Tell a customer their reported behaviour is by design, but you will pass on the feedback.</li>
+      <li>Close a ticket after two weeks of silence.</li>
+    </ol>
+    <details><summary>Model answers</summary><ol>
+      <li class="j">お手数をおかけしますが、調査のため以下の情報をご共有いただけますでしょうか。①対象ファイルのサイズ　②ご利用のブラウザとバージョン　③エラー画面のスクリーンショット　よろしくお願いいたします。</li>
+      <li class="j">恐れ入りますが、こちらは現在の仕様に基づく動作となっております。ただ、分かりにくい挙動であることは承知しており、ご要望として開発チームに共有させていただきます。</li>
+      <li class="j">お客様の方から応答がありませんでしたので、一旦チケットをクローズさせていただきます。再度ご不明な点がございましたら、いつでもご連絡ください。</li>
+    </ol></details>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch13"><label for="d-ch13">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH14 ================= -->
+<section class="chap" id="ch14">
+  <span class="num">IV · 人 People — 14</span>
+  <h2>謝罪とクレーム対応<span class="en">Apology and complaint handling</span></h2>
+  <p class="intro">Japanese apology is graded with unusual precision. Choosing a level too low reads as evasion; too high reads as theatrical. Both damage trust.</p>
+
+  <h3>The apology ladder</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Level</th><th>Phrase</th><th>Use for</th><th>Corpus</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td class="j">失礼いたしました</td><td>A slip, a typo, bumping into someone</td><td class="num-c">125</td></tr>
+      <tr><td class="mono">2</td><td class="j">申し訳ありません</td><td>Minor inconvenience</td><td class="num-c">199</td></tr>
+      <tr><td class="mono">3</td><td class="j">申し訳ございません</td><td>The standard business apology</td><td class="num-c">2,068</td></tr>
+      <tr><td class="mono">4</td><td class="j">大変申し訳ございません</td><td>Real impact on their work</td><td class="num-c">809</td></tr>
+      <tr><td class="mono">5</td><td class="j">大変申し訳ございませんでした</td><td>A completed failure with consequences</td><td class="num-c">390</td></tr>
+      <tr><td class="mono">6</td><td class="j">心よりお詫び申し上げます</td><td>Formal written apology; incidents</td><td class="num-c">64</td></tr>
+      <tr><td class="mono">7</td><td class="j">深くお詫び申し上げます／弁解の余地もございません</td><td>Serious incident, outage, data loss</td><td class="num-c">—</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">ました vs ます</span>
+    <p>「申し訳ございません」 apologises for a situation that is ongoing. 「申し訳ございませんでした」 apologises for something now finished. Using the past form while the outage is still running reads as though you have stopped caring; using the present form after full resolution reads as though you have not closed the matter.</p>
+  </div>
+
+  <h3>What to apologise <em class="t">for</em></h3>
+  <p>Japanese apology separates the inconvenience from the fault. You can apologise fully for the former without admitting the latter — essential when the cause is not yet known.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Object of apology</th><th>Phrase</th><th>Admits fault?</th></tr></thead>
+    <tbody>
+      <tr><td>The inconvenience</td><td class="j">ご不便をおかけし申し訳ございません。</td><td>No</td></tr>
+      <tr><td>The worry caused</td><td class="j">ご心配をおかけしております。</td><td>No</td></tr>
+      <tr><td>The wait</td><td class="j">お待たせしており申し訳ございません。</td><td>No</td></tr>
+      <tr><td>The confusion</td><td class="j">分かりにくい案内となり申し訳ございません。</td><td>Partially</td></tr>
+      <tr><td>Our error</td><td class="j">弊社の不手際によりご迷惑をおかけいたしました。</td><td>Yes</td></tr>
+      <tr><td>The defect</td><td class="j">弊社製品の不具合により、多大なご迷惑をおかけいたしました。</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>クレーム対応 — the four-step method</h3>
+  <p>Note that クレーム in Japanese means <em class="t">a complaint</em>, not a claim. The standard handling sequence is fixed and worth internalising.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>Japanese</th><th>What you do</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td class="j">傾聴</td><td>Listen without interrupting or defending</td><td class="j">さようでございますか。／おっしゃる通りでございます。</td></tr>
+      <tr><td class="mono">2</td><td class="j">共感・謝罪</td><td>Apologise for the experience, not yet the cause</td><td class="j">ご不快な思いをおかけし、誠に申し訳ございません。</td></tr>
+      <tr><td class="mono">3</td><td class="j">事実確認</td><td>Establish facts, carefully</td><td class="j">恐れ入りますが、状況を詳しくお伺いしてもよろしいでしょうか。</td></tr>
+      <tr><td class="mono">4</td><td class="j">代替案・解決</td><td>Offer a concrete next action</td><td class="j">つきましては、○○という対応をさせていただきたく存じます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="dlg"><div class="dh">An angry customer · working the ladder</div>
+    <div class="turn"><span class="who">お客様</span><span class="say">もう3日も止まったままなんですけど。どうなってるんですか。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">このたびは長らくお待たせしてしまい、誠に申し訳ございません。<br>ご業務に支障が出ておりますこと、重く受け止めております。<small>Apologise for the impact first. Do not explain yet — explanation before apology reads as excuse-making.</small></span></div>
+    <div class="turn"><span class="who">お客様</span><span class="say">いつ直るんですか。それだけ教えてください。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">恐れ入ります。現時点で確定した日程をお伝えできず申し訳ございません。<br>本日中に開発チームより状況を確認し、<span class="v">17時まで</span>に必ず現状をご報告いたします。<small>When you cannot give the answer they want, commit to a time for the next update instead — and make it specific.</small></span></div>
+    <div class="turn"><span class="who">お客様</span><span class="say">分かりました。待ちます。</span></div>
+    <div class="turn me"><span class="who">You</span><span class="say">ありがとうございます。<br>また、復旧までの間の回避策として<span class="v">○○</span>をご案内できればと存じますが、ご案内してもよろしいでしょうか。<small>Always leave them with something they can do.</small></span></div>
+  </div>
+
+  <div class="warn"><span class="h">Three things that escalate a complaint</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">でも、～<small>Never begin a reply with でも or しかし. Use 恐れ入りますが.</small></span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">そういう仕様になっております<small>Correct but inflammatory mid-complaint. Deal with the feeling first.</small></span></div>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">担当ではないので分かりません<small>Say 確認のうえご回答いたします instead. Never disown the customer.</small></span></div>
+  </div>
+
+  <h3>再発防止 — closing the loop</h3>
+  <p>A Japanese apology is incomplete without a prevention statement. Even a small one materially changes how the apology lands.</p>
+  <div class="ex"><span class="tagr">Standard</span><span class="j">再発防止に努めてまいります。</span><span class="e">Generic; acceptable for minor matters.</span></div>
+  <div class="ex"><span class="tagr">Better</span><span class="j">再発防止策として、リリース前の確認手順に本項目を追加いたしました。</span><span class="e">Specific and verifiable. Far stronger.</span></div>
+
+  <div class="done"><input type="checkbox" id="d-ch14"><label for="d-ch14">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH15 ================= -->
+<section class="chap" id="ch15">
+  <span class="num">IV · 人 People — 15</span>
+  <h2>社内の人間関係<span class="en">Colleagues, 報連相, and pushing back</span></h2>
+  <p class="intro">Most of your Japanese will be spent inside your own company. The register is lighter, but the expectations around <em class="t">frequency</em> of communication are far higher than in most Western workplaces.</p>
+
+  <h3>報連相 — the core discipline</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Element</th><th>Reading</th><th>Meaning</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td class="j">報告</td><td class="j">ほうこく</td><td>Reporting upward on assigned work</td><td>On completion, and at any deviation</td></tr>
+      <tr><td class="j">連絡</td><td class="j">れんらく</td><td>Sharing facts with stakeholders</td><td>Continuously; no judgement attached</td></tr>
+      <tr><td class="j">相談</td><td class="j">そうだん</td><td>Consulting before deciding</td><td>Before you are stuck, not after</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">The rule that surprises non-Japanese staff</span>
+    <p>Reporting bad news <em class="t">early and incomplete</em> is strongly preferred to reporting it late and complete. A manager who learns of a slipping deadline on the day it slips has lost their options. 「まだ確定ではないのですが、共有だけさせてください」 is always welcome.</p>
+  </div>
+
+  <h3>Asking for help</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Stage</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Open</td><td class="j">お疲れ様です。少しご相談したいことがございまして。</td></tr>
+      <tr><td>Bound the ask</td><td class="j">5分ほどお時間いただけますでしょうか。</td></tr>
+      <tr><td>State what you tried</td><td class="j">○○を試したのですが、解消しませんでした。</td></tr>
+      <tr><td>Make the ask specific</td><td class="j">確認すべき箇所についてご助言いただけますと幸いです。</td></tr>
+      <tr><td>If urgent</td><td class="j">お忙しいところ恐れ入りますが、本日中にご相談させていただけますでしょうか。</td></tr>
+      <tr><td>Thank afterwards</td><td class="j">お時間いただきありがとうございました。おかげで解決しました。</td></tr>
+    </tbody>
+  </table></div>
+  <p>Always report back after being helped. Closing the loop is what makes people willing to help you a second time.</p>
+
+  <h3>Pushing back on your manager</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Intent</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Too much work</td><td class="j">現在○○と△△を進めており、優先順位についてご相談させていただけますでしょうか。</td></tr>
+      <tr><td>Deadline unrealistic</td><td class="j">現状の進捗ですと、○日までは難しい見込みでございます。</td></tr>
+      <tr><td>Need resources</td><td class="j">○○の対応には、もう一名ご支援いただけると確実かと存じます。</td></tr>
+      <tr><td>Disagree with approach</td><td class="j">別のアプローチとして○○も考えられるかと思うのですが、いかがでしょうか。</td></tr>
+      <tr><td>Decline extra work</td><td class="j">申し訳ございません、現在の状況では十分な品質でお受けするのが難しい状況です。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="h">Never say no without a number</span>
+    <p>「できません」 is a dead end. 「現在○件を抱えており、○日以降であれば対応可能です」 is a negotiation. Japanese workplaces respond well to workload made visible and badly to bare refusal.</p>
+  </div>
+
+  <h3>Time off and personal matters</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Need</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Request leave</td><td class="j">○月○日に有給を取得させていただきたく、ご相談させてください。</td></tr>
+      <tr><td>Sick today</td><td class="j">本日、体調不良のためお休みをいただけますでしょうか。ご迷惑をおかけし申し訳ございません。</td></tr>
+      <tr><td>Leaving early</td><td class="j">本日は所用のため、○時に失礼させていただきます。</td></tr>
+      <tr><td>Working from home</td><td class="j">本日は在宅勤務とさせていただきます。</td></tr>
+      <tr><td>Handover before leave</td><td class="j">不在中は○○さんに対応をお願いしております。</td></tr>
+      <tr><td>Return from leave</td><td class="j">お休みをいただきありがとうございました。本日より復帰いたします。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>飲み会 and social settings</h3>
+  <p>Less mandatory than it once was, but still where a good deal of relationship-building happens. The language relaxes; the hierarchy does not disappear.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Moment</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Toast</td><td class="j">乾杯！</td></tr>
+      <tr><td>Pouring for someone</td><td class="j">どうぞ。／お注ぎします。</td></tr>
+      <tr><td>Declining alcohol</td><td class="j">申し訳ありません、あまり飲めないもので。ソフトドリンクをいただきます。</td></tr>
+      <tr><td>Leaving early</td><td class="j">お先に失礼いたします。本日はありがとうございました。</td></tr>
+      <tr><td>Next day</td><td class="j">昨日はありがとうございました。</td></tr>
+    </tbody>
+  </table></div>
+  <p>The next-morning thank-you is genuinely expected. Skipping it is noticed.</p>
+
+  <div class="done"><input type="checkbox" id="d-ch15"><label for="d-ch15">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH16 ================= -->
+<section class="chap" id="ch16">
+  <span class="num">IV · 人 People — 16</span>
+  <h2>悪い知らせを伝える<span class="en">Delivering bad news, declining, negotiating</span></h2>
+  <p class="intro">The structure is always the same: cushion, fact, reason, alternative, apology. Skipping the cushion or the alternative is what makes bad news land badly.</p>
+
+  <h3>The five-part structure</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Purpose</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">① クッション</td><td>Signal that bad news is coming</td><td class="j">大変申し上げにくいのですが、</td></tr>
+      <tr><td class="j">② 事実</td><td>State it plainly, once</td><td class="j">○月○日のリリースに間に合わない見込みでございます。</td></tr>
+      <tr><td class="j">③ 理由</td><td>One clause, no self-justification</td><td class="j">検証工程で想定外の不具合が判明したためでございます。</td></tr>
+      <tr><td class="j">④ 代替案</td><td>What you can do</td><td class="j">代替案として、○月○日のリリースをご提案させていただきます。</td></tr>
+      <tr><td class="j">⑤ 謝罪</td><td>Close the loop</td><td class="j">ご迷惑をおかけし、誠に申し訳ございません。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Cushion phrases for bad news</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Phrase</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr><td class="j">大変申し上げにくいのですが</td><td>Heavy; something serious follows</td></tr>
+      <tr><td class="j">誠に恐縮ではございますが</td><td>Formal, written</td></tr>
+      <tr><td class="j">あいにくではございますが</td><td>Circumstance beyond control</td></tr>
+      <tr><td class="j">残念ながら</td><td>Neutral, common</td></tr>
+      <tr><td class="j">恐れ入りますが</td><td>Light; small refusals</td></tr>
+      <tr><td class="j">ご期待に沿えず申し訳ございませんが</td><td>Declining a request</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Negotiating</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Move</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>Open a negotiation</td><td class="j">ご相談させていただきたい点がございます。</td></tr>
+      <tr><td>Ask their constraint</td><td class="j">御社としてのご事情をお伺いできればと存じます。</td></tr>
+      <tr><td>Signal flexibility</td><td class="j">条件次第では、調整の余地がございます。</td></tr>
+      <tr><td>Hold firm</td><td class="j">恐れ入りますが、この点につきましては社内基準上、難しい状況でございます。</td></tr>
+      <tr><td>Trade</td><td class="j">○○をご了承いただけるのであれば、△△は対応可能でございます。</td></tr>
+      <tr><td>Take it internal</td><td class="j">一度持ち帰り、社内で検討させていただけますでしょうか。</td></tr>
+      <tr><td>Find the landing point</td><td class="j">落とし所として、○○あたりでいかがでしょうか。</td></tr>
+      <tr><td>Confirm agreement</td><td class="j">それでは、○○ということで進めさせていただきます。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">持ち帰る is a real move, not a stall</span>
+    <p>Taking a proposal back to the company is expected and respected. It reflects that decisions are made collectively. Pressing a Japanese counterpart for an immediate answer signals that you do not understand how their organisation works — and rarely produces a faster yes.</p>
+  </div>
+
+  <h3>When you have made a mistake</h3>
+  <div class="tmpl"><div class="th"><b>自分のミスを報告する</b><button class="cp">Copy</button></div><pre>お疲れ様です。<span class="v">田中</span>です。
+
+<span class="v">○○の件</span>で、私のミスによる問題が発生しております。
+取り急ぎご報告いたします。
+
+【何が起きたか】
+<span class="v">○○の設定を誤り、△△が停止しております。</span>
+
+【影響範囲】
+<span class="v">○○のお客様○社。現在確認中です。</span>
+
+【現在の対応】
+<span class="v">設定を戻す作業を進めております。○時に復旧見込みです。</span>
+
+【ご相談】
+<span class="v">お客様へのご連絡について、ご判断をいただけますでしょうか。</span>
+
+ご迷惑をおかけし、誠に申し訳ございません。</pre></div>
+  <p>Report facts, impact, current action, and the decision you need — in that order. Do not lead with the apology; lead with what your manager needs in order to act. The apology goes at the end.</p>
+
+  <div class="done"><input type="checkbox" id="d-ch16"><label for="d-ch16">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH17 ================= -->
+<section class="chap" id="ch17">
+  <span class="num">V · キャリア Career — 17</span>
+  <h2>面接<span class="en">The interview</span></h2>
+  <p class="intro">Japanese interviews are formally scripted. The same eight questions recur, and answers follow expected shapes. Preparing these properly is worth more than general fluency.</p>
+
+  <h3>Before you speak</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Moment</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>Knocking (3 times)</td><td class="j">失礼いたします。</td></tr>
+      <tr><td>Entering</td><td class="j">本日はお時間をいただき、ありがとうございます。</td></tr>
+      <tr><td>Before sitting</td><td class="j">○○と申します。よろしくお願いいたします。</td></tr>
+      <tr><td>On being offered a seat</td><td class="j">失礼いたします。（then sit）</td></tr>
+      <tr><td>Leaving</td><td class="j">本日は貴重なお時間をいただき、誠にありがとうございました。失礼いたします。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The eight questions</h3>
+
+  <h4>1 · 自己紹介 — Introduce yourself (1 minute)</h4>
+  <p>Structure: name → current role → one signature achievement → why you are here. Not your life story.</p>
+  <div class="tmpl"><div class="th"><b>自己紹介 model</b><button class="cp">Copy</button></div><pre><span class="v">ラジャット・パティル</span>と申します。本日はよろしくお願いいたします。
+
+現在、<span class="v">外資系のソフトウェア企業</span>で
+<span class="v">テクニカルサポートエンジニア</span>として<span class="v">○</span>年間勤務しております。
+
+主に<span class="v">日本のお客様を担当し、製品の技術的な問題の調査と解決</span>を
+担当しております。
+直近では<span class="v">ネットワーク関連の障害対応において、対応時間を約３割短縮する</span>
+<span class="v">手順の整備</span>に取り組みました。
+
+これまで培った<span class="v">技術力と日本のお客様への対応経験</span>を、
+御社で活かしたいと考え、応募いたしました。
+
+本日はどうぞよろしくお願いいたします。</pre></div>
+
+  <h4>2 · 志望動機 — Why this company</h4>
+  <p>Structure: what you value → what <em class="t">this specific</em> company does about it → what you will contribute. Naming something only an insider would know is what separates a strong answer from a generic one.</p>
+  <div class="ex"><span class="tagr">Model</span><span class="j">私は「<span class="v">技術で顧客の課題を直接解決する</span>」ことにやりがいを感じております。御社は<span class="v">○○という領域で、顧客に最も近い立場で製品改善につなげる体制</span>を持たれている点に強く惹かれました。私の<span class="v">○○の経験</span>を、<span class="v">日本市場のお客様対応</span>で活かせるものと考えております。</span></div>
+
+  <h4>3 · 自己PR — Your strength</h4>
+  <p>Use the <b>PREP</b> shape: Point → Reason → Example → Point.</p>
+  <div class="ex"><span class="tagr">Model</span><span class="j">私の強みは<span class="v">粘り強く原因を突き止める力</span>です。<span class="v">再現性の低い障害</span>でも、<span class="v">ログとネットワーク記録を突き合わせて切り分ける</span>ことを心がけております。実際に<span class="v">半年間未解決だった事象について、通信経路の問題であることを特定し、解決に導いた</span>経験がございます。この強みを活かし、御社でも<span class="v">難易度の高い課題</span>に貢献できると考えております。</span></div>
+
+  <h4>4 · 転職理由 — Why are you leaving</h4>
+  <div class="warn"><span class="h">Never criticise your current employer</span>
+    <div class="xo"><span class="m bad">✗</span><span class="tx">残業が多く、評価も不公平でしたので。<small>Instantly disqualifying, however true.</small></span></div>
+    <div class="xo"><span class="m good">✓</span><span class="tx">現職では○○を学ばせていただきましたが、今後は△△の領域により深く携わりたいと考え、転職を決意いたしました。<small>Reframe as moving toward something, never away from something.</small></span></div>
+  </div>
+
+  <h4>5 · 短所 — Your weakness</h4>
+  <p>Name a real weakness, then the concrete mechanism you use to manage it. A weakness with no mechanism reads as a lack of self-awareness; a fake weakness ("I work too hard") reads as evasion.</p>
+  <div class="ex"><span class="tagr">Model</span><span class="j">慎重に確認しすぎるあまり、着手が遅くなることがございます。そのため、現在は<span class="v">最初に完成イメージを共有し、早い段階でフィードバックをいただく</span>ようにしております。</span></div>
+
+  <h4>6 · 成功／失敗経験 — A success and a failure</h4>
+  <p>Use <b>STAR</b>: 状況 → 課題 → 行動 → 結果. For a failure, the fourth element must be what you changed afterwards.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Element</th><th>Framing phrase</th></tr></thead>
+    <tbody>
+      <tr><td class="j">状況</td><td class="j">当時、○○という状況でした。</td></tr>
+      <tr><td class="j">課題</td><td class="j">そこで△△という課題がございました。</td></tr>
+      <tr><td class="j">行動</td><td class="j">私は□□を行いました。</td></tr>
+      <tr><td class="j">結果</td><td class="j">結果として、○○という成果につながりました。</td></tr>
+      <tr><td class="j">学び</td><td class="j">この経験から、○○の重要性を学びました。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>7 · 逆質問 — Your questions for them</h4>
+  <p>Saying 「特にございません」 is read as lack of interest. Prepare three; ask two.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Good</th><th>Avoid</th></tr></thead>
+    <tbody>
+      <tr><td class="j">入社までに学んでおくべきことはございますか。</td><td class="j">残業はどれくらいありますか。</td></tr>
+      <tr><td class="j">このポジションで活躍されている方に共通する点はございますか。</td><td class="j">有給は取りやすいですか。</td></tr>
+      <tr><td class="j">チームが今、最も注力されている課題は何でしょうか。</td><td class="j">給与はいくらですか。</td></tr>
+      <tr><td class="j">評価はどのような観点で行われますか。</td><td class="j">御社の事業内容を教えてください。</td></tr>
+    </tbody>
+  </table></div>
+  <p>Conditions and salary are discussed once an offer is in play, or through the recruiter — not in a first interview.</p>
+
+  <h4>8 · 最後に一言 — Anything to add</h4>
+  <div class="ex"><span class="tagr">Model</span><span class="j">本日はありがとうございました。お話を伺い、<span class="v">○○</span>という点に一層魅力を感じております。ぜひ御社で<span class="v">○○</span>に貢献したいと考えております。何卒よろしくお願いいたします。</span></div>
+
+  <h3>Interview vocabulary</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>Reading</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="j">履歴書</td><td class="j">りれきしょ</td><td>CV (standard form)</td></tr>
+      <tr><td class="j">職務経歴書</td><td class="j">しょくむけいれきしょ</td><td>Detailed work history</td></tr>
+      <tr><td class="j">志望動機</td><td class="j">しぼうどうき</td><td>Motivation for applying</td></tr>
+      <tr><td class="j">自己PR</td><td class="j">じこピーアール</td><td>Self-promotion</td></tr>
+      <tr><td class="j">強み／弱み</td><td class="j">つよみ／よわみ</td><td>Strengths / weaknesses</td></tr>
+      <tr><td class="j">前職／現職</td><td class="j">ぜんしょく／げんしょく</td><td>Previous / current job</td></tr>
+      <tr><td class="j">年収</td><td class="j">ねんしゅう</td><td>Annual salary</td></tr>
+      <tr><td class="j">入社</td><td class="j">にゅうしゃ</td><td>Joining a company</td></tr>
+      <tr><td class="j">内定</td><td class="j">ないてい</td><td>Informal job offer</td></tr>
+      <tr><td class="j">御社／貴社</td><td class="j">おんしゃ／きしゃ</td><td>Your company (spoken / written)</td></tr>
+      <tr><td class="j">配属</td><td class="j">はいぞく</td><td>Assignment to a team</td></tr>
+      <tr><td class="j">試用期間</td><td class="j">しようきかん</td><td>Probation period</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="drill"><span class="h">Drill 17.1 — write your own</span>
+    <ol>
+      <li>Write your 自己紹介 in 150–200 characters. Time yourself reading it: it must land between 50 and 70 seconds.</li>
+      <li>Write your 志望動機 naming one thing specific to the company.</li>
+      <li>Write a 失敗経験 in STAR form ending with what you changed.</li>
+      <li>Prepare three 逆質問.</li>
+    </ol>
+  </div>
+
+  <div class="done"><input type="checkbox" id="d-ch17"><label for="d-ch17">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= CH18 ================= -->
+<section class="chap" id="ch18">
+  <span class="num">V · キャリア Career — 18</span>
+  <h2>マナーと言葉<span class="en">Manners that generate the language</span></h2>
+  <p class="intro">Several fixed phrases only make sense once you know the physical ritual they accompany.</p>
+
+  <h3>名刺交換 — Business cards</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>Action</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Junior offers first; hold with both hands, card facing them</td><td class="j">△△株式会社の田中と申します。よろしくお願いいたします。</td></tr>
+      <tr><td class="mono">2</td><td>Receive with both hands, below their card's height</td><td class="j">頂戴いたします。</td></tr>
+      <tr><td class="mono">3</td><td>Read it; confirm a difficult reading</td><td class="j">恐れ入ります、お名前は何とお読みすればよろしいでしょうか。</td></tr>
+      <tr><td class="mono">4</td><td>Place on the table, in seating order, for the meeting</td><td>—</td></tr>
+      <tr><td class="mono">5</td><td>Put away only at the end, into a card case never a pocket</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>席次 — Seating order</h3>
+  <p>上座 (kamiza, the seat of honour) is furthest from the door; 下座 (shimoza) is nearest it, because the person nearest the door handles interruptions. In a taxi the seat behind the driver is 上座; the front passenger seat is 下座 and belongs to the most junior person, who pays.</p>
+  <div class="ex"><span class="tagr">Offering the seat</span><span class="j">どうぞ、奥のお席にお掛けください。</span><span class="e">Please take the inner seat.</span></div>
+  <div class="ex"><span class="tagr">Declining politely</span><span class="j">恐れ入ります、こちらで失礼いたします。</span><span class="e">Thank you, I'll sit here.</span></div>
+
+  <h3>Titles and how to address people</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>Reading</th><th>Rank</th></tr></thead>
+    <tbody>
+      <tr><td class="j">社長</td><td class="j">しゃちょう</td><td>President / CEO</td></tr>
+      <tr><td class="j">取締役</td><td class="j">とりしまりやく</td><td>Board director</td></tr>
+      <tr><td class="j">執行役員</td><td class="j">しっこうやくいん</td><td>Executive officer</td></tr>
+      <tr><td class="j">本部長</td><td class="j">ほんぶちょう</td><td>Division head</td></tr>
+      <tr><td class="j">部長</td><td class="j">ぶちょう</td><td>Department head</td></tr>
+      <tr><td class="j">課長</td><td class="j">かちょう</td><td>Section chief</td></tr>
+      <tr><td class="j">係長</td><td class="j">かかりちょう</td><td>Team leader</td></tr>
+      <tr><td class="j">主任</td><td class="j">しゅにん</td><td>Senior staff</td></tr>
+      <tr><td class="j">先輩／後輩</td><td class="j">せんぱい／こうはい</td><td>Senior / junior by tenure</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="h">Title already contains respect</span>
+    <p>「山田部長」 is correct; 「山田部長様」 is not. In writing, 「部長 山田太郎様」 (title before name, 様 after) is the formal equivalent.</p>
+  </div>
+
+  <h3>Bowing, briefly</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Bow</th><th>Angle</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td class="j">会釈</td><td>15°</td><td>Passing a colleague</td></tr>
+      <tr><td class="j">敬礼</td><td>30°</td><td>Greeting a client, standard business</td></tr>
+      <tr><td class="j">最敬礼</td><td>45°</td><td>Deep apology, formal thanks</td></tr>
+    </tbody>
+  </table></div>
+  <p>Speak first, then bow — not simultaneously. On video calls a shallow nod replaces the bow entirely.</p>
+
+  <div class="done"><input type="checkbox" id="d-ch18"><label for="d-ch18">Worked through this chapter</label></div>
+</section>
+
+<!-- ================= APPENDIX A ================= -->
+<section class="chap" id="apa">
+  <span class="num">付録 Appendix — A</span>
+  <h2>敬語早見表<span class="en">Keigo quick reference</span></h2>
+  <p class="intro">The single page to keep open while writing.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Function</th><th>To a customer (外)</th><th>To a senior (内)</th><th>To a peer (内)</th></tr></thead>
+    <tbody>
+      <tr><td>Open</td><td class="j">お世話になっております</td><td class="j">お疲れ様です</td><td class="j">お疲れ様です</td></tr>
+      <tr><td>Request</td><td class="j">ご確認いただけますでしょうか</td><td class="j">ご確認いただけますか</td><td class="j">確認いただけますか</td></tr>
+      <tr><td>Accept</td><td class="j">承知いたしました</td><td class="j">承知しました</td><td class="j">承知しました</td></tr>
+      <tr><td>Apologise</td><td class="j">申し訳ございません</td><td class="j">申し訳ありません</td><td class="j">すみません</td></tr>
+      <tr><td>Thank</td><td class="j">誠にありがとうございます</td><td class="j">ありがとうございます</td><td class="j">ありがとうございます</td></tr>
+      <tr><td>Refuse</td><td class="j">いたしかねます</td><td class="j">難しい状況です</td><td class="j">ちょっと難しいです</td></tr>
+      <tr><td>Report</td><td class="j">ご報告いたします</td><td class="j">報告します</td><td class="j">共有します</td></tr>
+      <tr><td>Close</td><td class="j">何卒よろしくお願い申し上げます</td><td class="j">よろしくお願いいたします</td><td class="j">よろしくお願いします</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Twenty verbs, three ways</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Plain</th><th>尊敬</th><th>謙譲</th></tr></thead>
+    <tbody>
+      <tr><td class="j">する</td><td class="j">なさる</td><td class="j">いたす</td></tr>
+      <tr><td class="j">行く</td><td class="j">いらっしゃる</td><td class="j">伺う・参る</td></tr>
+      <tr><td class="j">来る</td><td class="j">お越しになる</td><td class="j">参る</td></tr>
+      <tr><td class="j">いる</td><td class="j">いらっしゃる</td><td class="j">おる</td></tr>
+      <tr><td class="j">言う</td><td class="j">おっしゃる</td><td class="j">申す・申し上げる</td></tr>
+      <tr><td class="j">見る</td><td class="j">ご覧になる</td><td class="j">拝見する</td></tr>
+      <tr><td class="j">聞く</td><td class="j">お聞きになる</td><td class="j">伺う</td></tr>
+      <tr><td class="j">知る</td><td class="j">ご存知だ</td><td class="j">存じる・存じ上げる</td></tr>
+      <tr><td class="j">思う</td><td class="j">お思いになる</td><td class="j">存じる</td></tr>
+      <tr><td class="j">会う</td><td class="j">お会いになる</td><td class="j">お目にかかる</td></tr>
+      <tr><td class="j">もらう</td><td class="j">—</td><td class="j">いただく・頂戴する</td></tr>
+      <tr><td class="j">あげる</td><td class="j">—</td><td class="j">差し上げる</td></tr>
+      <tr><td class="j">くれる</td><td class="j">くださる</td><td class="j">—</td></tr>
+      <tr><td class="j">食べる</td><td class="j">召し上がる</td><td class="j">いただく</td></tr>
+      <tr><td class="j">借りる</td><td class="j">お借りになる</td><td class="j">拝借する</td></tr>
+      <tr><td class="j">受ける</td><td class="j">お受けになる</td><td class="j">承る</td></tr>
+      <tr><td class="j">read</td><td class="j">お読みになる</td><td class="j">拝読する</td></tr>
+      <tr><td class="j">送る</td><td class="j">お送りになる</td><td class="j">お送りする</td></tr>
+      <tr><td class="j">わかる</td><td class="j">—</td><td class="j">承知する・かしこまる</td></tr>
+      <tr><td class="j">ある</td><td class="j">—</td><td class="j">ございます（丁）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="done"><input type="checkbox" id="d-apa"><label for="d-apa">Worked through this appendix</label></div>
+</section>
+
+<!-- ================= APPENDIX B ================= -->
+<section class="chap" id="apb">
+  <span class="num">付録 Appendix — B</span>
+  <h2>頻出語彙<span class="en">Frequency-ranked vocabulary from the corpus</span></h2>
+  <p class="intro">The words that actually carry Japanese business communication, ranked by occurrences across 1,777 tickets. Learn them in this order.</p>
+
+  <h3>The top 40 nouns</h3>
+  <div class="tw"><table>
+    <thead><tr><th>語</th><th>読み</th><th>English</th><th>Freq</th></tr></thead>
+    <tbody>
+      <tr><td class="j">確認</td><td class="j">かくにん</td><td>confirmation, check</td><td class="num-c">8,474</td></tr>
+      <tr><td class="j">実行</td><td class="j">じっこう</td><td>execution, run</td><td class="num-c">5,622</td></tr>
+      <tr><td class="j">連絡</td><td class="j">れんらく</td><td>contact, message</td><td class="num-c">3,616</td></tr>
+      <tr><td class="j">場合</td><td class="j">ばあい</td><td>case, situation</td><td class="num-c">3,660</td></tr>
+      <tr><td class="j">設定</td><td class="j">せってい</td><td>setting, configuration</td><td class="num-c">3,151</td></tr>
+      <tr><td class="j">問題</td><td class="j">もんだい</td><td>problem</td><td class="num-c">3,010</td></tr>
+      <tr><td class="j">使用</td><td class="j">しよう</td><td>use</td><td class="num-c">2,551</td></tr>
+      <tr><td class="j">発生</td><td class="j">はっせい</td><td>occurrence</td><td class="num-c">2,450</td></tr>
+      <tr><td class="j">質問</td><td class="j">しつもん</td><td>question</td><td class="num-c">2,411</td></tr>
+      <tr><td class="j">表示</td><td class="j">ひょうじ</td><td>display</td><td class="num-c">2,195</td></tr>
+      <tr><td class="j">可能</td><td class="j">かのう</td><td>possible</td><td class="num-c">1,961</td></tr>
+      <tr><td class="j">必要</td><td class="j">ひつよう</td><td>necessary</td><td class="num-c">1,956</td></tr>
+      <tr><td class="j">作成</td><td class="j">さくせい</td><td>creation</td><td class="num-c">1,936</td></tr>
+      <tr><td class="j">失敗</td><td class="j">しっぱい</td><td>failure</td><td class="num-c">1,669</td></tr>
+      <tr><td class="j">共有</td><td class="j">きょうゆう</td><td>sharing</td><td class="num-c">1,623</td></tr>
+      <tr><td class="j">対応</td><td class="j">たいおう</td><td>handling, response</td><td class="num-c">1,609</td></tr>
+      <tr><td class="j">追加</td><td class="j">ついか</td><td>addition</td><td class="num-c">1,593</td></tr>
+      <tr><td class="j">お客様</td><td class="j">おきゃくさま</td><td>customer</td><td class="num-c">1,523</td></tr>
+      <tr><td class="j">内容</td><td class="j">ないよう</td><td>content</td><td class="num-c">1,391</td></tr>
+      <tr><td class="j">結果</td><td class="j">けっか</td><td>result</td><td class="num-c">1,348</td></tr>
+      <tr><td class="j">動作</td><td class="j">どうさ</td><td>behaviour, operation</td><td class="num-c">1,284</td></tr>
+      <tr><td class="j">変更</td><td class="j">へんこう</td><td>change</td><td class="num-c">1,271</td></tr>
+      <tr><td class="j">環境</td><td class="j">かんきょう</td><td>environment</td><td class="num-c">1,228</td></tr>
+      <tr><td class="j">回答</td><td class="j">かいとう</td><td>answer</td><td class="num-c">1,218</td></tr>
+      <tr><td class="j">方法</td><td class="j">ほうほう</td><td>method</td><td class="num-c">1,152</td></tr>
+      <tr><td class="j">機能</td><td class="j">きのう</td><td>feature</td><td class="num-c">1,125</td></tr>
+      <tr><td class="j">選択</td><td class="j">せんたく</td><td>selection</td><td class="num-c">1,030</td></tr>
+      <tr><td class="j">画面</td><td class="j">がめん</td><td>screen</td><td class="num-c">1,025</td></tr>
+      <tr><td class="j">変数</td><td class="j">へんすう</td><td>variable</td><td class="num-c">1,017</td></tr>
+      <tr><td class="j">要素</td><td class="j">ようそ</td><td>element</td><td class="num-c">1,008</td></tr>
+      <tr><td class="j">詳細</td><td class="j">しょうさい</td><td>details</td><td class="num-c">975</td></tr>
+      <tr><td class="j">情報</td><td class="j">じょうほう</td><td>information</td><td class="num-c">963</td></tr>
+      <tr><td class="j">承知</td><td class="j">しょうち</td><td>understanding, consent</td><td class="num-c">945</td></tr>
+      <tr><td class="j">認識</td><td class="j">にんしき</td><td>recognition, understanding</td><td class="num-c">944</td></tr>
+      <tr><td class="j">不明点</td><td class="j">ふめいてん</td><td>unclear points</td><td class="num-c">928</td></tr>
+      <tr><td class="j">利用</td><td class="j">りよう</td><td>use, utilisation</td><td class="num-c">915</td></tr>
+      <tr><td class="j">原因</td><td class="j">げんいん</td><td>cause</td><td class="num-c">843</td></tr>
+      <tr><td class="j">調査</td><td class="j">ちょうさ</td><td>investigation</td><td class="num-c">775</td></tr>
+      <tr><td class="j">取得</td><td class="j">しゅとく</td><td>acquisition</td><td class="num-c">762</td></tr>
+      <tr><td class="j">事象</td><td class="j">じしょう</td><td>phenomenon, the issue</td><td class="num-c">681</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The words that describe a problem</h3>
+  <p>Learn these four precisely — they are not interchangeable, and Japanese colleagues choose between them deliberately.</p>
+  <div class="tw"><table>
+    <thead><tr><th>語</th><th>読み</th><th>Means</th><th>Use when</th></tr></thead>
+    <tbody>
+      <tr><td class="j">事象</td><td class="j">じしょう</td><td>The observed event</td><td>Neutral; cause unknown. The safest word.</td></tr>
+      <tr><td class="j">現象</td><td class="j">げんしょう</td><td>The symptom</td><td>Describing what the user sees</td></tr>
+      <tr><td class="j">挙動</td><td class="j">きょどう</td><td>The behaviour</td><td>How the system acts, right or wrong</td></tr>
+      <tr><td class="j">不具合</td><td class="j">ふぐあい</td><td>A defect</td><td>Only once you have confirmed it is a bug</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="h">Do not say 不具合 too early</span>
+    <p>Calling something 不具合 before investigation concedes that your product is at fault. Use 事象 until you know. This single word choice is one of the clearest markers of an experienced Japanese support professional.</p>
+  </div>
+
+  <h3>Fixed expressions worth memorising verbatim</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Expression</th><th>Freq</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td class="j">お世話になっております</td><td class="num-c">6,325</td><td>Every external opening</td></tr>
+      <tr><td class="j">よろしくお願いいたします</td><td class="num-c">2,887</td><td>Every close</td></tr>
+      <tr><td class="j">申し訳ございません</td><td class="num-c">2,068</td><td>Standard apology</td></tr>
+      <tr><td class="j">このたびはお問い合わせいただきありがとうございます</td><td class="num-c">1,648</td><td>First reply to a customer</td></tr>
+      <tr><td class="j">以上です、何卒宜しくお願い致します</td><td class="num-c">1,554</td><td>Support sign-off</td></tr>
+      <tr><td class="j">承知いたしました</td><td class="num-c">1,381</td><td>Acknowledgement</td></tr>
+      <tr><td class="j">お手数をおかけしますが</td><td class="num-c">1,127</td><td>Before any request</td></tr>
+      <tr><td class="j">ご確認いただけますでしょうか</td><td class="num-c">822</td><td>The core request</td></tr>
+      <tr><td class="j">ご確認のほどよろしくお願いいたします</td><td class="num-c">721</td><td>Request close</td></tr>
+      <tr><td class="j">いただけますと幸いです</td><td class="num-c">628</td><td>Softest request</td></tr>
+      <tr><td class="j">ご不便をおかけし申し訳ございません</td><td class="num-c">553</td><td>Empathy line</td></tr>
+      <tr><td class="j">〜という認識で合っておりますでしょうか</td><td class="num-c">252</td><td>Confirming understanding</td></tr>
+    </tbody>
+  </table></div>
+  <p>The full 1,011-entry glossary built from the same corpus is a companion file to this book.</p>
+  <div class="done"><input type="checkbox" id="d-apb"><label for="d-apb">Worked through this appendix</label></div>
+</section>
+
+<!-- ================= APPENDIX C ================= -->
+<section class="chap" id="apc">
+  <span class="num">付録 Appendix — C</span>
+  <h2>よくある間違い<span class="en">The mistake catalogue</span></h2>
+  <p class="intro">Twenty errors, ranked by how badly they land.</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>✗</th><th>✓</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td class="j">（客に）田中部長はおっしゃいました</td><td class="j">田中が申しておりました</td><td>Raising 内 above 外. The worst of the list.</td></tr>
+      <tr><td class="mono">2</td><td class="j">（客に）了解しました</td><td class="j">承知いたしました</td><td>了解 flows downward</td></tr>
+      <tr><td class="mono">3</td><td class="j">（上司に）ご苦労様です</td><td class="j">お疲れ様です</td><td>ご苦労様 flows downward</td></tr>
+      <tr><td class="mono">4</td><td class="j">お帰りになられました</td><td class="j">お帰りになりました</td><td>二重敬語</td></tr>
+      <tr><td class="mono">5</td><td class="j">拝見させていただきました</td><td class="j">拝見しました</td><td>二重敬語</td></tr>
+      <tr><td class="mono">6</td><td class="j">こちらの方になります</td><td class="j">こちらでございます</td><td>バイト敬語</td></tr>
+      <tr><td class="mono">7</td><td class="j">よろしかったでしょうか</td><td class="j">よろしいでしょうか</td><td>Wrong tense</td></tr>
+      <tr><td class="mono">8</td><td class="j">書かさせていただきます</td><td class="j">書かせていただきます</td><td>さ入れ言葉</td></tr>
+      <tr><td class="mono">9</td><td class="j">山田部長様</td><td class="j">山田部長</td><td>Title already honours</td></tr>
+      <tr><td class="mono">10</td><td class="j">各位様</td><td class="j">各位</td><td>各位 already honours</td></tr>
+      <tr><td class="mono">11</td><td class="j">御中 山田様</td><td class="j">株式会社○○ 山田様</td><td>御中 is for organisations only</td></tr>
+      <tr><td class="mono">12</td><td class="j">とんでもございません</td><td class="j">とんでもないことでございます</td><td>とんでもない is one adjective</td></tr>
+      <tr><td class="mono">13</td><td class="j">お客様が申されました</td><td class="j">お客様がおっしゃいました</td><td>申す is humble</td></tr>
+      <tr><td class="mono">14</td><td class="j">（客に）資料をいただけますか</td><td class="j">ご査収ください</td><td>Wrong direction of giving</td></tr>
+      <tr><td class="mono">15</td><td class="j">なるほどですね</td><td class="j">さようでございますか</td><td>Not a real form</td></tr>
+      <tr><td class="mono">16</td><td class="j">了解っす／ですです</td><td class="j">承知しました</td><td>Chat is not casual</td></tr>
+      <tr><td class="mono">17</td><td class="j">すみませんが（書面で）</td><td class="j">恐れ入りますが</td><td>すみません is spoken register</td></tr>
+      <tr><td class="mono">18</td><td class="j">できません</td><td class="j">いたしかねます</td><td>Bare refusal is harsh</td></tr>
+      <tr><td class="mono">19</td><td class="j">なるべく早くお願いします</td><td class="j">○月○日までにお願いいたします</td><td>Vague deadlines are read as no deadline</td></tr>
+      <tr><td class="mono">20</td><td class="j">御社に伺わせていただきます</td><td class="j">御社に伺います</td><td>伺う is already humble</td></tr>
+    </tbody>
+  </table></div>
+  <div class="done"><input type="checkbox" id="d-apc"><label for="d-apc">Worked through this appendix</label></div>
+</section>
+
+<!-- ================= APPENDIX D ================= -->
+<section class="chap" id="apd">
+  <span class="num">付録 Appendix — D</span>
+  <h2>数・単位・日付<span class="en">Numbers, counters, dates</span></h2>
+
+  <h3>Counters you will actually use</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Counter</th><th>Counts</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="j">〜件</td><td>Cases, tickets, items of business</td><td class="j">3件のお問い合わせ</td></tr>
+      <tr><td class="j">〜名</td><td>People (formal)</td><td class="j">5名が参加</td></tr>
+      <tr><td class="j">〜社</td><td>Companies</td><td class="j">2社が影響</td></tr>
+      <tr><td class="j">〜点</td><td>Points in a list</td><td class="j">一点ご確認です</td></tr>
+      <tr><td class="j">〜通</td><td>Emails, letters</td><td class="j">メール2通</td></tr>
+      <tr><td class="j">〜部</td><td>Copies of a document</td><td class="j">資料を3部</td></tr>
+      <tr><td class="j">〜台</td><td>Machines, vehicles</td><td class="j">端末10台</td></tr>
+      <tr><td class="j">〜回</td><td>Times, occurrences</td><td class="j">3回失敗</td></tr>
+      <tr><td class="j">〜営業日</td><td>Business days</td><td class="j">3営業日以内</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Large numbers</h3>
+  <p>Japanese groups by 万 (10,000), not by thousands. This is the single most common numeric error.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Figure</th><th>Japanese</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">10,000</td><td class="j">1万（いちまん）</td></tr>
+      <tr><td class="mono">100,000</td><td class="j">10万（じゅうまん）</td></tr>
+      <tr><td class="mono">1,000,000</td><td class="j">100万（ひゃくまん）</td></tr>
+      <tr><td class="mono">100,000,000</td><td class="j">1億（いちおく）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Dates and the tricky readings</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Date</th><th>Reading</th><th>Date</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td class="j">1日</td><td class="j">ついたち</td><td class="j">8日</td><td class="j">ようか</td></tr>
+      <tr><td class="j">2日</td><td class="j">ふつか</td><td class="j">9日</td><td class="j">ここのか</td></tr>
+      <tr><td class="j">3日</td><td class="j">みっか</td><td class="j">10日</td><td class="j">とおか</td></tr>
+      <tr><td class="j">4日</td><td class="j">よっか</td><td class="j">14日</td><td class="j">じゅうよっか</td></tr>
+      <tr><td class="j">5日</td><td class="j">いつか</td><td class="j">20日</td><td class="j">はつか</td></tr>
+      <tr><td class="j">6日</td><td class="j">むいか</td><td class="j">24日</td><td class="j">にじゅうよっか</td></tr>
+      <tr><td class="j">7日</td><td class="j">なのか</td><td class="j">—</td><td class="j">others: 〜にち</td></tr>
+    </tbody>
+  </table></div>
+  <p>Business writing uses 和暦 (令和7年) on formal documents and 西暦 (2026年) everywhere else. When in doubt, write 西暦 and add the weekday: 2026年9月18日（木）.</p>
+
+  <h3>Time expressions</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Japanese</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="j">本日中に</td><td>By end of today</td></tr>
+      <tr><td class="j">明日中に</td><td>By end of tomorrow</td></tr>
+      <tr><td class="j">今週中に</td><td>By end of this week</td></tr>
+      <tr><td class="j">週明けに</td><td>Early next week</td></tr>
+      <tr><td class="j">月末までに</td><td>By end of month</td></tr>
+      <tr><td class="j">3営業日以内に</td><td>Within 3 business days</td></tr>
+      <tr><td class="j">折り返し</td><td>Right back (call back)</td></tr>
+      <tr><td class="j">追って</td><td>Later, separately</td></tr>
+      <tr><td class="j">随時</td><td>As and when needed</td></tr>
+    </tbody>
+  </table></div>
+  <div class="done"><input type="checkbox" id="d-apd"><label for="d-apd">Worked through this appendix</label></div>
+</section>
+
+<!-- ================= APPENDIX E ================= -->
+<section class="chap" id="ape">
+  <span class="num">付録 Appendix — E</span>
+  <h2>90日学習計画<span class="en">A 90-day plan</span></h2>
+  <p class="intro">Business Japanese rewards narrow, repeated practice far more than broad reading. This plan assumes 45 minutes a day.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Phase</th><th>Days</th><th>Focus</th><th>Daily work</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · 型</b></td><td class="num-c">1–15</td><td>Ch. 1–3. Keigo system and failures.</td><td>20 min tables, 15 min drills, 10 min write one email</td><td>Convert 20 plain sentences to Level 4 without hesitation</td></tr>
+      <tr><td><b>2 · 書く</b></td><td class="num-c">16–35</td><td>Ch. 4–6. Grammar and the email playbook.</td><td>Write one full mail daily from the 12 intents; rotate</td><td>Produce a 督促 and a 断り from memory in 10 min</td></tr>
+      <tr><td><b>3 · 語彙</b></td><td class="num-c">36–50</td><td>Appendix B. The top 300 words.</td><td>20 new words/day with the frequency list; reuse each in a sentence</td><td>Read a real Japanese ticket unaided</td></tr>
+      <tr><td><b>4 · 話す</b></td><td class="num-c">51–70</td><td>Ch. 9–12. Phone, meetings, aizuchi.</td><td>Read dialogues aloud; shadow; record yourself weekly</td><td>Handle a full phone script without looking</td></tr>
+      <tr><td><b>5 · 実戦</b></td><td class="num-c">71–85</td><td>Ch. 13–16. Customers, apology, bad news.</td><td>Rewrite your own real mails from work into Japanese</td><td>Deliver bad news in the 5-part structure, cold</td></tr>
+      <tr><td><b>6 · 面接</b></td><td class="num-c">86–90</td><td>Ch. 17. Interview.</td><td>Draft, time and rehearse all eight answers</td><td>60-second 自己紹介 with no notes</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="h">The highest-leverage daily habit</span>
+    <p>Take one email you wrote in English at work and rewrite it in Japanese at Level 4. Ten minutes. It forces vocabulary you actually need, it produces something you can check against this book's templates, and after sixty days you will have a personal corpus of the mails your particular job requires.</p>
+  </div>
+
+  <h3>Practice sources that are actually useful</h3>
+  <ul class="body">
+    <li><b>Your own inbox.</b> Japanese mail you receive is the highest-quality model available, calibrated to your industry.</li>
+    <li><b>NHK web easy</b> for reading stamina; <b>NHK news</b> proper once that is comfortable.</li>
+    <li><b>Shadowing</b> the dialogues in chapters 9–12 aloud, daily. Business Japanese is largely a set of motor patterns.</li>
+    <li><b>A native reviewer.</b> Ask one colleague to correct one email a week. Specific, bounded, easy to say yes to.</li>
+  </ul>
+  <div class="done"><input type="checkbox" id="d-ape"><label for="d-ape">Worked through this appendix</label></div>
+</section>
+
+<!-- ================= APPENDIX F ================= -->
+<section class="chap" id="apf">
+  <span class="num">付録 Appendix — F</span>
+  <h2>試験とレベル<span class="en">Tests and levels</span></h2>
+  <div class="tw"><table>
+    <thead><tr><th>Test</th><th>What it measures</th><th>Business relevance</th></tr></thead>
+    <tbody>
+      <tr><td><b>JLPT N2</b></td><td>General reading, listening, grammar</td><td>The usual hiring floor for Japanese-facing roles</td></tr>
+      <tr><td><b>JLPT N1</b></td><td>Advanced general Japanese</td><td>Expected for client-facing or managerial positions</td></tr>
+      <tr><td><b>BJT ビジネス日本語能力テスト</b></td><td>Business Japanese specifically; scored 0–800</td><td>J2 (420+) is a solid business level; J1 (530+) is strong</td></tr>
+      <tr><td><b>敬語検定</b></td><td>Keigo alone</td><td>Niche, but excellent as a study target</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="h">JLPT does not test what this book teaches</span>
+    <p>JLPT has no production component — no writing, no speaking. It is possible to hold N1 and still write an email that reads as rude. BJT is closer to the real thing because it tests situational judgement. Use JLPT for credentialling and this book for competence; they are not the same axis.</p>
+  </div>
+
+  <h3>Self-assessment</h3>
+  <p>You are functionally competent in Business Japanese when you can, without preparation:</p>
+  <ul class="body">
+    <li>Answer an unknown caller and take an accurate message with 復唱.</li>
+    <li>Write a 督促 that does not accuse.</li>
+    <li>Decline a request while keeping the relationship.</li>
+    <li>Explain a defect to a customer without conceding fault prematurely.</li>
+    <li>Disagree with a senior in a meeting and be thanked for it.</li>
+    <li>Apologise at the right level — neither evasive nor theatrical.</li>
+  </ul>
+  <p>Grammar is not the bottleneck on any of these. Judgement is, and judgement comes from the repeated practice in Appendix E.</p>
+  <div class="done"><input type="checkbox" id="d-apf"><label for="d-apf">Worked through this appendix</label></div>
+</section>
+
+<footer>
+  <p><b>実務ビジネス日本語</b> · Built from an analysis of 1,777 Japanese-language support tickets (2.64M characters), combined with general knowledge of Japanese business practice. Frequency figures are measured counts from that corpus; register comparisons are per-100,000-character rates across 1,052 chat transcripts and 725 email threads. Customer, company and personal names were excluded from the analysis.</p>
+  <p>Progress ticks and the furigana setting are stored in this browser only.</p>
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='bizja-book-v1', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+  /* ---- progress ---- */
+  var boxes=[].slice.call(document.querySelectorAll('.done input[type="checkbox"]'));
+  var pct=document.getElementById('pct'), pfi=document.getElementById('pfi');
+  function render(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    pct.textContent=n+' / '+boxes.length;
+    pfi.style.width=(boxes.length? n/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b){
+    if(state[b.id]) b.checked=true;
+    b.addEventListener('change',function(){ state[b.id]=b.checked; save(); render(); });
+  });
+
+  /* ---- furigana ---- */
+  var tf=document.getElementById('tfuri');
+  function furi(on){
+    document.body.classList.toggle('nofuri',!on);
+    tf.setAttribute('aria-pressed',String(on));
+    state.furi=on; save();
+  }
+  tf.addEventListener('click',function(){ furi(document.body.classList.contains('nofuri')); });
+  furi(!!state.furi);
+
+  /* ---- reset ---- */
+  document.getElementById('treset').addEventListener('click',function(){
+    boxes.forEach(function(b){ b.checked=false; });
+    state={furi:state.furi}; save(); render();
+  });
+
+  /* ---- nav filter ---- */
+  var q=document.getElementById('navq'), links=[].slice.call(document.querySelectorAll('nav a'));
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase();
+    links.forEach(function(a){ a.classList.toggle('hide', !!t && a.textContent.toLowerCase().indexOf(t)===-1); });
+  });
+
+  /* ---- scroll spy ---- */
+  var secs=[].slice.call(document.querySelectorAll('.chap'));
+  var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var a=map[e.target.id]; if(!a) return;
+        if(e.isIntersecting){ links.forEach(function(x){x.classList.remove('on')}); a.classList.add('on'); }
+      });
+    },{rootMargin:'-10% 0px -80% 0px'});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---- mobile nav ---- */
+  var mb=document.getElementById('menubtn');
+  mb.addEventListener('click',function(){
+    var open=document.body.classList.toggle('navopen');
+    mb.setAttribute('aria-expanded',String(open));
+  });
+  links.forEach(function(a){ a.addEventListener('click',function(){
+    document.body.classList.remove('navopen'); mb.setAttribute('aria-expanded','false');
+  }); });
+
+  /* ---- copy buttons ---- */
+  [].slice.call(document.querySelectorAll('.tmpl .cp')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=b.closest('.tmpl').querySelector('pre');
+      var txt=pre.innerText;
+      var done=function(){ var o=b.textContent; b.textContent='Copied'; setTimeout(function(){b.textContent=o;},1400); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+      else{
+        var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---- '/' focuses nav search ---- */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){ e.preventDefault(); q.focus(); }
+    if(e.key==='Escape'&&document.activeElement===q){ q.value=''; q.dispatchEvent(new Event('input')); q.blur(); }
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

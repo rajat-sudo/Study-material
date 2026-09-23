@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastering AI in mabl — From Basics to Advanced</title>
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --surface:#ffffff;
+    --surface-2:#f1f3f9;
+    --ink:#16181d;
+    --ink-soft:#454b57;
+    --ink-faint:#737a89;
+    --line:#e4e7ee;
+    --accent:#ff4d6d;        /* mabl coral */
+    --accent-deep:#e0264c;
+    --indigo:#5b5bd6;
+    --indigo-deep:#3f3fb0;
+    --teal:#0ea5a5;
+    --amber:#f59e0b;
+    --green:#16a34a;
+    --code-bg:#0f1320;
+    --code-ink:#e7ebf5;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow:0 1px 2px rgba(16,18,27,.04),0 8px 24px rgba(16,18,27,.06);
+    --shadow-lg:0 12px 40px rgba(16,18,27,.12);
+    --maxw:1180px;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:'SFMono-Regular',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+  }
+  html[data-theme="dark"]{
+    --bg:#0c0e16;
+    --surface:#13161f;
+    --surface-2:#1a1e2b;
+    --ink:#eef1f8;
+    --ink-soft:#bcc3d2;
+    --ink-faint:#8b93a6;
+    --line:#262b3a;
+    --code-bg:#080a12;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg:0 16px 50px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{
+    margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);
+    line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16.5px;
+  }
+  h1,h2,h3,h4{line-height:1.22;letter-spacing:-.02em;font-weight:750}
+  a{color:var(--accent-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  html[data-theme="dark"] a{color:#ff8aa0}
+  code{font-family:var(--mono);font-size:.86em}
+  p code,li code{background:var(--surface-2);padding:.1em .4em;border-radius:6px;border:1px solid var(--line);color:var(--accent-deep)}
+  html[data-theme="dark"] p code,html[data-theme="dark"] li code{color:#ffb0bf}
+
+  /* ---------- Top bar ---------- */
+  header.topbar{
+    position:sticky;top:0;z-index:60;backdrop-filter:saturate(180%) blur(12px);
+    background:color-mix(in srgb,var(--surface) 86%,transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:var(--maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:1.04rem}
+  .brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--indigo));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 4px 12px rgba(255,77,109,.35)}
+  .topbar .spacer{flex:1}
+  .topnav{display:flex;gap:4px}
+  .topnav a{color:var(--ink-soft);font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:9px}
+  .topnav a:hover{background:var(--surface-2);text-decoration:none;color:var(--ink)}
+  .iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:10px;padding:7px 11px;cursor:pointer;font-size:.85rem;font-weight:600;display:inline-flex;gap:7px;align-items:center}
+  .iconbtn:hover{color:var(--ink);border-color:var(--accent)}
+  .menu-toggle{display:none}
+
+  /* ---------- Layout ---------- */
+  .shell{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:262px 1fr;gap:38px;padding:0 22px}
+  aside.toc{position:sticky;top:78px;align-self:start;height:calc(100vh - 96px);overflow-y:auto;padding:24px 4px 60px 0;font-size:.9rem}
+  aside.toc::-webkit-scrollbar{width:8px}
+  aside.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+  .toc h5{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-faint);margin:18px 10px 8px;font-weight:800}
+  .toc a{display:block;color:var(--ink-soft);padding:6px 12px;border-radius:8px;font-weight:550;border-left:2px solid transparent;margin:1px 0}
+  .toc a:hover{background:var(--surface-2);text-decoration:none}
+  .toc a.active{color:var(--accent-deep);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent);font-weight:700}
+  html[data-theme="dark"] .toc a.active{color:#ff8aa0}
+  main{min-width:0;padding-bottom:120px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;border-radius:26px;overflow:hidden;margin:26px 0 40px;
+    background:radial-gradient(1200px 500px at 12% -10%,rgba(91,91,214,.35),transparent 60%),radial-gradient(900px 500px at 105% 10%,rgba(255,77,109,.4),transparent 55%),linear-gradient(135deg,#1a1430,#0f1320);
+    color:#fff;padding:64px 48px;box-shadow:var(--shadow-lg)}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);margin:0 0 14px;font-weight:850}
+  .hero .lead{font-size:clamp(1.05rem,1.7vw,1.28rem);color:#d6daea;max-width:760px;margin:0 0 26px}
+  .hero .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .hero .pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:#fff}
+  .hero .glow{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5h40M39.5 0v40' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E");pointer-events:none}
+  .hero .meta{margin-top:22px;font-size:.82rem;color:#aab0c6}
+
+  /* ---------- Sections & cards ---------- */
+  section{scroll-margin-top:88px}
+  .kicker{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-deep);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  html[data-theme="dark"] .kicker{color:#ff8aa0}
+  h2.sec{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 6px}
+  .sec-sub{color:var(--ink-soft);font-size:1.05rem;max-width:760px;margin:0 0 26px}
+  .divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:64px 0 52px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow);margin:18px 0}
+  .card h3{margin:0 0 6px;font-size:1.28rem}
+  .card h4{margin:20px 0 6px;font-size:1.02rem;color:var(--ink)}
+  .grid{display:grid;gap:18px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+
+  .feat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .feat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .feat-card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.3rem;background:var(--surface-2);margin-bottom:12px}
+  .feat-card h4{margin:0 0 6px;font-size:1.06rem}
+  .feat-card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+  .feat-card .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint)}
+
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:999px;text-transform:uppercase;vertical-align:middle}
+  .badge.ga{background:rgba(22,163,74,.14);color:#16a34a}
+  .badge.ea{background:rgba(245,158,11,.16);color:#b45309}
+  .badge.auto{background:rgba(91,91,214,.14);color:var(--indigo)}
+  html[data-theme="dark"] .badge.auto{color:#9d9dff}
+  .badge.lvl{background:var(--surface-2);color:var(--ink-faint);border:1px solid var(--line)}
+
+  /* callouts */
+  .callout{border-radius:var(--radius-sm);padding:16px 18px 16px 16px;margin:18px 0;border:1px solid var(--line);background:var(--surface-2);display:flex;gap:13px}
+  .callout .em{font-size:1.15rem;line-height:1.4}
+  .callout .body{min-width:0}
+  .callout .body strong{display:block;margin-bottom:2px}
+  .callout.tip{border-color:rgba(14,165,165,.4);background:rgba(14,165,165,.08)}
+  .callout.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.09)}
+  .callout.key{border-color:rgba(91,91,214,.4);background:rgba(91,91,214,.08)}
+  .callout.try{border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.07)}
+
+  /* code blocks */
+  .codewrap{position:relative;margin:16px 0}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 18px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;margin:0;border:1px solid #1e2436}
+  pre .c{color:#7d8aa8}
+  pre .k{color:#ff8aa0}
+  pre .s{color:#8be9b0}
+  pre .p{color:#9d9dff}
+  .copybtn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.08);color:#cfd6e6;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:.72rem;padding:5px 10px;cursor:pointer;font-weight:600}
+  .copybtn:hover{background:rgba(255,255,255,.16);color:#fff}
+
+  /* prompt cards */
+  .prompt{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--indigo);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.92rem}
+  .prompt .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--ink-faint);display:block;margin-bottom:3px}
+  .prompt em{color:var(--ink);font-style:italic}
+
+  /* before/after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+  .ba>div{padding:15px 17px}
+  .ba .before{background:var(--surface-2);border-right:1px solid var(--line)}
+  .ba .after{background:color-mix(in srgb,var(--green) 7%,var(--surface))}
+  .ba h5{margin:0 0 6px;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+  .ba .before h5{color:var(--ink-faint)}
+  .ba .after h5{color:var(--green)}
+  .ba p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+  /* accordion */
+  details.acc{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--surface);overflow:hidden}
+  details.acc>summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;align-items:center;gap:12px;font-size:1.02rem}
+  details.acc>summary::-webkit-details-marker{display:none}
+  details.acc>summary .chev{margin-left:auto;transition:transform .2s;color:var(--ink-faint)}
+  details.acc[open]>summary .chev{transform:rotate(90deg)}
+  details.acc>summary:hover{background:var(--surface-2)}
+  details.acc .acc-body{padding:4px 20px 20px;border-top:1px solid var(--line)}
+  details.acc .num{width:26px;height:26px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--accent-deep);flex:none}
+
+  /* tabs */
+  .tabs{margin:18px 0}
+  .tabbar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:0}
+  .tabbar button{border:none;background:none;padding:10px 16px;font-family:inherit;font-size:.92rem;font-weight:650;color:var(--ink-faint);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabbar button.active{color:var(--accent-deep);border-bottom-color:var(--accent)}
+  html[data-theme="dark"] .tabbar button.active{color:#ff8aa0}
+  .tabpane{display:none;padding:18px 2px 0}
+  .tabpane.active{display:block}
+
+  /* table */
+  table.tbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.tbl th,table.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.tbl th{background:var(--surface-2);font-weight:750;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+  table.tbl tr:last-child td{border-bottom:none}
+  table.tbl td code{font-size:.84em}
+
+  /* SDLC flow */
+  .sdlc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0}
+  .sdlc .stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;box-shadow:var(--shadow)}
+  .sdlc .stage .n{font-size:.66rem;font-weight:800;letter-spacing:.08em;color:var(--accent-deep);text-transform:uppercase}
+  .sdlc .stage h5{margin:4px 0 8px;font-size:.95rem}
+  .sdlc .stage ul{margin:0;padding-left:16px;font-size:.8rem;color:var(--ink-soft)}
+  .sdlc .stage li{margin:3px 0}
+
+  /* steps / path */
+  .path{counter-reset:step;margin:20px 0}
+  .path .step{display:flex;gap:16px;padding:6px 0 22px;position:relative}
+  .path .step:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:-4px;width:2px;background:var(--line)}
+  .path .step .badge-num{counter-increment:step;flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--indigo));color:#fff;display:grid;place-items:center;font-weight:800;z-index:1}
+  .path .step .badge-num::before{content:counter(step)}
+  .path .step .sc{flex:1;min-width:0}
+  .path .step h4{margin:4px 0 4px}
+  .path .step p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+  /* checklist */
+  .checklist{margin:16px 0}
+  .checklist label{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--surface);cursor:pointer;transition:background .15s}
+  .checklist label:hover{background:var(--surface-2)}
+  .checklist input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .checklist .ct{font-size:.94rem}
+  .checklist .ct b{font-weight:700}
+  .checklist label.done .ct{color:var(--ink-faint);text-decoration:line-through}
+  .progress-wrap{background:var(--surface-2);border-radius:999px;height:10px;overflow:hidden;margin:10px 0 4px}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--indigo));transition:width .3s}
+  .progress-label{font-size:.84rem;color:var(--ink-faint);font-weight:600}
+
+  /* glossary */
+  dl.gloss{margin:18px 0}
+  dl.gloss dt{font-weight:750;margin-top:14px;color:var(--ink)}
+  dl.gloss dd{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  .footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 22px;text-align:center;color:var(--ink-faint);font-size:.86rem;max-width:var(--maxw);margin-left:auto;margin-right:auto}
+  .back-top{position:fixed;right:22px;bottom:22px;z-index:50;background:var(--accent);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+  .back-top.show{opacity:1;transform:none;pointer-events:auto}
+
+  .mini-toc{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:14px 0 26px}
+  .mini-toc strong{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint)}
+  .mini-toc ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:30px}
+  .mini-toc li{margin:3px 0}
+
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+  .stat .big{font-size:1.7rem;font-weight:850;background:linear-gradient(135deg,var(--accent),var(--indigo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .lbl{font-size:.78rem;color:var(--ink-faint);font-weight:600}
+
+  @media(max-width:980px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{display:none}
+    .grid.two,.grid.three{grid-template-columns:1fr}
+    .sdlc{grid-template-columns:repeat(2,1fr)}
+    .stat-row{grid-template-columns:repeat(2,1fr)}
+    .topnav{display:none}
+    .menu-toggle{display:inline-flex}
+    .mini-toc ul{columns:1}
+    .ba{grid-template-columns:1fr}
+    .ba .before{border-right:none;border-bottom:1px solid var(--line)}
+  }
+  /* mobile slide-in TOC */
+  .drawer{position:fixed;inset:0;z-index:80;display:none}
+  .drawer.open{display:block}
+  .drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .drawer .panel{position:absolute;left:0;top:0;bottom:0;width:280px;background:var(--surface);padding:20px;overflow-y:auto;box-shadow:var(--shadow-lg)}
+  .drawer .panel a{display:block;color:var(--ink-soft);padding:8px 10px;border-radius:8px;font-weight:600}
+  .drawer .panel a:hover{background:var(--surface-2);text-decoration:none}
+  .drawer .panel h5{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint);margin:14px 0 4px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="dot">m</span> mabl AI Mastery</div>
+    <div class="spacer"></div>
+    <nav class="topnav">
+      <a href="#foundations">Foundations</a>
+      <a href="#authoring">Authoring</a>
+      <a href="#resilience">Resilience</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#devloop">Dev Loop</a>
+      <a href="#sdlc">SDLC</a>
+    </nav>
+    <button class="iconbtn" id="themeBtn" title="Toggle theme">🌙 <span id="themeLabel">Dark</span></button>
+    <button class="iconbtn menu-toggle" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" id="drawerPanel"></div>
+</div>
+
+<div class="shell">
+  <!-- ===== Sidebar TOC ===== -->
+  <aside class="toc" id="toc">
+    <h5>Start here</h5>
+    <a href="#intro">Welcome &amp; how to use</a>
+    <a href="#path">Your learning path</a>
+    <a href="#foundations">0 · The 3 AI techniques</a>
+    <h5>Create tests with AI</h5>
+    <a href="#authoring">1 · Test Authoring Agent</a>
+    <a href="#assertions">2 · Visual assertions</a>
+    <a href="#genai-helpers">3 · Script &amp; DB generation</a>
+    <h5>Keep tests alive</h5>
+    <a href="#resilience">4 · Intelligent Wait &amp; Auto-heal</a>
+    <a href="#recovery">5 · Runtime Recovery</a>
+    <h5>Understand results</h5>
+    <a href="#analysis">6 · Automatic failure analysis</a>
+    <a href="#raa">7 · Conversational results agent</a>
+    <h5>Scale &amp; steer</h5>
+    <a href="#instructions">8 · Agent instructions</a>
+    <a href="#devloop">9 · MCP server &amp; IDE</a>
+    <a href="#debugger">10 · Debug from your agent</a>
+    <h5>Put it together</h5>
+    <a href="#sdlc">11 · AI across your SDLC</a>
+    <a href="#labs">Hands-on labs</a>
+    <a href="#prompts">Prompt cheat-sheet</a>
+    <a href="#bestpractices">Best practices</a>
+    <a href="#privacy">Data &amp; privacy</a>
+    <a href="#glossary">Glossary</a>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="glow"></div>
+      <h1>Mastering AI in mabl</h1>
+      <p class="lead">A complete, hands-on course on every AI capability mabl ships — from the quiet machine learning that keeps your tests alive, to the agents that author, recover, triage, and debug for you. Then we wire it all into your software development lifecycle.</p>
+      <div class="pillrow">
+        <span class="pill">🧠 Foundations → Advanced</span>
+        <span class="pill">🤖 6 AI agents</span>
+        <span class="pill">🛠️ Build tests with AI</span>
+        <span class="pill">🔁 Full SDLC integration</span>
+        <span class="pill">💬 Prompt cheat-sheets</span>
+      </div>
+      <p class="meta">A self-paced guide for QA engineers, SDETs, and developers. Built from mabl's product documentation and feature knowledge base · Reflects mabl as of mid-2026.</p>
+    </section>
+
+    <!-- INTRO -->
+    <section id="intro">
+      <span class="kicker">Welcome</span>
+      <h2 class="sec">How to use this guide</h2>
+      <p class="sec-sub">Think of me as your teacher. We'll move from <em>concepts you can't see</em> (the ML humming under every run) to <em>agents you talk to</em> — and finish by mapping each capability onto a real engineering workflow. You don't have to read top to bottom, but the order is designed so each idea builds on the last.</p>
+
+      <div class="grid three">
+        <div class="feat-card"><div class="ic">📖</div><span class="tag">Read</span><h4>Concept first</h4><p>Each feature opens with a plain-language mental model and an analogy before any UI steps.</p></div>
+        <div class="feat-card"><div class="ic">⌨️</div><span class="tag">Do</span><h4>Try-this boxes</h4><p>Pink boxes give you a concrete action to take in your own workspace right away.</p></div>
+        <div class="feat-card"><div class="ic">✅</div><span class="tag">Apply</span><h4>SDLC checklist</h4><p>The capstone has a saved-progress checklist for rolling AI into your team's workflow.</p></div>
+      </div>
+
+      <div class="callout key">
+        <span class="em">🔑</span>
+        <div class="body"><strong>The one idea to hold onto</strong>
+        mabl's AI isn't a single "AI button." It's a layered system: <b>classic ML</b> makes individual steps reliable, <b>generative AI</b> understands page meaning and natural language, and <b>agents</b> chain those abilities into multi-step work — authoring, recovering, analyzing, and debugging. Master the layers and the features make sense.</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="big">3</div><div class="lbl">Core AI techniques</div></div>
+        <div class="stat"><div class="big">6</div><div class="lbl">Purpose-built agents</div></div>
+        <div class="stat"><div class="big">30+</div><div class="lbl">MCP tools for your IDE</div></div>
+        <div class="stat"><div class="big">~3×</div><div class="lbl">Renewal rate for AI adopters*</div></div>
+      </div>
+      <p style="font-size:.8rem;color:var(--ink-faint);margin-top:-6px">*Per mabl's internal product rationale: customers who adopt mabl's AI features renew at nearly 3× the rate of those who don't. Cited for context, not as a guarantee.</p>
+    </section>
+
+    <!-- LEARNING PATH -->
+    <section id="path">
+      <span class="kicker">The Curriculum</span>
+      <h2 class="sec">Your learning path</h2>
+      <p class="sec-sub">Eleven modules grouped into five themes. Beginners should follow the order; if you already create tests, jump straight to Module 1.</p>
+
+      <div class="path">
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Foundations — what "AI in mabl" actually means <span class="badge lvl">Beginner</span></h4><p>The three families of AI mabl uses and where each shows up. Module 0.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Create tests with AI <span class="badge lvl">Beginner → Intermediate</span></h4><p>The Test Authoring Agent, visual assertions, and GenAI script/DB helpers. Modules 1–3.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Keep tests alive <span class="badge lvl">Intermediate</span></h4><p>Intelligent Wait, standard &amp; advanced auto-heal, and the Runtime Recovery agent. Modules 4–5.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Understand results <span class="badge lvl">Intermediate</span></h4><p>Automatic failure analysis and the conversational results agent. Modules 6–7.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Scale &amp; steer the AI <span class="badge lvl">Advanced</span></h4><p>Agent instructions, the cloud MCP server, and debugging from your coding agent. Modules 8–10.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Capstone — AI across your SDLC <span class="badge lvl">Advanced</span></h4><p>A stage-by-stage blueprint plus a saved adoption checklist. Module 11.</p></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 0 : FOUNDATIONS ============ -->
+    <section id="foundations">
+      <span class="kicker">Module 0 · Foundations</span>
+      <h2 class="sec">The three kinds of AI inside mabl</h2>
+      <p class="sec-sub">Before any feature, understand the engine. mabl blends three distinct AI techniques. Knowing which one powers a feature tells you what to expect from it — and why some features are deterministic while others are not.</p>
+
+      <div class="grid three">
+        <div class="feat-card">
+          <div class="ic">✨</div><span class="tag">Technique 1</span>
+          <h4>Generative AI</h4>
+          <p>Creates and interprets content — text, code, and the <em>meaning</em> of a page. Powered by Google Cloud's enterprise Gemini models. This is the brain behind authoring agents, visual assertions, advanced auto-heal, and failure analysis.</p>
+        </div>
+        <div class="feat-card">
+          <div class="ic">🎯</div><span class="tag">Technique 2</span>
+          <h4>Probabilistic expert systems</h4>
+          <p>Rules + probability models learned from your run history. They decide things like "is the page ready to act on?" This powers <b>Intelligent Wait</b> and the find/match logic in <b>auto-heal</b>.</p>
+        </div>
+        <div class="feat-card">
+          <div class="ic">📊</div><span class="tag">Technique 3</span>
+          <h4>Unsupervised machine learning</h4>
+          <p>Finds hidden patterns and anomalies in data with no labels — clustering accessibility issues, spotting regressions in load/run times, and surfacing coverage insights.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:30px">Why this matters before anything else</h3>
+      <p>Two practical consequences flow directly from the technique a feature uses:</p>
+      <ul>
+        <li><b>Generative features are non-deterministic.</b> A visual assertion or an agent may reason slightly differently between runs. You design for this by writing clear criteria and testing both passing <em>and</em> failing scenarios — exactly as you'd validate a human reviewer.</li>
+        <li><b>Expert-system features are stable and learn from history.</b> Auto-heal and Intelligent Wait get <em>better and more confident</em> the more your test runs in plans, because they build a model from past runs.</li>
+      </ul>
+
+      <div class="callout tip">
+        <span class="em">🧭</span>
+        <div class="body"><strong>Analogy</strong>
+        Picture a seasoned QA teammate. The <em>expert system</em> is their muscle memory ("the page isn't done loading yet — wait"). <em>Generative AI</em> is their judgment ("does this chart actually trend upward like the spec says?"). <em>Unsupervised ML</em> is their pattern sense ("these three pages keep failing accessibility the same way"). mabl gives every test that teammate, on every run.</div>
+      </div>
+
+      <div class="callout key">
+        <span class="em">🔒</span>
+        <div class="body"><strong>Data handling (worth knowing up front)</strong>
+        mabl's generative AI runs on Google Cloud's enterprise AI tools. Per mabl's documentation, <b>neither mabl nor Google Cloud use your data to train these models</b>. One exception to flag: opt-in <em>preview</em> models (enabled in Labs) are not covered by the standard US-only data-processing guarantee. Full detail in <a href="#privacy">the Data &amp; Privacy module</a>.</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 1 : TEST AUTHORING AGENT ============ -->
+    <section id="authoring">
+      <span class="kicker">Module 1 · Create with AI</span>
+      <h2 class="sec">The Test Authoring Agent (TAA) <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">The headline feature: describe a test in plain English and an AI agent drives a real browser to build it, step by step. This is mabl treating <em>test creation itself</em> as an agent-driven, cloud-native capability — not just execution.</p>
+
+      <div class="mini-toc"><strong>In this module</strong>
+        <ul>
+          <li><a href="#taa-model">The mental model</a></li>
+          <li><a href="#taa-where">Two places it runs</a></li>
+          <li><a href="#taa-how">How a session works</a></li>
+          <li><a href="#taa-skills">What it can build (skills)</a></li>
+          <li><a href="#taa-planning">Planning sessions &amp; approvals</a></li>
+          <li><a href="#taa-do">Walkthrough: author your first test</a></li>
+          <li><a href="#taa-limits">Limits &amp; gotchas</a></li>
+        </ul>
+      </div>
+
+      <h3 id="taa-model">The mental model</h3>
+      <p>The TAA is an LLM agent (built on Google's Gemini family, defaulting to a Pro-tier model) that has a <b>toolbox of browser actions</b> — click, type, hover, assert, set viewport, handle cookies, call APIs, and more. You give it intent; it plans, acts in a real browser, and saves each successful action as a mabl test step. Crucially, it <b>replays and self-corrects</b>: after building steps it re-runs them, and if one fails on replay it undoes it and tries a different approach before moving on.</p>
+
+      <div class="callout tip"><span class="em">🧭</span><div class="body"><strong>Analogy</strong>
+      It's like pairing with a junior automation engineer who already knows mabl. You say "test that a guest can check out with PayPal." They open the browser, find their way through the flow, write the steps, then re-run them to make sure they actually work — handing you a finished, executable test to review.</div></div>
+
+      <h3 id="taa-where">Two places it runs</h3>
+      <div class="grid two">
+        <div class="card">
+          <h4>☁️ Cloud authoring</h4>
+          <p>Runs entirely in mabl's cloud from the web app — <b>no Desktop App needed</b>. Sessions run in parallel, save automatically, and you can spin up several at once. Perfect for trial users, backfilling coverage, and driving creation from CI / MCP / the API.</p>
+        </div>
+        <div class="card">
+          <h4>🖥️ In the Desktop Trainer</h4>
+          <p>Toggle <b>Agent mode</b> in the Trainer (Desktop App v2.39.0+) and the agent drives your local browser, recording steps as it goes. Useful when the app needs local access or you want to take over manually mid-flow.</p>
+        </div>
+      </div>
+      <p>A cloud session that gets stuck (ambiguous prompt, blocked flow) saves partial progress and hands off — you open it in the Trainer to finish, or let the agent continue in Agent mode.</p>
+
+      <h3 id="taa-how">How a session works</h3>
+      <div class="path">
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Plan</h4><p>A planning agent collects intent — URL, application, environment, credentials, data tables, device emulation — and emits a markdown outline of the test.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Author</h4><p>The TAA turns that outline into real steps by driving the browser, calling its action tools one by one and persisting each success.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Self-correct</h4><p>It replays the steps it created. Any step that fails verification is undone and retried with a different approach.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Review</h4><p>You iterate via chat, then the finished test lands in your workspace — every authored version is stamped with its originating agent session for traceability.</p></div></div>
+      </div>
+
+      <h3 id="taa-skills">What the agent can actually build</h3>
+      <p>The TAA started with basic clicks and text entry; through 2026 it gained a wide library of step types — some always available, some <em>on-demand skills</em> the agent fetches only when the situation calls for them. This is why the agent can handle realistic, messy flows rather than just happy paths.</p>
+      <table class="tbl">
+        <thead><tr><th>Capability</th><th>What it lets the agent do</th></tr></thead>
+        <tbody>
+          <tr><td><b>Core actions</b></td><td>Click, enter text, hover, assert element, set/assert variables, count elements, drag-and-drop, upload files.</td></tr>
+          <tr><td><b>Navigation &amp; state</b></td><td>Set viewport, reload page, assert URL, wait-until conditions.</td></tr>
+          <tr><td><b>Conditional logic</b></td><td>IF / ELSE-IF / ELSE blocks — handle banners that only sometimes appear, A/B variants, branching flows.</td></tr>
+          <tr><td><b>Cookies</b></td><td>Set, remove, clear, and assert cookies to control session state.</td></tr>
+          <tr><td><b>API steps</b></td><td>Inline HTTP requests with auth, response assertions, and variable extraction — mixed into a browser test.</td></tr>
+          <tr><td><b>MFA</b></td><td>Generate and enter an auth code, so login flows with 2FA don't require manual handoff.</td></tr>
+          <tr><td><b>Accessibility</b></td><td>Insert axe-based WCAG checks inline, optionally scoped by severity or WCAG tag.</td></tr>
+          <tr><td><b>Files &amp; PDFs</b></td><td>Assert downloads (name, size, MIME) and assert PDF contents.</td></tr>
+          <tr><td><b>Custom finds</b></td><td>Drop to a literal CSS/XPath selector when elements are visually indistinguishable.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="taa-planning">Planning sessions &amp; approval workflows <span class="badge auto">Advanced</span></h3>
+      <p>Planning conversations are <b>durable and revisitable</b>. Each has an ID surfaced in the browser URL (and via MCP). Two power-features fall out of this:</p>
+      <ul>
+        <li><b>Revisit planning session</b> — reopen a past conversation to keep refining a test or clone a similar one. (You can only revisit your own.)</li>
+        <li><b>Plan-approval gate</b> — save a planning session, route the plan through your team's compliance/approval process, then author from the <em>approved</em> session later, even weeks on. mabl calls this a game-changer for compliance-focused teams.</li>
+      </ul>
+      <p>You can also edit configuration directly during planning — click the pencil next to <b>Test information</b> to set app, environment, data table, credentials, branch, viewport, labels, etc., instead of steering the agent with follow-up prompts.</p>
+
+      <h3 id="taa-do">Walkthrough — author your first cloud test</h3>
+      <div class="callout try"><span class="em">⌨️</span><div class="body"><strong>Try this now</strong>
+        <ol style="margin:6px 0 0">
+          <li>In the mabl web app go to <b>New test → Browser test</b>.</li>
+          <li>Describe the scenario in plain language (see the prompt below).</li>
+          <li>Iterate in the chat until the outline looks right, then click <b>Next</b>.</li>
+          <li>Fill missing fields (data tables, credentials) and choose <b>cloud</b> under Build approach.</li>
+          <li>Click <b>Create test</b>. You'll land on the agents page to track progress — start more sessions in parallel while this one runs.</li>
+        </ol>
+      </div></div>
+      <div class="prompt"><span class="lbl">Good authoring prompt</span><em>"Test that a returning customer can log in, add the 'Aurora Desk Lamp' to the cart, apply promo code SAVE10, and confirm the order total reflects the 10% discount on the checkout page. The login uses email + password; stop and verify the discounted total before placing the order."</em></div>
+      <p style="font-size:.92rem;color:var(--ink-soft)">Notice what makes it good: a clear start state, concrete data, the exact flow, and an explicit assertion ("verify the discounted total"). Vague prompts like "test checkout" force the agent to guess.</p>
+
+      <h3 id="taa-limits">Limits &amp; gotchas</h3>
+      <ul>
+        <li><b>Browser tests only</b> — the TAA doesn't author mobile or API-only tests (though it can add inline API steps within a browser test).</li>
+        <li><b>Private apps</b> need either mabl Link or your firewall allow-listing mabl's static IPs, or the cloud agent can't reach your environment.</li>
+        <li><b>Application summaries</b> (the auto-generated context that grounds the agent in what your app does) can take a few hours to generate after you add a new application.</li>
+        <li>On-demand skills are only used when the agent judges them relevant — availability isn't the same as guaranteed use.</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 2 : VISUAL ASSERTIONS ============ -->
+    <section id="assertions">
+      <span class="kicker">Module 2 · Create with AI</span>
+      <h2 class="sec">Visual assertions <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">Formerly "GenAI Assertions." Validate things you <em>can't</em> express cleanly as DOM/CSS rules — "is the search result relevant?", "is the chatbot's tone professional?", "does this image show a globe?" — by describing them in natural language. A generative model evaluates a screenshot against your description.</p>
+
+      <h3>When to reach for a visual assertion</h3>
+      <div class="ba">
+        <div class="before"><h5>Use a standard assertion</h5><p>Precise, deterministic checks: exact strings, specific element present, a number equals X, a class is applied. When the answer is objective, use the deterministic tool.</p></div>
+        <div class="after"><h5>Use a visual assertion</h5><p>Perception &amp; judgment: relevance, tone, grammar, "looks winter-themed", image content, upward trend in a chart. When you'd need a human to eyeball it, use AI.</p></div>
+      </div>
+
+      <h3>How it works</h3>
+      <p>You pick a <b>scope</b> — <b>Screen</b> (the visible viewport) or <b>Element</b> (a targeted element) — and write an <b>assertion description</b>. mabl captures the screenshot, sends it with your description and a set of <b>assertion criteria</b> (an auto-generated rubric you can edit) to the model, and uses the pass/fail verdict. You can edit, delete, add, or regenerate criteria to control exactly what's judged. The default model is Gemini Flash-class.</p>
+
+      <div class="callout warn"><span class="em">⚠️</span><div class="body"><strong>It evaluates the screenshot, not the DOM</strong>
+      Anything off-screen — like rows of a long table below the fold — is not evaluated. If you need a specific viewport at execution time, add a <b>Set viewport</b> step before the assertion (resizing the Trainer window does <em>not</em> carry into cloud runs).</div></div>
+
+      <h3>Three families of use case</h3>
+      <div class="grid three">
+        <div class="feat-card"><div class="ic">🔤</div><span class="tag">Text</span><h4>Content &amp; language</h4><p>Presence/absence of phrases (incl. variables), language, grammar/spelling, formatting like bold or hyperlinked text.</p></div>
+        <div class="feat-card"><div class="ic">💬</div><span class="tag">Dynamic</span><h4>Quality of output</h4><p>Search-result relevance, chatbot tone, AI-generated copy correctness, personalized recommendations matching a profile.</p></div>
+        <div class="feat-card"><div class="ic">🖼️</div><span class="tag">Images</span><h4>Visual content</h4><p>Image presence and contents (colors, objects), match to an input, video-frame moments, adherence to a visual theme.</p></div>
+      </div>
+
+      <h3>Writing descriptions that hold up</h3>
+      <div class="prompt"><span class="lbl">Focus on intent, not pixels</span><em>"Assert that the data bars show an upward trend from Monday to Friday."</em> — better than naming exact bar heights.</div>
+      <div class="prompt"><span class="lbl">Anchor with examples</span><em>"Confirm the chatbot response is relevant to {{@question_input}}. For example, it should pass for an on-topic, helpful answer and fail if it's a generic 'I can't help with that' or off-topic reply."</em></div>
+      <div class="prompt"><span class="lbl">Calibrate strictness</span>Too vague ("the page has loaded") under-tests; a giant list of micro-criteria over-fits and flakes. Break complex checks into several focused visual assertions.</div>
+
+      <div class="callout warn"><span class="em">⚠️</span><div class="body"><strong>Where the model is weak — avoid these</strong>
+      Arithmetic ("all rows sum to less than X"), reasoning about overlapping/obscured elements, spatial layout ("are these centered? grid vs list?"), and strict sorting with duplicate values. For math and exact layout, use standard assertions.</div></div>
+
+      <div class="callout key"><span class="em">📌</span><div class="body"><strong>Practical limits</strong>
+      Visual assertions are <b>capped at 30 per test on execution</b> (unlimited while training so you can iterate), bill at <b>0.5 credit per execution</b>, fail inside performance tests, and for local CLI runs require the <code>--allow-billable-features</code> flag. They're non-deterministic by design — always test a prompt against scenarios you expect to <em>pass and fail</em>.</div></div>
+
+      <div class="callout try"><span class="em">⌨️</span><div class="body"><strong>Try this</strong>
+      In the Trainer, click the check-mark icon → choose <b>Screen</b> → write <em>"Verify the page is displayed in Japanese and contains no obvious grammatical errors."</em> → click <b>Test assertion</b>. Read the model's reasoning, then tighten your description and the criteria badges. (Tip: models lean toward English output — add "Return the results in Japanese" to force locale.)</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 3 : GENAI HELPERS ============ -->
+    <section id="genai-helpers">
+      <span class="kicker">Module 3 · Create with AI</span>
+      <h2 class="sec">GenAI script &amp; database query generation <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">Two smaller but high-leverage generative helpers that remove the "I don't remember the syntax" tax from advanced steps.</p>
+      <div class="grid two">
+        <div class="card">
+          <h4>📝 GenAI Script Generation</h4>
+          <p>Need a custom JavaScript snippet for a tricky scenario — formatting a value, generating test data, parsing a response? Describe what you want and mabl generates the snippet, which you can iterate on conversationally instead of writing from scratch.</p>
+          <div class="prompt"><span class="lbl">Prompt idea</span><em>"Generate a random valid US phone number in the format (XXX) XXX-XXXX and store it in a variable called phone."</em></div>
+        </div>
+        <div class="card">
+          <h4>🗄️ GenAI DB Query Generation</h4>
+          <p>In database steps, describe the data you need in plain language and mabl drafts the SQL query for you — handy when validating that a UI action actually wrote the right row, without hand-writing joins.</p>
+          <div class="prompt"><span class="lbl">Prompt idea</span><em>"Select the order total and status for the most recent order belonging to the email in {{@customer_email}}."</em></div>
+        </div>
+      </div>
+      <div class="callout tip"><span class="em">💡</span><div class="body"><strong>Also: bring your own GenAI</strong>
+      You can call external GenAI models (OpenAI, etc.) from <b>API steps</b> inside any browser, mobile, or API test — mabl publishes ready-made examples in the <code>gen-ai</code> folder of its public Postman collections. Great for testing <em>your own</em> AI features end-to-end.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 4 : INTELLIGENT WAIT + AUTO-HEAL ============ -->
+    <section id="resilience">
+      <span class="kicker">Module 4 · Keep tests alive</span>
+      <h2 class="sec">Intelligent Wait &amp; Auto-heal <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">The quiet, always-on AI that you rarely think about but rely on constantly. These are the reason mabl tests don't shatter every time a developer relabels a button or the page loads a little slower.</p>
+
+      <h3>Intelligent Wait — timing, learned</h3>
+      <p>An expert system that decides <em>how long to wait</em> before acting on a step, based on your application's learned interaction speed and run history. Instead of brittle hard-coded sleeps, mabl waits exactly long enough for the page to reach an actionable state — faster runs where the app is quick, patient runs where it isn't. New steps lean on page-interaction speed; after a few successful plan runs, Intelligent Wait takes over.</p>
+
+      <h3>Auto-heal — locators, repaired</h3>
+      <p>When you record a step, mabl captures a rich <b>element model</b> (attributes, ancestors, custom test IDs). On every run it looks for a strong match. If the element has drifted (renamed, moved, re-styled), mabl repairs the locator instead of failing. There are two tiers:</p>
+
+      <table class="tbl">
+        <thead><tr><th>Tier</th><th>How it finds the element</th><th>Availability</th></tr></thead>
+        <tbody>
+          <tr><td><b>Standard auto-heal</b></td><td>Compares partial matches of the element model across the page and picks the best available match.</td><td>All runs, including local.</td></tr>
+          <tr><td><b>Advanced auto-heal</b></td><td>Uses <b>generative AI</b> to read semantic meaning — new text and meaningful attribute values — to recognize the element even after bigger changes.</td><td><b>Cloud only</b>, and only after the test has passed in a plan <b>≥ 5 times</b>.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout key"><span class="em">🧠</span><div class="body"><strong>Two facts that explain a lot of behavior</strong>
+        <ul style="margin:6px 0 0">
+          <li><b>Auto-heal is per-environment.</b> The element model is tracked separately for each environment. A heal in QA doesn't change behavior in production.</li>
+          <li><b>It learns from <em>passing plan runs</em>.</b> The element model only updates when a test passes in a plan run. Ad-hoc runs and failing runs use the same find strategies but never update the model — so you can validate edits without polluting your stats.</li>
+        </ul>
+      </div></div>
+
+      <h3>Trusting the heal — Find summary</h3>
+      <p>When mabl auto-heals, the step output includes a <b>Find summary</b> tab showing its confidence. If the best match is low-confidence, mabl <b>fails the step rather than healing to a wrong element</b> — a guard against silently testing the wrong thing. You can also disable auto-heal per step via Configure Find when you need a locator to be exact.</p>
+
+      <div class="callout tip"><span class="em">💡</span><div class="body"><strong>How to get the most from it</strong>
+      Run new tests in a plan a handful of times early so the element model and Intelligent Wait stabilize and advanced auto-heal "switches on." Add <b>custom test ID attributes</b> in your app — they give auto-heal the strongest possible anchor.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 5 : RUNTIME RECOVERY ============ -->
+    <section id="recovery">
+      <span class="kicker">Module 5 · Keep tests alive</span>
+      <h2 class="sec">Agentic Runtime Recovery (TRA) <span class="badge ea">Early Access</span></h2>
+      <p class="sec-sub">Auto-heal fixes <em>one locator</em>. Runtime Recovery is an agent that keeps the <em>whole test moving</em> when something off-path gets in the way — a surprise modal, a record that landed on page 2, an unresponsive button, a stale filter from a previous session.</p>
+
+      <h3>The key distinction</h3>
+      <div class="ba">
+        <div class="before"><h5>Auto-heal</h5><p>"The button I want moved or got renamed — let me re-find it." Repairs the locator for a single element.</p></div>
+        <div class="after"><h5>Runtime Recovery</h5><p>"The button is fine, but a cookie banner is covering it" / "the new record is on the next page." Reasons about <em>why</em> the step failed and takes a corrective action a human would.</p></div>
+      </div>
+
+      <h3>How the agent behaves</h3>
+      <p>When a step fails after normal retries <em>and</em> auto-heal can't resolve it, the CLI hands a Test Recovery Agent a snapshot (steps, execution trace, variables, screenshots). The agent first asks: <b>is this failure core to what the test is validating?</b></p>
+      <ul>
+        <li><b>If yes</b> (the thing under test is genuinely broken) → it does <b>not</b> activate; the step fails immediately. This is deliberate: recovery must never paper over a real bug.</li>
+        <li><b>If no</b> (incidental obstacle) → it uses a constrained set of actions (click, scroll, wait, type) to clear the obstacle — dismiss the modal, page to the record, clear the filter, retry the click — then resumes or, if it can't, confirms the failure with richer diagnostics.</li>
+      </ul>
+      <p>After the run, a separate <b>Runtime Recovery Summary</b> agent writes a per-step verdict and an optional learning insight, visible on the step's <b>Recovery tab</b>.</p>
+
+      <h3>Modes &amp; control</h3>
+      <table class="tbl">
+        <thead><tr><th>Mode</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><b>Off</b></td><td>Recovery never runs.</td></tr>
+          <tr><td><b>Fail at end</b></td><td>The agent attempts recovery and the test keeps moving, but the step is still marked failed and the test fails at the end — so you keep an honest signal while gaining diagnostics. (In customer-facing modes, recovery never silently flips a run to "passed.")</td></tr>
+          <tr><td><b>Inherit from workspace</b></td><td>Plan-level default — each plan can override the workspace setting in its Advanced section.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn"><span class="em">⚠️</span><div class="body"><strong>Scope &amp; enablement</strong>
+      Runtime Recovery is an <b>Early Access / Labs</b> feature today. A workspace owner enables two Labs cards: <b>Use preview AI models in mabl agents</b>, then <b>Runtime recovery</b> (it only appears once preview models is on). It supports <b>browser tests running in mabl cloud only</b> — not local CLI runs, and not API/DB/Echo/Email/Download steps. It's also skipped for performance tests (the agent's latency would skew metrics).</div></div>
+
+      <div class="callout tip"><span class="em">🚦</span><div class="body"><strong>Rollout recipe</strong>
+      Keep the workspace default <b>Off</b>, switch a few stable regression plans to <b>Fail at end</b>, and watch the Recovery tabs for a couple of weeks. Use <a href="#instructions">agent instructions</a> to teach it your app's quirks (e.g. "ignore the cookie banner that appears on first load"). Expand once you trust the verdicts.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 6 : AUTOMATIC FAILURE ANALYSIS ============ -->
+    <section id="analysis">
+      <span class="kicker">Module 6 · Understand results</span>
+      <h2 class="sec">Automatic failure analysis <span class="badge ga">GA</span> <span class="badge auto">Zero-config</span></h2>
+      <p class="sec-sub">Every failed run gets investigated for you — automatically. An agent does what a triaging engineer would: reads run history, screenshots, network HAR, and console logs, then writes a synopsis, a summary, and structured <b>evidence</b> tied to specific steps.</p>
+
+      <h3>What you get, and where</h3>
+      <p>On any failed <b>test run, plan run, or deployment</b>, the <b>Results Summary</b> tab shows an AI synopsis + summary + evidence within a minute or two. Passing runs don't get a tab. No action needed to invoke it — it's on by default for workspaces with mabl's GenAI features.</p>
+
+      <p>What makes the newer agent-based analysis powerful is that the <b>evidence is first-class data</b>, not just UI text. It flows to three places beyond the app:</p>
+      <div class="grid three">
+        <div class="feat-card"><div class="ic">🔌</div><span class="tag">Reporting API</span><h4>Programmatic access</h4><p><code>failure_analysis.evidence_details</code> is exposed (public scope) on the test-run, plan-run, and deployment reporting endpoints — pipe it into your own tooling.</p></div>
+        <div class="feat-card"><div class="ic">📦</div><span class="tag">BigQuery</span><h4>Warehouse export</h4><p>A <code>..._failure_analysis</code> table lands in your BigQuery export, joinable to your run tables for trend analysis.</p></div>
+        <div class="feat-card"><div class="ic">🔔</div><span class="tag">Slack / Teams</span><h4>Inline in alerts</h4><p>Plan-failure notifications carry the AI synopsis + summary inline, so triage starts in the channel (arrives a little later as the agent finishes).</p></div>
+      </div>
+
+      <div class="callout tip"><span class="em">⚙️</span><div class="body"><strong>Smart cost control</strong>
+      If the same test fails at the same step repeatedly within 24 hours, mabl <b>reuses</b> the prior analysis instead of paying for a fresh agent session — so a flapping test doesn't generate redundant (and costly) analyses. Editing the test invalidates the reuse.</div></div>
+
+      <div class="callout warn"><span class="em">📋</span><div class="body"><strong>Know the edges</strong>
+      Deployment-level <em>go/no-go</em> recommendations were still maturing at GA (often a summary without an explicit verdict). Analyses run only on terminal failed states. To disable for a workspace, exclude the <code>generative_ai</code> feature.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 7 : RESULTS ANALYSIS AGENT (CHAT) ============ -->
+    <section id="raa">
+      <span class="kicker">Module 7 · Understand results</span>
+      <h2 class="sec">The conversational Results Analysis Agent <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">Auto-analysis gives you the first answer. The conversational agent lets you <em>ask follow-ups</em> — "was this flaky or a real regression?", "show me the HAR for step 3", "is this safe to deploy?" — grounded in your real run data.</p>
+
+      <h3>One agent, four scopes</h3>
+      <p>The same agent powers a chat panel at four levels, each tuned with its own tools and a seed question:</p>
+      <table class="tbl">
+        <thead><tr><th>Scope</th><th>What you ask it</th><th>Seed question</th></tr></thead>
+        <tbody>
+          <tr><td><b>Test run</b></td><td>Why a single test failed; drill into screenshots, HAR, history.</td><td><em>"Why did this test fail?"</em></td></tr>
+          <tr><td><b>Plan run</b></td><td>Which failures across the plan actually matter.</td><td><em>"Which failures need attention?"</em></td></tr>
+          <tr><td><b>Deployment</b></td><td>Cross-plan reach for a release decision.</td><td><em>"Is this safe to deploy?"</em> / <em>"What areas were tested?"</em></td></tr>
+          <tr><td><b>Workspace dashboard</b></td><td>Trends across a time window and filters.</td><td><em>"What's been failing most this week?"</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>The interface</h3>
+      <p>Failed-run results pages show a two-panel layout: <b>chat + AI analysis</b> on the left, <b>evidence</b> (run-history traffic-light chart + screenshot comparison) on the right. Chat history persists per run. The same agent is reachable <b>from your IDE</b> via the MCP <code>analyze_failure</code> tool — so you can triage without opening the mabl app at all.</p>
+
+      <div class="callout try"><span class="em">⌨️</span><div class="body"><strong>Try this</strong>
+      Open a recently failed test run, then ask the agent the obvious question and one sharp follow-up: <em>"Was this a flaky failure or a real regression — compare against the last 10 runs of this test."</em> The agent checks per-run failure reasons rather than assuming the streak shares one cause.</div></div>
+
+      <div class="callout warn"><span class="em">⏱️</span><div class="body"><strong>Honest caveats at GA</strong>
+      Chat + evidence can take ~10–30s on heavier queries. Deployment scope sometimes summarizes without an explicit go/no-go. Conversational chat is for <b>cloud failed runs</b> (local runs don't get the tab). These are actively being improved.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 8 : AGENT INSTRUCTIONS ============ -->
+    <section id="instructions">
+      <span class="kicker">Module 8 · Scale &amp; steer</span>
+      <h2 class="sec">Agent instructions — teach mabl how your team tests <span class="badge ga">GA</span> <span class="badge auto">On by default</span></h2>
+      <p class="sec-sub">This is the feature that turns mabl's agents from generic to <em>yours</em>. Write your team's conventions once, in plain English, and mabl injects them into every authoring, recovery, and results-analysis session — so you stop re-explaining the same rules in every prompt.</p>
+
+      <h3>The two layers of context</h3>
+      <div class="grid two">
+        <div class="card"><h4>🗺️ Application summaries <span style="font-weight:400;color:var(--ink-faint);font-size:.85rem">(automatic)</span></h4><p>mabl auto-generates and refreshes a description of <b>what your application does</b>, learned from test activity and screenshots. You don't write these — they ground the agents in reality.</p></div>
+        <div class="card"><h4>📜 Agent instructions <span style="font-weight:400;color:var(--ink-faint);font-size:.85rem">(you write)</span></h4><p>Short natural-language rules — up to 1,000 characters each — describing <b>how your team wants things tested</b>. Naming conventions, app quirks, assertion preferences, environment timing.</p></div>
+      </div>
+      <p>Together: summaries teach <em>what the app is</em>; instructions teach <em>how you test it</em>. Generic coding assistants can read project files, but they don't carry runtime application understanding and team conventions across sessions. mabl persists both.</p>
+
+      <h3>Scoping — surgical control</h3>
+      <p>Each instruction can be scoped by:</p>
+      <ul>
+        <li><b>Capability</b> — authoring, runtime recovery, or results analysis (an unscoped rule applies to all of them).</li>
+        <li><b>Application</b> — one or more apps.</li>
+        <li><b>Environment</b> — one or more environments (e.g. different timing rules for staging vs prod).</li>
+      </ul>
+
+      <h3>Examples that pay off immediately</h3>
+      <div class="prompt"><span class="lbl">Naming convention (workspace-wide, authoring)</span><em>"All checkout tests must start with CHECKOUT_ followed by the user journey, e.g. CHECKOUT_Guest_PayPal_Success."</em></div>
+      <div class="prompt"><span class="lbl">App quirk (scoped to one app)</span><em>"Our dashboard always loads with date filters set to 'Last 30 Days'. Reset them before asserting on results."</em></div>
+      <div class="prompt"><span class="lbl">Env-specific recovery (scoped to staging)</span><em>"In staging, ignore banner animations and wait 2 seconds after login before continuing."</em></div>
+      <div class="prompt"><span class="lbl">Triage priority (results analysis)</span><em>"For the checkout app, treat any failure on the /payment endpoint as high priority and surface it at the top of the summary."</em></div>
+
+      <div class="callout try"><span class="em">⌨️</span><div class="body"><strong>Try this</strong>
+      Go to <b>Agents → Settings → Add instructions</b>. Write one naming-convention rule and one app-quirk rule. Toggle one off to see that disabled rules are kept but not sent. Then author a new test and watch for the <b>"Instructions Applied"</b> indicator on the agent's responses.</div></div>
+
+      <div class="callout key"><span class="em">🔐</span><div class="body"><strong>How mabl keeps it safe &amp; sane</strong>
+      Instructions are sanitized (prompt-injection stripping, jailbreak detection) and wrapped so the model treats them as guidance, not commands. <b>mabl's built-in rules always win</b> if a user instruction contradicts them. Editor role required to add/edit; every change is logged in the workspace activity log.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 9 : MCP SERVER ============ -->
+    <section id="devloop">
+      <span class="kicker">Module 9 · Scale &amp; steer</span>
+      <h2 class="sec">The cloud MCP server — mabl inside your IDE &amp; AI clients <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">MCP (Model Context Protocol) is the bridge that lets your AI client — Claude Code, Cursor, VS Code Copilot, Claude Desktop, Atlassian Rovo — call mabl as a set of tools. The cloud server means <b>no local install</b>: connect by URL, authenticate once, and drive mabl conversationally from where you already work.</p>
+
+      <h3>Why "cloud" matters</h3>
+      <div class="ba">
+        <div class="before"><h5>Local MCP (the old way)</h5><p>Every engineer installs the mabl CLI, runs it locally, deals with npx/path issues, authenticates per machine, and re-auths when tokens expire. Doesn't scale to thousands of engineers; can't be used by clients that only speak remote MCP.</p></div>
+        <div class="after"><h5>Cloud MCP</h5><p>One hosted endpoint at <code>mcp.mabl.com</code>. Browser-based OAuth or an API key. Always up to date, centrally managed, always-on for agent workflows, and listed in the official MCP registry for discovery.</p></div>
+      </div>
+
+      <h3>What you can do with it (30+ tools)</h3>
+      <table class="tbl">
+        <thead><tr><th>Area</th><th>Representative tools</th></tr></thead>
+        <tbody>
+          <tr><td><b>Results &amp; analysis</b></td><td><code>get_latest_test_runs</code>, <code>get_plan_run_result</code>, <code>analyze_failure</code>, <code>get_runtime_recovery_session</code></td></tr>
+          <tr><td><b>Execution</b></td><td><code>run_mabl_test_cloud</code>, <code>get_recent_deployments</code>, <code>get_deployment_status</code>, <code>rerun_mabl_deployment</code></td></tr>
+          <tr><td><b>Test creation</b></td><td><code>create_mabl_test_cloud</code> (kicks off agentic authoring, returns a task URL), <code>get_cloud_test_gen_status</code></td></tr>
+          <tr><td><b>Discovery</b></td><td><code>get_applications</code>, <code>get_environments</code>, <code>get_plans</code>, <code>get_mabl_tests</code>, <code>search_docs</code></td></tr>
+          <tr><td><b>Quality &amp; coverage</b></td><td><code>get_test_quality_report</code>, coverage-gap analysis, <code>get_workspace_value_report</code> (ROI metrics)</td></tr>
+          <tr><td><b>Artifacts</b></td><td><code>get_test_run_artifact</code> — fetch screenshots, HAR, DOM snapshots, logs</td></tr>
+          <tr><td><b>Xray</b></td><td><code>assign_xray_to_mabl_test</code>, <code>get_xray_test_cases</code> for compliance mapping</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Connect it</h3>
+      <div class="tabs" data-tabs>
+        <div class="tabbar">
+          <button class="active" data-tab="t-oauth">Cursor / VS Code / Claude Code</button>
+          <button data-tab="t-key">API key (unattended)</button>
+          <button data-tab="t-desktop">Claude Desktop</button>
+        </div>
+        <div class="tabpane active" id="t-oauth">
+          <p>Add the endpoint; your client triggers a browser OAuth flow (mabl consent → Okta login). No CLI needed.</p>
+          <div class="codewrap"><button class="copybtn">Copy</button><pre>{
+  <span class="p">"mabl-cloud"</span>: {
+    <span class="p">"url"</span>: <span class="s">"https://mcp.mabl.com/mcp"</span>
+  }
+}</pre></div>
+        </div>
+        <div class="tabpane" id="t-key">
+          <p>For CI or always-on agents, authenticate with an API key header. Workspace is resolved from the key. (Editor-scoped key recommended so every tool works.)</p>
+          <div class="codewrap"><button class="copybtn">Copy</button><pre>{
+  <span class="p">"mabl-cloud"</span>: {
+    <span class="p">"url"</span>: <span class="s">"https://mcp.mabl.com/mcp"</span>,
+    <span class="p">"headers"</span>: { <span class="p">"x-api-key"</span>: <span class="s">"YOUR_API_KEY"</span> }
+  }
+}</pre></div>
+        </div>
+        <div class="tabpane" id="t-desktop">
+          <p>Claude Desktop doesn't speak remote MCP natively yet — bridge it with <code>mcp-remote</code>:</p>
+          <div class="codewrap"><button class="copybtn">Copy</button><pre>{
+  <span class="p">"mabl"</span>: {
+    <span class="p">"command"</span>: <span class="s">"npx"</span>,
+    <span class="p">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"mcp-remote"</span>, <span class="s">"https://mcp.mabl.com/mcp"</span>]
+  }
+}</pre></div>
+        </div>
+      </div>
+
+      <h3>A killer workflow: post-deploy triage from your editor</h3>
+      <div class="codewrap"><button class="copybtn">Copy</button><pre><span class="c"># Ask your AI client, which chains these tools:</span>
+get_recent_deployments            <span class="c"># find the failed deploy</span>
+  → analyze_failure(includeEvidence: true)   <span class="c"># AI root-cause + evidence</span>
+  → get_runtime_recovery_session  <span class="c"># did recovery heal anything?</span>
+  → get_test_run_artifact(&lt;gs:// URI&gt;)        <span class="c"># pull the screenshot/HAR</span></pre></div>
+      <p>One mabl leader's real example while a PR was still open: <em>"Found it. The deployment failures are caused by my workspace-menu work on this branch."</em> — caught in seconds, in context, before merge.</p>
+
+      <div class="callout tip"><span class="em">💰</span><div class="body"><strong>Prove the value</strong>
+      Use <code>get_workspace_value_report</code> to pull <em>measured</em> counts — auto-heals applied, tests authored by AI, recovery sessions, AI triage runs, coverage executions — over a date range, grouped by the outcome they drive. Perfect for QBRs and ROI conversations. (It reports counts as facts and won't invent a dollar figure — pair it with the official mabl ROI calculator.)</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 10 : AGENT DEBUGGER ============ -->
+    <section id="debugger">
+      <span class="kicker">Module 10 · Scale &amp; steer</span>
+      <h2 class="sec">Debug mabl tests from your AI coding agent <span class="badge ga">GA</span></h2>
+      <p class="sec-sub">Closes the loop between "a test broke" and "I have a fix" — without leaving your editor. The same AI agent that wrote your code can read the failed run, form a hypothesis, drive a real Chrome through the test against your <em>local build</em>, apply a fix, and confirm it passes — before you open a PR.</p>
+
+      <h3>The four-step loop the agent follows</h3>
+      <div class="path">
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Triage</h4><p>Reads the step trace, console, network HAR, DOM snapshot, and screenshot of the failed run (<code>mabl agent debug steps</code> / <code>artifact</code>).</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Hypothesize</h4><p>Proposes a root cause grounded in that evidence — same evidence you'd have read by hand.</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Reproduce</h4><p>Launches Chrome for Testing and runs the test step-by-step against your local code (<code>mabl agent debug session start</code>, <code>run-to-step</code>, <code>run-step</code>).</p></div></div>
+        <div class="step"><div class="badge-num"></div><div class="sc"><h4>Verify</h4><p>Applies a candidate fix and re-runs the failing step until it passes — cursor stays on the failing step so the fix loop is tight.</p></div></div>
+      </div>
+
+      <h3>Set it up</h3>
+      <div class="codewrap"><button class="copybtn">Copy</button><pre><span class="c"># 1. Install + log in</span>
+npm i -g @mablhq/mabl-cli
+mabl auth login
+
+<span class="c"># 2. Wire the debugger skill + MCP servers into your agent</span>
+mabl agent install <span class="k">claude</span>    <span class="c"># or: cursor | vscode | copilot | agents-md</span>
+
+<span class="c"># 3. After a CLI upgrade, refresh the installed skills</span>
+mabl agent update</pre></div>
+      <p>Then just ask your agent in natural language: <em>"Can we debug this test run locally?"</em> for forensic triage, or <em>"Can we reproduce this locally?"</em> to drive the live loop. Requires a system-installed Chrome 146+.</p>
+
+      <div class="callout key"><span class="em">🧩</span><div class="body"><strong>How it relates to the other dev-loop pieces</strong>
+      <b>Module 9 (MCP server)</b> lets your agent <em>talk to mabl's cloud</em> — query results, trigger runs, create tests. <b>Module 10 (debugger)</b> adds <em>local execution</em> — actually running the test against your machine's code. <code>mabl agent install</code> auto-wires both the hosted mabl MCP and a local Chrome MCP, so your agent has cloud knowledge and local reproduction in one session.</div></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ MODULE 11 : SDLC ============ -->
+    <section id="sdlc">
+      <span class="kicker">Module 11 · Capstone</span>
+      <h2 class="sec">Infusing mabl's AI across your SDLC</h2>
+      <p class="sec-sub">Here's the payoff. Map each capability onto a stage of your software development lifecycle and AI stops being a collection of features and becomes a continuous quality fabric — shifting testing left into development and right into production insight.</p>
+
+      <div class="sdlc">
+        <div class="stage"><div class="n">1 · Plan / Design</div><h5>Decide what to test</h5><ul>
+          <li>TAA <b>planning sessions</b> + plan-approval gate</li>
+          <li><b>Coverage-gap</b> analysis (via MCP)</li>
+          <li>Application summaries ground the plan</li>
+        </ul></div>
+        <div class="stage"><div class="n">2 · Develop</div><h5>Shift left</h5><ul>
+          <li>Create tests from your <b>IDE / Rovo / Jira</b> via MCP</li>
+          <li>Author from an <b>AGENTS.md</b>-aware agent</li>
+          <li><b>Debug locally</b> before PR (Module 10)</li>
+        </ul></div>
+        <div class="stage"><div class="n">3 · Build / CI</div><h5>Automate creation &amp; runs</h5><ul>
+          <li>Trigger runs via <b>MCP / CLI / API</b></li>
+          <li>Cloud authoring from pipelines</li>
+          <li>Auto-heal keeps CI green through UI drift</li>
+        </ul></div>
+        <div class="stage"><div class="n">4 · Test / Execute</div><h5>Run resiliently</h5><ul>
+          <li><b>Intelligent Wait</b> + <b>auto-heal</b></li>
+          <li><b>Runtime Recovery</b> for off-path obstacles</li>
+          <li><b>Visual assertions</b> for judgment checks</li>
+        </ul></div>
+        <div class="stage"><div class="n">5 · Release / Deploy</div><h5>Decide go / no-go</h5><ul>
+          <li><b>Deployment-level</b> failure analysis</li>
+          <li>Conversational <b>"is this safe to deploy?"</b></li>
+          <li>Alerts enriched with AI summaries</li>
+        </ul></div>
+        <div class="stage"><div class="n">6 · Operate / Measure</div><h5>Learn &amp; report</h5><ul>
+          <li><b>Auto failure analysis</b> + chat triage</li>
+          <li><b>Value report</b> &amp; quality metrics</li>
+          <li>Evidence to <b>BigQuery / Slack / API</b></li>
+        </ul></div>
+      </div>
+
+      <h3>The throughline</h3>
+      <p>Notice the shape: AI helps you <b>create</b> faster (left), <b>survive change</b> during execution (middle), and <b>understand &amp; decide</b> faster (right). <a href="#instructions">Agent instructions</a> sit underneath all of it, making every agent behave like a member of <em>your</em> team. The MCP server is the connective tissue that lets all of this happen where your developers already are.</p>
+
+      <h3 id="adoption">Your AI adoption checklist</h3>
+      <p class="sec-sub" style="margin-bottom:8px">A pragmatic rollout order. Check items off as you go — your progress is saved in this browser.</p>
+      <div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+      <div class="progress-label" id="plabel">0 of 0 complete</div>
+
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox" data-k="c1"><span class="ct"><b>Confirm GenAI is enabled</b> for your workspace (most accounts have it by default) so auto-heal advanced tier, visual assertions, and analysis are live.</span></label>
+        <label><input type="checkbox" data-k="c2"><span class="ct"><b>Add custom test ID attributes</b> in your app and run new tests in a plan a few times to stabilize auto-heal &amp; Intelligent Wait.</span></label>
+        <label><input type="checkbox" data-k="c3"><span class="ct"><b>Author one test with the cloud TAA</b> end-to-end and review the steps it produced.</span></label>
+        <label><input type="checkbox" data-k="c4"><span class="ct"><b>Write 3–5 agent instructions</b> capturing your naming convention and top app quirks; verify the "Instructions Applied" indicator.</span></label>
+        <label><input type="checkbox" data-k="c5"><span class="ct"><b>Add 2–3 visual assertions</b> for judgment checks you previously skipped (relevance, tone, theme), testing each against pass &amp; fail scenarios.</span></label>
+        <label><input type="checkbox" data-k="c6"><span class="ct"><b>Turn on Runtime Recovery (Fail at end)</b> for one stable regression plan and review the Recovery tabs for two weeks.</span></label>
+        <label><input type="checkbox" data-k="c7"><span class="ct"><b>Wire failure analysis into Slack/Teams</b> and confirm summaries arrive inline on plan failures.</span></label>
+        <label><input type="checkbox" data-k="c8"><span class="ct"><b>Connect the cloud MCP server</b> to your team's IDE/AI client and run the post-deploy triage chain once.</span></label>
+        <label><input type="checkbox" data-k="c9"><span class="ct"><b>Install the agent debugger</b> (<code>mabl agent install</code>) and debug one failing test locally from your editor.</span></label>
+        <label><input type="checkbox" data-k="c10"><span class="ct"><b>Pull a workspace value report</b> for last 30 days and share the measured AI/automation counts with your team.</span></label>
+      </div>
+      <button class="iconbtn" id="resetCheck" style="margin-top:6px">↺ Reset checklist</button>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ LABS ============ -->
+    <section id="labs">
+      <span class="kicker">Practice</span>
+      <h2 class="sec">Hands-on labs</h2>
+      <p class="sec-sub">Four progressively harder exercises. Do them in a non-production workspace.</p>
+
+      <details class="acc"><summary><span class="num">A</span> Author + assert (Beginner) <span class="chev">›</span></summary>
+        <div class="acc-body">
+          <p><b>Goal:</b> create a test entirely with AI and add a judgment check.</p>
+          <ol>
+            <li>Use the cloud TAA to author a login → search → result test on a public demo app.</li>
+            <li>Add a <b>visual assertion</b>: <em>"Verify the search results are relevant to {{@query}} and none are obvious error/empty states."</em></li>
+            <li>Run it twice and read the Find summaries and assertion reasoning.</li>
+          </ol>
+          <p><b>Success:</b> the test passes on a good query and your visual assertion fails when you seed a nonsense query.</p>
+        </div>
+      </details>
+
+      <details class="acc"><summary><span class="num">B</span> Teach your agents (Intermediate) <span class="chev">›</span></summary>
+        <div class="acc-body">
+          <p><b>Goal:</b> see agent instructions change agent output.</p>
+          <ol>
+            <li>Author a test <em>without</em> any instructions; note the generated test name.</li>
+            <li>Add a workspace instruction enforcing a naming convention.</li>
+            <li>Author a similar test again and compare the name + structure.</li>
+          </ol>
+          <p><b>Success:</b> the second test follows your convention on the first try.</p>
+        </div>
+      </details>
+
+      <details class="acc"><summary><span class="num">C</span> Resilience under change (Intermediate) <span class="chev">›</span></summary>
+        <div class="acc-body">
+          <p><b>Goal:</b> observe auto-heal and recovery.</p>
+          <ol>
+            <li>Run a stable test in a plan ~5 times so advanced auto-heal can engage.</li>
+            <li>If you control the app, rename a button's label and re-run — inspect the <b>Find summary</b>.</li>
+            <li>Enable Runtime Recovery (Fail at end) and introduce an off-path obstacle (a modal). Read the <b>Recovery tab</b>.</li>
+          </ol>
+          <p><b>Success:</b> auto-heal repairs the renamed locator; recovery dismisses the modal and reports it.</p>
+        </div>
+      </details>
+
+      <details class="acc"><summary><span class="num">D</span> The full dev loop (Advanced) <span class="chev">›</span></summary>
+        <div class="acc-body">
+          <p><b>Goal:</b> create, run, triage, and debug — all from your IDE.</p>
+          <ol>
+            <li>Connect the cloud MCP server to Cursor/Claude Code.</li>
+            <li>Ask your agent to <code>create_mabl_test_cloud</code> for a new feature and run it.</li>
+            <li>When a test fails, run the <code>analyze_failure</code> → artifact chain.</li>
+            <li><code>mabl agent install</code>, then ask "reproduce this locally" and fix it before a PR.</li>
+          </ol>
+          <p><b>Success:</b> you never left your editor from test creation to verified fix.</p>
+        </div>
+      </details>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ PROMPTS ============ -->
+    <section id="prompts">
+      <span class="kicker">Reference</span>
+      <h2 class="sec">Prompt cheat-sheet</h2>
+      <p class="sec-sub">Copy-ready patterns. The structure matters more than the exact words.</p>
+
+      <h4>Authoring prompts (TAA)</h4>
+      <div class="prompt"><span class="lbl">Pattern</span><em>[Start state] + [persona] + [concrete steps with real data] + [explicit assertion to verify].</em></div>
+      <div class="prompt"><span class="lbl">Example</span><em>"As a logged-in admin, navigate to Users, invite a new user with email qa+demo@example.com and role 'Viewer', and verify the new user appears in the list with status 'Pending'."</em></div>
+
+      <h4>Visual-assertion descriptions</h4>
+      <div class="prompt"><span class="lbl">Intent over data</span><em>"Assert the revenue chart trends upward across the visible months."</em></div>
+      <div class="prompt"><span class="lbl">With pass/fail examples</span><em>"Verify the confirmation message thanks the user by name. Pass: 'Thanks, Maria!'. Fail: a generic 'Thank you' with no name, or an error banner."</em></div>
+
+      <h4>Agent instructions</h4>
+      <div class="prompt"><span class="lbl">Convention</span><em>"Prefer exact-text assertions for legal disclaimers and pricing; use visual assertions for marketing copy."</em></div>
+      <div class="prompt"><span class="lbl">Quirk</span><em>"This app shows a 'cookie consent' banner only on the first visit per session — dismiss it before the first click."</em></div>
+
+      <h4>Results-agent questions</h4>
+      <div class="prompt"><span class="lbl">Flaky vs real</span><em>"Was this failure flaky or a real regression? Compare against the last 10 runs and cite the failing step."</em></div>
+      <div class="prompt"><span class="lbl">Deploy decision</span><em>"Summarize the highest-risk failures in this deployment and give an explicit go/no-go with reasons."</em></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ BEST PRACTICES ============ -->
+    <section id="bestpractices">
+      <span class="kicker">Reference</span>
+      <h2 class="sec">Best practices &amp; pitfalls</h2>
+      <div class="grid two">
+        <div class="card"><h4>✅ Do</h4><ul>
+          <li>Give the TAA a clear start state, real data, and an explicit assertion.</li>
+          <li>Encode conventions once as <a href="#instructions">agent instructions</a> instead of repeating them in prompts.</li>
+          <li>Test every visual assertion against scenarios you expect to pass <em>and</em> fail.</li>
+          <li>Run new tests in a plan early so auto-heal &amp; Intelligent Wait stabilize.</li>
+          <li>Roll out Runtime Recovery gradually with <b>Fail at end</b>.</li>
+          <li>Keep humans in the loop — review AI-authored tests and AI verdicts.</li>
+        </ul></div>
+        <div class="card"><h4>⛔ Avoid</h4><ul>
+          <li>Using visual assertions for math, exact layout, or overlapping elements.</li>
+          <li>Vague authoring prompts ("test the page") — they make the agent guess.</li>
+          <li>Expecting advanced auto-heal locally (it's cloud-only, after ≥5 plan passes).</li>
+          <li>Assuming recovery hides bugs — failures core to the test still fail.</li>
+          <li>Treating generative output as deterministic — design for variability.</li>
+          <li>Forgetting <code>--allow-billable-features</code> for visual assertions in local CLI runs.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ PRIVACY ============ -->
+    <section id="privacy">
+      <span class="kicker">Reference</span>
+      <h2 class="sec">Data &amp; privacy — what to tell stakeholders</h2>
+      <div class="card">
+        <ul>
+          <li><b>Built on Google Cloud's enterprise AI tools.</b> mabl's generative AI features run on Google's Vertex AI / Gemini-family models.</li>
+          <li><b>Your data is not used to train models.</b> Per mabl's documentation, neither mabl nor Google Cloud use customer data to train these models.</li>
+          <li><b>Preview models are the exception.</b> Opt-in <em>preview</em> models (enabled via Labs, e.g. for Runtime Recovery or newer agent capabilities) are <b>not</b> covered by the standard US-only data-processing guarantee — only workspace owners can enable them.</li>
+          <li><b>You can opt a workspace out.</b> Excluding the <code>generative_ai</code> feature disables GenAI capabilities (analysis, agent instructions, etc.) for that workspace.</li>
+          <li><b>Visual assertions are billable.</b> 0.5 credit per execution, capped at 30/test; usage is reported through the billing pipeline and visible in your analytics.</li>
+        </ul>
+        <p style="margin-bottom:0">For specifics, see mabl's help articles on AI and data encryption, or ask your CSM. Always confirm the current data-handling terms with mabl for contractual/compliance decisions.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section id="glossary">
+      <span class="kicker">Reference</span>
+      <h2 class="sec">Glossary</h2>
+      <dl class="gloss">
+        <dt>TAA — Test Authoring Agent</dt><dd>The agent that builds tests from natural-language intent by driving a browser and recording steps.</dd>
+        <dt>TRA — Test Recovery Agent (Runtime Recovery)</dt><dd>The execution-time agent that clears off-path obstacles so a test keeps moving.</dd>
+        <dt>RAA — Results Analysis Agent</dt><dd>The agent behind both automatic failure analysis and the conversational results chat.</dd>
+        <dt>Auto-heal</dt><dd>Automatic repair of element locators when the UI changes. Standard (model matching) + advanced (generative, semantic, cloud-only).</dd>
+        <dt>Intelligent Wait</dt><dd>Expert-system timing that waits exactly long enough for a page to be actionable, learned from run history.</dd>
+        <dt>Visual assertion</dt><dd>A natural-language check evaluated by a generative model against a screenshot (formerly "GenAI Assertion").</dd>
+        <dt>Agent instructions</dt><dd>Natural-language rules you write to steer mabl's agents; scoped by capability, app, and environment.</dd>
+        <dt>Application summary</dt><dd>Auto-generated description of what your app does, used to ground the agents.</dd>
+        <dt>MCP — Model Context Protocol</dt><dd>The open protocol that lets AI clients call mabl as tools. mabl hosts a cloud MCP server at <code>mcp.mabl.com</code>.</dd>
+        <dt>Element model</dt><dd>The set of attributes mabl tracks per step (per environment) to find and heal elements.</dd>
+        <dt>Find summary</dt><dd>A per-step tab showing mabl's confidence after an auto-heal.</dd>
+        <dt>Evidence details</dt><dd>The structured, citation-bearing markdown a failure analysis produces — exposed in the UI, reporting API, and BigQuery.</dd>
+      </dl>
+    </section>
+
+    <div class="callout key" style="margin-top:40px">
+      <span class="em">🎓</span>
+      <div class="body"><strong>You've finished the course.</strong>
+      You now understand the three AI techniques mabl uses, all six agents, how to create and maintain tests with AI, and how to wire it across your SDLC. The fastest way to internalize it: open your workspace and walk the <a href="#adoption">adoption checklist</a> one item at a time. Teaching it to a teammate next is the surest way to make it stick.</div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  Built as a self-paced learning guide on mabl's AI capabilities · Content reflects mabl product documentation as of mid-2026 · Features and limits evolve — verify current behavior in mabl's help center and with your CSM before contractual decisions.
+</footer>
+
+<button class="back-top" id="backTop" title="Back to top">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+
+  /* ---------- Theme ---------- */
+  function applyTheme(t){
+    root.setAttribute('data-theme',t);
+    var lbl=document.getElementById('themeLabel');
+    var btn=document.getElementById('themeBtn');
+    if(t==='dark'){btn.firstChild.textContent='☀️ ';lbl.textContent='Light';}
+    else{btn.firstChild.textContent='🌙 ';lbl.textContent='Dark';}
+    try{localStorage.setItem('mabl_ai_theme',t);}catch(e){}
+  }
+  var saved;try{saved=localStorage.getItem('mabl_ai_theme');}catch(e){}
+  if(!saved){saved=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+  applyTheme(saved);
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+
+  /* ---------- Copy buttons ---------- */
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.parentElement.querySelector('pre');
+      var txt=pre.innerText;
+      navigator.clipboard.writeText(txt).then(function(){
+        var o=btn.textContent;btn.textContent='Copied ✓';
+        setTimeout(function(){btn.textContent=o;},1400);
+      }).catch(function(){});
+    });
+  });
+
+  /* ---------- Tabs ---------- */
+  document.querySelectorAll('[data-tabs]').forEach(function(group){
+    var btns=group.querySelectorAll('.tabbar button');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-tab');
+        btns.forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        group.querySelectorAll('.tabpane').forEach(function(p){
+          p.classList.toggle('active',p.id===id);
+        });
+      });
+    });
+  });
+
+  /* ---------- Scrollspy ---------- */
+  var tocLinks=Array.prototype.slice.call(document.querySelectorAll('aside.toc a'));
+  var map={};var targets=[];
+  tocLinks.forEach(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var el=document.getElementById(id);
+    if(el){map[id]=a;targets.push(el);}
+  });
+  function spy(){
+    var pos=window.scrollY+120;var current=null;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i].offsetTop<=pos)current=targets[i].id;
+    }
+    tocLinks.forEach(function(a){a.classList.remove('active');});
+    if(current&&map[current])map[current].classList.add('active');
+  }
+
+  /* ---------- Back to top ---------- */
+  var bt=document.getElementById('backTop');
+  function onScroll(){
+    spy();
+    if(window.scrollY>600)bt.classList.add('show');else bt.classList.remove('show');
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  onScroll();
+
+  /* ---------- Mobile drawer (clone TOC) ---------- */
+  var drawer=document.getElementById('drawer');
+  var panel=document.getElementById('drawerPanel');
+  panel.innerHTML=document.getElementById('toc').innerHTML;
+  document.getElementById('menuBtn').addEventListener('click',function(){drawer.classList.add('open');});
+  document.getElementById('scrim').addEventListener('click',function(){drawer.classList.remove('open');});
+  panel.addEventListener('click',function(e){if(e.target.tagName==='A')drawer.classList.remove('open');});
+
+  /* ---------- Checklist with persistence ---------- */
+  var KEY='mabl_ai_checklist_v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){state={};}
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('#checklist input[type=checkbox]'));
+  var pbar=document.getElementById('pbar');
+  var plabel=document.getElementById('plabel');
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function render(){
+    var done=0;
+    boxes.forEach(function(b){
+      var k=b.getAttribute('data-k');
+      var on=!!state[k];
+      b.checked=on;
+      b.closest('label').classList.toggle('done',on);
+      if(on)done++;
+    });
+    var total=boxes.length;
+    pbar.style.width=total?(done/total*100)+'%':'0';
+    plabel.textContent=done+' of '+total+' complete'+(done===total&&total>0?' 🎉':'');
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change',function(){
+      state[b.getAttribute('data-k')]=b.checked;persist();render();
+    });
+  });
+  document.getElementById('resetCheck').addEventListener('click',function(){
+    state={};persist();render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

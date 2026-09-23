@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mabl Networking Curriculum</title>
+<meta name="description" content="A four-week networking study plan for mabl Technical Support Engineering, mapped to the network failures that actually reach the support queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --ink: #1A212B;
+    --muted: #5B6673;
+    --rule: #DCE1E8;
+    --rule-strong: #C3CBD6;
+    --accent: #6B4FD0;
+    --accent-ink: #FFFFFF;
+    --code-bg: #EDEFF3;
+    --w-queue: #B7BEC9;
+    --w-dns: #1E9E93;
+    --w-connect: #E58A2B;
+    --w-tls: #6B4FD0;
+    --w-wait: #3E9F4F;
+    --w-download: #2F7FD6;
+    --focus: #6B4FD0;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1319;
+      --surface: #151B23;
+      --ink: #E4E8EE;
+      --muted: #94A0AF;
+      --rule: #242D3A;
+      --rule-strong: #34404F;
+      --accent: #9C86EA;
+      --accent-ink: #0E1319;
+      --code-bg: #1C2430;
+      --w-queue: #4C5665;
+      --w-dns: #2FB8AC;
+      --w-connect: #F09A3E;
+      --w-tls: #9C86EA;
+      --w-wait: #55B866;
+      --w-download: #4A96E8;
+      --focus: #9C86EA;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1319;
+    --surface: #151B23;
+    --ink: #E4E8EE;
+    --muted: #94A0AF;
+    --rule: #242D3A;
+    --rule-strong: #34404F;
+    --accent: #9C86EA;
+    --accent-ink: #0E1319;
+    --code-bg: #1C2430;
+    --w-queue: #4C5665;
+    --w-dns: #2FB8AC;
+    --w-connect: #F09A3E;
+    --w-tls: #9C86EA;
+    --w-wait: #55B866;
+    --w-download: #4A96E8;
+    --focus: #9C86EA;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding-inline: 20px;
+    padding-block: 40px 72px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 760px; margin-inline: auto; }
+  img { max-width: 100%; }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  a:focus-visible,
+  input:focus-visible,
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+  code, .mono {
+    font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Header ---------- */
+  header { border-bottom: 1px solid var(--rule-strong); padding-bottom: 22px; margin-bottom: 36px; }
+  .eyebrow {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: clamp(38px, 6vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .lede { margin: 0 0 20px; max-width: 62ch; color: var(--ink); }
+  .lede strong { font-weight: 600; }
+
+  .waterfall {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr 1.4fr 2.2fr 1.6fr;
+    gap: 3px;
+    height: 10px;
+    margin-bottom: 8px;
+  }
+  .waterfall span { border-radius: 2px; }
+  .wf-legend {
+    display: flex; flex-wrap: wrap; gap: 4px 16px;
+    margin: 0; padding: 0; list-style: none;
+    font-size: 12px; color: var(--muted);
+  }
+  .wf-legend li { display: flex; align-items: center; gap: 6px; }
+  .wf-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .wf-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+  /* ---------- Progress ---------- */
+  .progress {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 18px; font-size: 13px; color: var(--muted);
+  }
+  .progress .track {
+    flex: 1 1 auto; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .progress .fill { display: block; height: 100%; width: 0; background: var(--accent); transition: width 180ms ease; }
+  .progress .count {
+    font-family: "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .progress button {
+    flex: 0 0 auto; border: 1px solid var(--rule-strong); background: transparent;
+    color: var(--muted); font: 500 12px/1 "IBM Plex Sans", sans-serif;
+    padding: 6px 9px; border-radius: 3px; cursor: pointer;
+  }
+  .progress button:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- Sections ---------- */
+  section { margin-bottom: 44px; }
+  h2 {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .h2-sub { color: var(--muted); margin: 0 0 18px; max-width: 65ch; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0; }
+
+  /* ---------- Error class table ---------- */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  th {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 500; white-space: nowrap; }
+  .stat { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Weeks ---------- */
+  .week { border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 40px; }
+  .week-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+  .week-num {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .week h2 { margin: 0; }
+  .week .h2-sub { margin-bottom: 14px; }
+
+  .concept {
+    display: grid;
+    grid-template-columns: 22px 1fr 1fr;
+    gap: 6px 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .concept:last-child { border-bottom: 1px solid var(--rule); }
+  .concept input[type="checkbox"] {
+    width: 16px; height: 16px; margin: 4px 0 0;
+    accent-color: var(--accent); cursor: pointer;
+  }
+  .concept .why { color: var(--muted); font-size: 14.5px; margin: 4px 0 0; max-width: 40ch; }
+  .concept .why b { color: var(--ink); font-weight: 500; }
+  .links {
+    margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; gap: 6px; font-size: 14.5px;
+  }
+  .links li { padding-left: 14px; position: relative; }
+  .links li::before {
+    content: ""; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 6px; border-radius: 1px; background: var(--rule-strong);
+  }
+  .links li.vid::before { background: var(--accent); }
+  .links .tag { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+  .concept.done h3, .concept.done .why { color: var(--muted); }
+  .concept.done h3 { text-decoration: line-through; text-decoration-color: var(--rule-strong); }
+
+  /* ---------- Docs list ---------- */
+  ol.docs { margin: 0; padding-left: 0; list-style: none; counter-reset: doc; }
+  ol.docs li {
+    counter-increment: doc;
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--rule);
+  }
+  ol.docs li::before {
+    content: counter(doc, decimal-leading-zero);
+    font-family: "IBM Plex Mono", monospace; font-size: 13px;
+    color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums;
+  }
+  ol.docs .d { color: var(--muted); font-size: 14px; }
+
+  /* ---------- Callouts ---------- */
+  .cases { display: grid; gap: 14px; }
+  .case { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+  .case h3 { margin-bottom: 4px; }
+  .case p { margin: 0; font-size: 15px; }
+  .case .ref { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+
+  .practice p { margin: 0 0 10px; max-width: 65ch; }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px; margin-top: 44px;
+    font-size: 13px; color: var(--muted); max-width: 65ch;
+  }
+
+  @media (max-width: 620px) {
+    .concept { grid-template-columns: 22px 1fr; }
+    .concept .links { grid-column: 2; }
+    .waterfall { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .concept h3, .concept .why { transition: color 120ms ease; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; padding: 0; }
+    .progress, .concept input[type="checkbox"] { display: none; }
+    .concept { grid-template-columns: 1fr 1fr; break-inside: avoid; }
+    .week, .case, ol.docs li { break-inside: avoid; }
+    a { color: #000; border-bottom: 0; }
+    .links a::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <p class="eyebrow">Technical Support Engineering · Study plan</p>
+    <h1>mabl Networking Curriculum</h1>
+    <p class="lede">Four weeks of videos and reading, mapped to the network failures that actually reach the mabl support queue. <strong>82 of 4,453</strong> past tickets asked the customer for a HAR file; reading one well is the skill this plan is built around.</p>
+
+    <div class="waterfall" aria-hidden="true">
+      <span style="background:var(--w-queue)"></span>
+      <span style="background:var(--w-dns)"></span>
+      <span style="background:var(--w-connect)"></span>
+      <span style="background:var(--w-tls)"></span>
+      <span style="background:var(--w-wait)"></span>
+      <span style="background:var(--w-download)"></span>
+    </div>
+    <ul class="wf-legend">
+      <li><i style="background:var(--w-queue)"></i>Queueing / stalled</li>
+      <li><i style="background:var(--w-dns)"></i>DNS lookup</li>
+      <li><i style="background:var(--w-connect)"></i>Initial connection</li>
+      <li><i style="background:var(--w-tls)"></i>TLS</li>
+      <li><i style="background:var(--w-wait)"></i>Waiting (TTFB)</li>
+      <li><i style="background:var(--w-download)"></i>Content download</li>
+    </ul>
+    <p class="wf-note">The Chrome DevTools request timing bar. Every phase above is a week in this plan; most HAR questions are answered by which segment is missing or too long.</p>
+
+    <div class="progress">
+      <span class="count" id="count">0 / 18</span>
+      <span class="track"><i class="fill" id="fill"></i></span>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>What breaks in the queue</h2>
+    <p class="h2-sub">Live examples from the current queue and recent Jira escalations. Each row maps to at least one concept below.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Error class</th><th>Real example</th><th>Learn</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Proxy chain / SOCKS egress</td><td><a href="https://mabl.zendesk.com/agent/tickets/62390">62390</a> · Link Agent <code>Socks5 proxy rejected connection - HostUnreachable</code></td><td>Week 2</td></tr>
+          <tr><td>Intercepting proxy + concurrency</td><td><a href="https://mabl.atlassian.net/browse/MABL-21693">MABL-21693</a> · concurrent same-origin XHRs abort <code>net::ERR_FAILED</code> through mitm-proxy</td><td>Week 4</td></tr>
+          <tr><td>Credential injection</td><td><a href="https://mabl.atlassian.net/browse/MABL-21844">MABL-21844</a> · <code>net::ERR_ABORTED</code> on Open email when HTTP basic auth applied</td><td>Week 4</td></tr>
+          <tr><td>Cloud reaching private networks</td><td><a href="https://mabl.zendesk.com/agent/tickets/62526">62526</a> · mabl cloud cannot access the customer dev URL</td><td>Weeks 1, 4</td></tr>
+          <tr><td>Auth redirect across domains</td><td><a href="https://mabl.zendesk.com/agent/tickets/61838">61838</a> · SSO fails after auth endpoint domain change</td><td>Week 4</td></tr>
+          <tr><td>TLS from the CLI</td><td><a href="https://mabl.zendesk.com/agent/tickets/29025">29025</a> · certificate error on a CLI local run</td><td>Week 3</td></tr>
+          <tr><td>Reading the evidence</td><td><span class="stat">82</span> tickets requesting a HAR file</td><td>Week 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What mabl's own docs assume you know</h2>
+    <p class="h2-sub">The help center encodes a specific architecture. Internalise these six facts and half the Link tickets become pattern-matching.</p>
+    <ol class="docs">
+      <li><div><b>The Link Agent is a JVM process</b> holding a TLS WebSocket on port <code>443</code> to <code>&lt;agent&gt;.link.mabl.com</code>, plus REST to <code>api.mabl.com</code>. <span class="d">Startup states: Initializing agent → Initializing tunnel → Securing tunnel → Connected. Stuck on "Securing tunnel" means <code>api.mabl.com</code> is reachable and the tunnel endpoint is not.</span></div></li>
+      <li><div><b>DNS resolves on the agent host</b>, never in the cloud. <span class="d">If <code>curl</code> works on that machine, mabl can reach the app. If it does not, it is the customer's network.</span></div></li>
+      <li><div><b>Four proxy modes</b>: <code>all</code> · <code>none</code> · <code>mabl</code> (default) · <code>upstream</code>. <span class="d">Default proxies only mabl traffic; the app under test goes direct. Exclusions are suffix-matched hosts or CIDR ranges. PAC files force config-file mode.</span></div></li>
+      <li><div><b>Cloud egress is static GCP IPs and mabl announces itself as a bot</b> via <code>X-Mabl-Agent</code> and <code>mabl</code> in the User-Agent. <span class="d">"Cloud can't reach my URL" has three causes: firewall, WAF bot rule, or not the network at all.</span></div></li>
+      <li><div><b>HTTP/2 is the cloud default</b> since March 2026, falling back to 1.1. <span class="d">Full request and response payloads are captured in the Network tab since 5 March 2026.</span></div></li>
+      <li><div><b>Basic auth is injected "with all requests to your test site."</b> <span class="d">That scoping phrase is the whole story behind cross-origin aborts.</span></div></li>
+    </ol>
+  </section>
+
+  <!-- ===================== WEEK 1 ===================== -->
+  <section class="week">
+    <div class="week-head"><span class="week-num">Week 01</span><h2>Read the evidence</h2></div>
+    <p class="h2-sub">Before any theory: be able to open a HAR and say which request failed, why, and what happened just before it.</p>
+
+    <div class="concept" data-id="w1-har">
+      <input type="checkbox" id="w1-har" aria-label="Done: DevTools Network panel and HAR">
+      <div>
+        <h3><label for="w1-har">Chrome DevTools Network panel and HAR files</label></h3>
+        <p class="why">Learn the Timing tab, Initiator chains, and "Preserve log". <b>Bookmark <code>net_error_list.h</code></b>: it turns every <code>net::ERR_*</code> code into a diagnosis.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=kuliHlLk9wQ">Advanced Network Analysis with Chrome DevTools</a><span class="tag">official Chrome channel</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=zsvxUCKUmB0">Decode HAR Files: Web Debugging Made Simple</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=AT36HDU5zyM">How to Open HAR Files (Chrome DevTools)</a></li>
+        <li><a href="https://developer.chrome.com/docs/devtools/network">DevTools Network reference</a></li>
+        <li><a href="https://toolbox.googleapps.com/apps/har_analyzer/">Google HAR Analyzer</a></li>
+        <li><a href="https://chromium.googlesource.com/chromium/src/+/main/net/base/net_error_list.h">Chromium <code>net_error_list.h</code></a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w1-dns">
+      <input type="checkbox" id="w1-dns" aria-label="Done: DNS">
+      <div>
+        <h3><label for="w1-dns">DNS resolution</label></h3>
+        <p class="why">Why a test passes on the agent host and the cloud "can't resolve" the same name. Practice with <code>dig</code> and <code>nslookup</code>, which is what mabl's doc tells customers to run.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=3EvjwlQ43_4">DNS Resolution, Step by Step</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=Azn7KF9dB8s">How DNS Works Step by Step</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=72snZctFFtA">DNS Explained</a></li>
+        <li><a href="https://wizardzines.com/">Julia Evans, <i>How DNS Works</i> zine</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w1-curl">
+      <input type="checkbox" id="w1-curl" aria-label="Done: curl">
+      <div>
+        <h3><label for="w1-curl">curl as a reproduction tool</label></h3>
+        <p class="why"><code>curl -v</code>, <code>--proxy</code>, <code>--socks5-hostname</code>. The fastest way to prove whether the agent host can reach a target outside mabl.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=H7KamQKJ14I">Master the curl Command: A Beginner's Guide</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=3CKfp_sZSxU">CURL: Test/Debug a URL with a Proxy</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=_vJ4tEduG0w">How to Use cURL With Proxies</a></li>
+        <li><a href="https://everything.curl.dev/">Everything curl</a>, proxy chapter</li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w1-docs">
+      <input type="checkbox" id="w1-docs" aria-label="Done: Week 1 mabl docs">
+      <div>
+        <h3><label for="w1-docs">mabl help center</label></h3>
+        <p class="why">The map of everything else, plus what the Network tab now captures.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://help.mabl.com/hc/en-us/articles/18967650734228">Setting up your network for mabl</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/47298825379732">Enhanced network logs for browser tests</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19083859201556">Browser test output</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== WEEK 2 ===================== -->
+  <section class="week">
+    <div class="week-head"><span class="week-num">Week 02</span><h2>Proxies and tunnels</h2></div>
+    <p class="h2-sub">The Link Agent's whole world. By Friday, <code>ERR_TUNNEL_CONNECTION_FAILED</code> should read as "the CONNECT to the proxy failed", not as a mabl error.</p>
+
+    <div class="concept" data-id="w2-fwd">
+      <input type="checkbox" id="w2-fwd" aria-label="Done: forward vs reverse proxy">
+      <div>
+        <h3><label for="w2-fwd">Forward vs reverse proxy</label></h3>
+        <p class="why">Customers say "proxy" for both. The Link Agent talks to a <b>forward</b> proxy; a customer's CDN or WAF is a <b>reverse</b> one. Different failure modes, different owners.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=tjfOuDGChyI">Forward Proxy vs Reverse Proxy, explained with examples</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=xo5V9g9joFs">Proxy vs Reverse Proxy vs Load Balancer</a></li>
+        <li><a href="https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/">Cloudflare: what is a reverse proxy</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w2-connect">
+      <input type="checkbox" id="w2-connect" aria-label="Done: HTTP CONNECT">
+      <div>
+        <h3><label for="w2-connect">HTTP CONNECT tunnelling</label></h3>
+        <p class="why">How HTTPS passes through an HTTP proxy at all. <code>curl -v --proxy</code> shows the CONNECT exchange on screen.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=PAJ5kK50qp8">How HTTP Tunneling works, the CONNECT method</a><span class="tag">Hussein Nasser</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=B2G49HZxnRE">The Anatomy of a Proxy Server</a><span class="tag">Hussein Nasser</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=B0dRnG0GWJg">Demystifying HTTP CONNECT Method</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/CONNECT">MDN: CONNECT</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w2-socks">
+      <input type="checkbox" id="w2-socks" aria-label="Done: SOCKS5">
+      <div>
+        <h3><label for="w2-socks">SOCKS5 vs HTTP proxies</label></h3>
+        <p class="why">mabl's proxy docs cover HTTP forward proxies only, which is itself a clue on SOCKS tickets. SOCKS5 reply <code>0x04</code> is <b>HostUnreachable</b>: the proxy itself could not route to the destination.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=GepHdka-LjM">SOCKS5 Proxy Explained: What It Is &amp; How It Works</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=W6OQKxlth7o">How to Choose a Proxy: HTTP(S) vs SOCKS5</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc1928">RFC 1928</a>, section 6 reply codes</li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w2-pac">
+      <input type="checkbox" id="w2-pac" aria-label="Done: PAC files">
+      <div>
+        <h3><label for="w2-pac">PAC files and WPAD</label></h3>
+        <p class="why">A JavaScript function deciding per-URL which proxy to use. Explains why mabl requires a config file instead of CLI flags when a PAC is in play.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=GdG6pkLja38">PAC: Proxy Auto Configuration</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=gI_QSENnvaU">How a PAC file is used to configure a proxy</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=By7ariNOMfM">PAC Debugger demo</a><span class="tag">useful when a customer sends their PAC</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Proxy_servers_and_tunneling/Proxy_Auto-Configuration_PAC_file">MDN: PAC file</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w2-docs">
+      <input type="checkbox" id="w2-docs" aria-label="Done: Week 2 mabl docs">
+      <div>
+        <h3><label for="w2-docs">mabl help center</label></h3>
+        <p class="why">Read the forward-proxy article twice. Memorise the three branches of the Link troubleshooting tree: can't start, can't reach mabl, can't reach the app.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://help.mabl.com/hc/en-us/articles/27275382900500">Forward proxies for mabl Link traffic</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/27276043079572">Link Agent requirements</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/27278394914324">Troubleshooting issues with mabl Link</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/17774493169044">Desktop App proxy settings</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19078664135188">Link Agent configuration file</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== WEEK 3 ===================== -->
+  <section class="week">
+    <div class="week-head"><span class="week-num">Week 03</span><h2>TLS, the JVM, and WebSockets</h2></div>
+    <p class="h2-sub">What sits between the Link Agent and mabl, and why a corporate certificate breaks it.</p>
+
+    <div class="concept" data-id="w3-tls">
+      <input type="checkbox" id="w3-tls" aria-label="Done: TLS handshake">
+      <div>
+        <h3><label for="w3-tls">TLS handshake and chain validation</label></h3>
+        <p class="why"><code>UNABLE_TO_GET_ISSUER_CERT_LOCALLY</code> means a root is missing from the client's trust store, the classic corporate interception symptom. <code>SELF_SIGNED_CERT_IN_CHAIN</code> is its sibling.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=86cQJ0MMses">TLS Handshake Explained</a><span class="tag">Computerphile, start here</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=ZkL10eoG1PY">TLS Handshake: everything that happens when you visit an HTTPS site</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=_4NUeo9mEEc">TLS 1.3 Handshake, explaining every message</a></li>
+        <li><a href="https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/">Cloudflare: what happens in a TLS handshake</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w3-jvm">
+      <input type="checkbox" id="w3-jvm" aria-label="Done: JVM trust store">
+      <div>
+        <h3><label for="w3-jvm">JVM networking and the trust store</label></h3>
+        <p class="why">The Link Agent is Java 11+. Corporate MITM certificates must land in <code>cacerts</code>; proxy settings live in <code>http.proxyHost</code> style system properties. <code>unrecognized option: --add-opens</code> means the wrong Java.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=KfuSu0PkAKo">How To Import SSL into JRE cacerts / keystore</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=R767NlqsjJw">Generating KeyStores and TrustStores with keytool and OpenSSL</a></li>
+        <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/doc-files/net-properties.html">Oracle: Java networking properties</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w3-ws">
+      <input type="checkbox" id="w3-ws" aria-label="Done: WebSockets">
+      <div>
+        <h3><label for="w3-ws">WebSockets over TLS</label></h3>
+        <p class="why">Link is a WebSocket on 443. The <code>Upgrade</code> handshake is the thing an inspecting proxy or WAF most often refuses.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=2Nt-ZrNP22A">WebSockets Crash Course: handshake, use-cases, pros &amp; cons</a><span class="tag">Hussein Nasser</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=90M8icPr38w">TCP, UDP, HTTP and WebSockets explained with Wireshark</a><span class="tag">doubles as a Wireshark intro</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API">MDN: The WebSocket API</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w3-docs">
+      <input type="checkbox" id="w3-docs" aria-label="Done: Week 3 mabl docs">
+      <div>
+        <h3><label for="w3-docs">mabl help center</label></h3>
+        <p class="why">The CLI article carries the Node/OpenSSL error code list you will quote back to customers.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://help.mabl.com/hc/en-us/articles/38331058960276">Troubleshooting mabl CLI installation</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19084101244564">Installing and configuring the mabl CLI</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== WEEK 4 ===================== -->
+  <section class="week">
+    <div class="week-head"><span class="week-num">Week 04</span><h2>Edge, auth, and packets</h2></div>
+    <p class="h2-sub">The layers above and below HTTP that produce the strangest tickets.</p>
+
+    <div class="concept" data-id="w4-h2">
+      <input type="checkbox" id="w4-h2" aria-label="Done: HTTP/2">
+      <div>
+        <h3><label for="w4-h2">HTTP/2 multiplexing</label></h3>
+        <p class="why">Many concurrent same-origin requests on one connection. An intercepting proxy that half-supports HTTP/2 produces exactly the escalation failure shape in MABL-21693.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=fVKPrDrEwTI">How HTTP/2 Works, performance, pros &amp; cons</a><span class="tag">Hussein Nasser</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=0rlOaZuKA-M">HTTP/1.1 vs HTTP/2: multiplexing &amp; head-of-line blocking</a></li>
+        <li><a href="https://http2-explained.haxx.se/">HTTP/2 explained</a>, Daniel Stenberg</li>
+        <li><a href="https://hpbn.co/">High Performance Browser Networking</a>, chapter 12</li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w4-waf">
+      <input type="checkbox" id="w4-waf" aria-label="Done: WAF and bots">
+      <div>
+        <h3><label for="w4-waf">WAFs and bot detection</label></h3>
+        <p class="why">mabl announces itself as a bot. When the cloud "can't reach" a public URL, the WAF is a prime suspect. <code>wafw00f</code> fingerprints which WAF a customer is behind.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=UlInbFEOlqg">How Does a WAF Work?</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=fL5I1-WxrL0">What is a WAF? Simple guide + using Wafw00f</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=3sMuTg995uQ">Cloudflare WAF's layered security architecture</a><span class="tag">Cloudflare is the one mabl's doc tags</span></li>
+        <li><a href="https://www.cloudflare.com/learning/ddos/glossary/web-application-firewall-waf/">Cloudflare: what is a WAF</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w4-auth">
+      <input type="checkbox" id="w4-auth" aria-label="Done: basic auth">
+      <div>
+        <h3><label for="w4-auth">HTTP basic auth and the 401 challenge</label></h3>
+        <p class="why"><code>Authorization: Basic base64(user:pass)</code>, sent only after a challenge and scoped to an origin. Injecting it cross-origin, or racing the browser's own challenge, aborts a navigation.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=chTVPTKyM9M">Understand HTTP Basic Authentication</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=EeNzWUcPaFY">HTTP Basic Authentication explained</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc7617">RFC 7617</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication">MDN: HTTP authentication</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w4-ws">
+      <input type="checkbox" id="w4-ws" aria-label="Done: Wireshark">
+      <div>
+        <h3><label for="w4-ws">Wireshark, the capstone</label></h3>
+        <p class="why">For the reset or handshake failure that never reaches the browser layer, and therefore never appears in a HAR.</p>
+      </div>
+      <ul class="links">
+        <li class="vid"><a href="https://www.youtube.com/watch?v=xAH-nOJ-2s4">Wireshark Tutorial: packet analysis (TCP, HTTP, TLS)</a></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=iFIP7myV9R0">Master Wireshark 2026: troubleshooting &amp; packet analysis</a><span class="tag">published Sept 2026</span></li>
+        <li class="vid"><a href="https://www.youtube.com/watch?v=25_ftpJ-2ME">TLS handshake deep dive and decryption with Wireshark</a></li>
+        <li><a href="https://www.wireshark.org/docs/wsug_html_chunked/">Wireshark User's Guide</a></li>
+      </ul>
+    </div>
+
+    <div class="concept" data-id="w4-docs">
+      <input type="checkbox" id="w4-docs" aria-label="Done: Week 4 mabl docs">
+      <div>
+        <h3><label for="w4-docs">mabl help center</label></h3>
+        <p class="why">The firewall-or-bot-blocker fork, and the scoping sentence on basic auth.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19083890373908">Troubleshooting connectivity issues</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19078577655700">HTTP basic auth</a></li>
+        <li><a href="https://help.mabl.com/hc/en-us/articles/19078731339924">mabl static IP addresses</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three tickets this plan would change</h2>
+    <p class="h2-sub">Open right now. Each one becomes a sharper question to engineering or to the customer.</p>
+    <div class="cases">
+      <div class="case">
+        <p class="ref"><a href="https://mabl.atlassian.net/browse/MABL-21693">MABL-21693</a> · Week 4</p>
+        <h3>Concurrent same-origin XHRs abort with <code>ERR_FAILED</code> through the mitm-proxy</h3>
+        <p>Cloud runs moved to HTTP/2 in March. HTTP/2 puts all those concurrent requests on one multiplexed connection; an intercepting proxy that only half-supports it is a textbook cause of this exact failure shape. <i>HTTP/2 explained</i> plus the mitmproxy docs let you ask engineering whether the proxy negotiates <code>h2</code> or forces 1.1.</p>
+      </div>
+      <div class="case">
+        <p class="ref"><a href="https://mabl.zendesk.com/agent/tickets/62390">62390</a> · Week 2</p>
+        <h3><code>Socks5 proxy rejected connection - HostUnreachable</code></h3>
+        <p>SOCKS5 reply <code>0x04</code> means the proxy itself could not route to the destination. With the four proxy modes in mind, the first question is: which mode, and is the app host wrongly being sent through the proxy instead of excluded? That is a configuration question, not a mabl-defect question.</p>
+      </div>
+      <div class="case">
+        <p class="ref"><a href="https://mabl.atlassian.net/browse/MABL-21844">MABL-21844</a> · Week 4</p>
+        <h3><code>ERR_ABORTED</code> on Open email when basic auth is applied</h3>
+        <p>mabl injects the credential "with all requests to your test site". The mabl mailbox is a different origin. RFC 7617 and MDN's authentication page explain why a cross-origin <code>Authorization</code> header, or a race with the browser's own 401 challenge, aborts the navigation. You can explain the defect rather than only report it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice</h2>
+    <p><b>Break a Link Agent on purpose.</b> Run one locally in Docker behind squid or mitmproxy, then misconfigure each proxy mode in turn. Watch it stall at "Securing tunnel" and learn what each failure looks like in <code>logs/agent.log</code>. One afternoon of that turns every future Link ticket into pattern-matching.</p>
+    <p><b>Grade yourself on closed cases.</b> 82 solved tickets have a HAR attached. Pull ten, read them cold, write down the diagnosis, then compare it with how the ticket was actually resolved. No tutorial teaches faster than your own history.</p>
+  </section>
+
+  <footer>Ticks are saved in this browser only. Video links were found by search and picked by title and channel, not watched; the first in each list is the default, the rest are backups. Help-center article IDs and ticket numbers are live as of 16 September 2026.</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'mabl-net-curriculum-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.concept input[type="checkbox"]'));
+  var countEl = document.getElementById('count');
+  var fillEl = document.getElementById('fill');
+  var resetEl = document.getElementById('reset');
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function render() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    countEl.textContent = done + ' / ' + boxes.length;
+    fillEl.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+  }
+
+  boxes.forEach(function (box) {
+    var row = box.closest('.concept');
+    var id = row.getAttribute('data-id');
+    if (state[id]) { box.checked = true; row.classList.add('done'); }
+    box.addEventListener('change', function () {
+      row.classList.toggle('done', box.checked);
+      state[id] = box.checked;
+      save();
+      render();
+    });
+  });
+
+  resetEl.addEventListener('click', function () {
+    boxes.forEach(function (box) {
+      box.checked = false;
+      box.closest('.concept').classList.remove('done');
+    });
+    state = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
